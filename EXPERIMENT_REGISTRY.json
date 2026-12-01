@@ -29350,6 +29350,2289 @@
           ]
         }
       }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-LWPD-E2-E16",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "LWPD-E2-E16",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/LWPD-E2-E16",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metrics": {
+        "EN": 7.394733540697628,
+        "MI": 5.64330813449225,
+        "FMI": 0.9321131238456718,
+        "PSNR": 14.267958444967979,
+        "Qabf": 0.8835199789468935,
+        "Nabf": 0.010782861878864274,
+        "AG": 21.791562993333276,
+        "SF": 50.754917686680876,
+        "SD": 58.27886286466144,
+        "CC": 0.5051134772176737,
+        "SCD": 1.065790144851811,
+        "SSIM": 0.5298695806976571,
+        "MS_SSIM": 0.5608950671939127,
+        "VIF": 0.4831706192519555,
+        "MI_O": 0.44512313772609957,
+        "MI_S": 5.198184996766152,
+        "VIF_O": 0.01567980287629503,
+        "VIF_S": 0.950661435627616,
+        "SSIM_O": 0.06471325716522049,
+        "SSIM_S": 0.9950259042300936,
+        "MS_SSIM_O": 0.12263652072415793,
+        "MS_SSIM_S": 0.9992817481336754,
+        "CC_O": 0.01084008555556684,
+        "CC_S": 0.9993868688797807,
+        "SCD_O": 0.16605957258014947,
+        "SCD_S": 0.8997305722716615,
+        "PSNR_O": 11.27295252159687,
+        "PSNR_S": 39.765441702966854
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "LWPD-E2-E16",
+            "EN"
+          ],
+          "MI": [
+            "LWPD-E2-E16",
+            "MI"
+          ],
+          "FMI": [
+            "LWPD-E2-E16",
+            "FMI"
+          ],
+          "PSNR": [
+            "LWPD-E2-E16",
+            "PSNR"
+          ],
+          "Qabf": [
+            "LWPD-E2-E16",
+            "Qabf"
+          ],
+          "Nabf": [
+            "LWPD-E2-E16",
+            "Nabf"
+          ],
+          "AG": [
+            "LWPD-E2-E16",
+            "AG"
+          ],
+          "SF": [
+            "LWPD-E2-E16",
+            "SF"
+          ],
+          "SD": [
+            "LWPD-E2-E16",
+            "SD"
+          ],
+          "CC": [
+            "LWPD-E2-E16",
+            "CC"
+          ],
+          "SCD": [
+            "LWPD-E2-E16",
+            "SCD"
+          ],
+          "SSIM": [
+            "LWPD-E2-E16",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "LWPD-E2-E16",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "LWPD-E2-E16",
+            "VIF"
+          ],
+          "MI_O": [
+            "LWPD-E2-E16",
+            "MI_O"
+          ],
+          "MI_S": [
+            "LWPD-E2-E16",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "LWPD-E2-E16",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "LWPD-E2-E16",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "LWPD-E2-E16",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "LWPD-E2-E16",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "LWPD-E2-E16",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "LWPD-E2-E16",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "LWPD-E2-E16",
+            "CC_O"
+          ],
+          "CC_S": [
+            "LWPD-E2-E16",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "LWPD-E2-E16",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "LWPD-E2-E16",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "LWPD-E2-E16",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "LWPD-E2-E16",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-E2-FT",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "E2-FT",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/E2-FT",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth",
+      "checkpoint_sha256": "7b9e25813766d90b2f1934c776eb06c7f3f6c80c7fb6b9ff1fc2f98ea82a591c",
+      "metrics": {
+        "EN": 7.395100787115007,
+        "MI": 5.68758057611305,
+        "FMI": 0.9224001622435284,
+        "PSNR": 14.210992618884152,
+        "Qabf": 0.8836763149052994,
+        "Nabf": 0.024883706741999956,
+        "AG": 21.952125045417368,
+        "SF": 51.029321566118405,
+        "SD": 58.734204980747556,
+        "CC": 0.5042653516599799,
+        "SCD": 1.0358255608237628,
+        "SSIM": 0.5291927072403945,
+        "MS_SSIM": 0.5596957941454279,
+        "VIF": 0.48276650992200104,
+        "MI_O": 0.44607763190358257,
+        "MI_S": 5.241502944209469,
+        "VIF_O": 0.015645758568916465,
+        "VIF_S": 0.9498872612750854,
+        "SSIM_O": 0.06368531991388016,
+        "SSIM_S": 0.9947000945669088,
+        "MS_SSIM_O": 0.12014643227777369,
+        "MS_SSIM_S": 0.9993818706393374,
+        "CC_O": 0.009153976537348705,
+        "CC_S": 0.9993767267826112,
+        "SCD_O": 0.13534799145073184,
+        "SCD_S": 0.9004775693730309,
+        "PSNR_O": 11.218051838383555,
+        "PSNR_S": 39.186895393125155
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "E2-FT",
+            "EN"
+          ],
+          "MI": [
+            "E2-FT",
+            "MI"
+          ],
+          "FMI": [
+            "E2-FT",
+            "FMI"
+          ],
+          "PSNR": [
+            "E2-FT",
+            "PSNR"
+          ],
+          "Qabf": [
+            "E2-FT",
+            "Qabf"
+          ],
+          "Nabf": [
+            "E2-FT",
+            "Nabf"
+          ],
+          "AG": [
+            "E2-FT",
+            "AG"
+          ],
+          "SF": [
+            "E2-FT",
+            "SF"
+          ],
+          "SD": [
+            "E2-FT",
+            "SD"
+          ],
+          "CC": [
+            "E2-FT",
+            "CC"
+          ],
+          "SCD": [
+            "E2-FT",
+            "SCD"
+          ],
+          "SSIM": [
+            "E2-FT",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "E2-FT",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "E2-FT",
+            "VIF"
+          ],
+          "MI_O": [
+            "E2-FT",
+            "MI_O"
+          ],
+          "MI_S": [
+            "E2-FT",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "E2-FT",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "E2-FT",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "E2-FT",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "E2-FT",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "E2-FT",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "E2-FT",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "E2-FT",
+            "CC_O"
+          ],
+          "CC_S": [
+            "E2-FT",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "E2-FT",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "E2-FT",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "E2-FT",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "E2-FT",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-E2-G50",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "E2-G50",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/E2-G50",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth",
+      "checkpoint_sha256": "0474ec1b32e86c840dfc40f6b00eb346b512149438cee5a3f02075076a17fb1f",
+      "metrics": {
+        "EN": 7.379926802691632,
+        "MI": 5.378848934354254,
+        "FMI": 0.9257926432023246,
+        "PSNR": 14.286691200563899,
+        "Qabf": 0.8842470420680894,
+        "Nabf": 0.025733274842832613,
+        "AG": 21.98257883302424,
+        "SF": 51.18775370397146,
+        "SD": 58.36851257887199,
+        "CC": 0.5059836687842476,
+        "SCD": 1.0794110119461247,
+        "SSIM": 0.5280976653351936,
+        "MS_SSIM": 0.560741669512875,
+        "VIF": 0.4773552079621863,
+        "MI_O": 0.44204636062509983,
+        "MI_S": 4.936802573729154,
+        "VIF_O": 0.015711784357004134,
+        "VIF_S": 0.9389986315673684,
+        "SSIM_O": 0.0664032938737959,
+        "SSIM_S": 0.9897920367965913,
+        "MS_SSIM_O": 0.1231377420381763,
+        "MS_SSIM_S": 0.9986325480689984,
+        "CC_O": 0.012906042216282373,
+        "CC_S": 0.9990612953522127,
+        "SCD_O": 0.17901738742107873,
+        "SCD_S": 0.900393624525046,
+        "PSNR_O": 11.319438516957627,
+        "PSNR_S": 37.28047085982696
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "E2-G50",
+            "EN"
+          ],
+          "MI": [
+            "E2-G50",
+            "MI"
+          ],
+          "FMI": [
+            "E2-G50",
+            "FMI"
+          ],
+          "PSNR": [
+            "E2-G50",
+            "PSNR"
+          ],
+          "Qabf": [
+            "E2-G50",
+            "Qabf"
+          ],
+          "Nabf": [
+            "E2-G50",
+            "Nabf"
+          ],
+          "AG": [
+            "E2-G50",
+            "AG"
+          ],
+          "SF": [
+            "E2-G50",
+            "SF"
+          ],
+          "SD": [
+            "E2-G50",
+            "SD"
+          ],
+          "CC": [
+            "E2-G50",
+            "CC"
+          ],
+          "SCD": [
+            "E2-G50",
+            "SCD"
+          ],
+          "SSIM": [
+            "E2-G50",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "E2-G50",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "E2-G50",
+            "VIF"
+          ],
+          "MI_O": [
+            "E2-G50",
+            "MI_O"
+          ],
+          "MI_S": [
+            "E2-G50",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "E2-G50",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "E2-G50",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "E2-G50",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "E2-G50",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "E2-G50",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "E2-G50",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "E2-G50",
+            "CC_O"
+          ],
+          "CC_S": [
+            "E2-G50",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "E2-G50",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "E2-G50",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "E2-G50",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "E2-G50",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-E2-G20",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "E2-G20",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/E2-G20",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth",
+      "checkpoint_sha256": "90d1ee90c795f73151f26e6b4134783c78be14ba417fc27a135f5bfb66cf4a54",
+      "metrics": {
+        "EN": 7.3354603480449585,
+        "MI": 4.313269072027283,
+        "FMI": 0.8319041519658827,
+        "PSNR": 14.572054785368614,
+        "Qabf": 0.8829225431643033,
+        "Nabf": 0.019520835572762962,
+        "AG": 21.84134103216388,
+        "SF": 50.97756133686771,
+        "SD": 55.87212528846033,
+        "CC": 0.5224412231276204,
+        "SCD": 1.2035441055112925,
+        "SSIM": 0.517795857816933,
+        "VIF": 0.4324810276230424,
+        "MI_O": 0.4462430640742352,
+        "MI_S": 3.867026007953047,
+        "VIF_O": 0.019362599879392376,
+        "VIF_S": 0.8455994553666923,
+        "SSIM_O": 0.086543434955517,
+        "SSIM_S": 0.949048280678349,
+        "MS_SSIM_O": 0.15425259572894406,
+        "CC_O": 0.06342920373833866,
+        "CC_S": 0.9814532425169022,
+        "SCD_O": 0.30566303686854257,
+        "SCD_S": 0.89788106864275,
+        "PSNR_O": 12.149938585848268,
+        "PSNR_S": 29.668702836222618
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "E2-G20",
+            "EN"
+          ],
+          "MI": [
+            "E2-G20",
+            "MI"
+          ],
+          "FMI": [
+            "E2-G20",
+            "FMI"
+          ],
+          "PSNR": [
+            "E2-G20",
+            "PSNR"
+          ],
+          "Qabf": [
+            "E2-G20",
+            "Qabf"
+          ],
+          "Nabf": [
+            "E2-G20",
+            "Nabf"
+          ],
+          "AG": [
+            "E2-G20",
+            "AG"
+          ],
+          "SF": [
+            "E2-G20",
+            "SF"
+          ],
+          "SD": [
+            "E2-G20",
+            "SD"
+          ],
+          "CC": [
+            "E2-G20",
+            "CC"
+          ],
+          "SCD": [
+            "E2-G20",
+            "SCD"
+          ],
+          "SSIM": [
+            "E2-G20",
+            "SSIM"
+          ],
+          "VIF": [
+            "E2-G20",
+            "VIF"
+          ],
+          "MI_O": [
+            "E2-G20",
+            "MI_O"
+          ],
+          "MI_S": [
+            "E2-G20",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "E2-G20",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "E2-G20",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "E2-G20",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "E2-G20",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "E2-G20",
+            "MS_SSIM_O"
+          ],
+          "CC_O": [
+            "E2-G20",
+            "CC_O"
+          ],
+          "CC_S": [
+            "E2-G20",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "E2-G20",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "E2-G20",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "E2-G20",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "E2-G20",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R1",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200-R1-SOURCE",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R1",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R1",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 6.533096099585796,
+        "MI": 6.9838474126651136,
+        "FMI": 0.26411134598917135,
+        "PSNR": 14.065694197432094,
+        "Qabf": 0.12957097163803277,
+        "Nabf": 0.0,
+        "AG": 3.6940133253142795,
+        "SF": 7.611554027360448,
+        "SD": 28.024576852361573,
+        "CC": 0.5019146157487685,
+        "SSIM": 0.5292182619085074,
+        "MS_SSIM": 0.5587549231122577,
+        "VIF": 0.50421648095495,
+        "MI_O": 6.533096099585796,
+        "MI_S": 0.45075131307931765,
+        "VIF_O": 0.99999999998453,
+        "VIF_S": 0.008432961925370169,
+        "SSIM_O": 1.0,
+        "SSIM_S": 0.058436523817014766,
+        "MS_SSIM_O": 1.0,
+        "MS_SSIM_S": 0.11750984622451537,
+        "CC_O": 1.0,
+        "CC_S": 0.0038292314975369736,
+        "SCD_O": 0.41079002458788855,
+        "PSNR_S": 11.055394240792282
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R1",
+            "EN"
+          ],
+          "MI": [
+            "R1",
+            "MI"
+          ],
+          "FMI": [
+            "R1",
+            "FMI"
+          ],
+          "PSNR": [
+            "R1",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R1",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R1",
+            "Nabf"
+          ],
+          "AG": [
+            "R1",
+            "AG"
+          ],
+          "SF": [
+            "R1",
+            "SF"
+          ],
+          "SD": [
+            "R1",
+            "SD"
+          ],
+          "CC": [
+            "R1",
+            "CC"
+          ],
+          "SSIM": [
+            "R1",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R1",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R1",
+            "VIF"
+          ],
+          "MI_O": [
+            "R1",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R1",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R1",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R1",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R1",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R1",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R1",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R1",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R1",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R1",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R1",
+            "SCD_O"
+          ],
+          "PSNR_S": [
+            "R1",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R2",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200-R2-SOURCE",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R2",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R2",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.327829878482971,
+        "MI": 7.778581191562289,
+        "FMI": 1.0251096060056164,
+        "PSNR": 14.065694197432094,
+        "Qabf": 0.882431184147627,
+        "Nabf": 0.0,
+        "AG": 21.907052494436165,
+        "SF": 51.12695197613928,
+        "SD": 59.396882334920775,
+        "CC": 0.5019146157487685,
+        "SSIM": 0.5292182619085074,
+        "MS_SSIM": 0.5587549231122577,
+        "VIF": 0.5078015982645718,
+        "MI_O": 0.45075131307931765,
+        "MI_S": 7.327829878482971,
+        "VIF_O": 0.015603196537277675,
+        "VIF_S": 0.999999999991866,
+        "SSIM_O": 0.058436523817014766,
+        "SSIM_S": 1.0,
+        "MS_SSIM_O": 0.11750984622451537,
+        "MS_SSIM_S": 1.0,
+        "CC_O": 0.0038292314975369736,
+        "CC_S": 1.0,
+        "SCD_S": 0.9011372958821877,
+        "PSNR_O": 11.055394240792282
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R2",
+            "EN"
+          ],
+          "MI": [
+            "R2",
+            "MI"
+          ],
+          "FMI": [
+            "R2",
+            "FMI"
+          ],
+          "PSNR": [
+            "R2",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R2",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R2",
+            "Nabf"
+          ],
+          "AG": [
+            "R2",
+            "AG"
+          ],
+          "SF": [
+            "R2",
+            "SF"
+          ],
+          "SD": [
+            "R2",
+            "SD"
+          ],
+          "CC": [
+            "R2",
+            "CC"
+          ],
+          "SSIM": [
+            "R2",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R2",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R2",
+            "VIF"
+          ],
+          "MI_O": [
+            "R2",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R2",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R2",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R2",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R2",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R2",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R2",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R2",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R2",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R2",
+            "CC_S"
+          ],
+          "SCD_S": [
+            "R2",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R2",
+            "PSNR_O"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R3",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R3",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R3",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.157281192789071,
+        "MI": 3.5305508281414664,
+        "FMI": 0.607352781480873,
+        "PSNR": 16.105621055896,
+        "Qabf": 0.8553372013859724,
+        "Nabf": 9.338531189487033e-08,
+        "AG": 16.499312670886717,
+        "SF": 38.41480880382468,
+        "SD": 45.21608945102168,
+        "CC": 0.5709573270623852,
+        "SCD": 1.312673795712232,
+        "SSIM": 0.5353096683843801,
+        "MS_SSIM": 0.5996347603791657,
+        "VIF": 0.36613539784460813,
+        "MI_O": 0.6783265444946668,
+        "MI_S": 2.8522242836468,
+        "VIF_O": 0.026583094929852728,
+        "VIF_S": 0.7056877007593636,
+        "SSIM_O": 0.14082645505325048,
+        "SSIM_S": 0.9297928817155097,
+        "MS_SSIM_O": 0.24501923970590633,
+        "MS_SSIM_S": 0.9494705148798365,
+        "CC_O": 0.15485801626687284,
+        "CC_S": 0.9870566378578977,
+        "SCD_O": 0.41143725896842903,
+        "SCD_S": 0.9012365367438031,
+        "PSNR_O": 13.552351033191648,
+        "PSNR_S": 23.10023668412604
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R3",
+            "EN"
+          ],
+          "MI": [
+            "R3",
+            "MI"
+          ],
+          "FMI": [
+            "R3",
+            "FMI"
+          ],
+          "PSNR": [
+            "R3",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R3",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R3",
+            "Nabf"
+          ],
+          "AG": [
+            "R3",
+            "AG"
+          ],
+          "SF": [
+            "R3",
+            "SF"
+          ],
+          "SD": [
+            "R3",
+            "SD"
+          ],
+          "CC": [
+            "R3",
+            "CC"
+          ],
+          "SCD": [
+            "R3",
+            "SCD"
+          ],
+          "SSIM": [
+            "R3",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R3",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R3",
+            "VIF"
+          ],
+          "MI_O": [
+            "R3",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R3",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R3",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R3",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R3",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R3",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R3",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R3",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R3",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R3",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R3",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "R3",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R3",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "R3",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R4",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R4",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R4",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 6.731019789663828,
+        "MI": 2.444891717506967,
+        "FMI": 0.35432847470030526,
+        "PSNR": 17.075539072065368,
+        "Qabf": 0.4625760164521968,
+        "Nabf": 3.705624618358098e-08,
+        "AG": 11.252323496589414,
+        "SF": 25.896139158966797,
+        "SD": 33.13894221695009,
+        "CC": 0.6580867414940618,
+        "SCD": 1.3124273498139811,
+        "SSIM": 0.5186289413014513,
+        "MS_SSIM": 0.6214220845581769,
+        "VIF": 0.2489730839587098,
+        "MI_O": 0.8025548086326932,
+        "MI_S": 1.6423369088742736,
+        "VIF_O": 0.06148700955519363,
+        "VIF_S": 0.436459158362226,
+        "SSIM_O": 0.2969612309281668,
+        "SSIM_S": 0.7402966516747358,
+        "MS_SSIM_O": 0.45355480695231515,
+        "MS_SSIM_S": 0.7668556580789538,
+        "CC_O": 0.41428479615848324,
+        "CC_S": 0.9018886868296403,
+        "SCD_O": 0.41114948814344665,
+        "SCD_S": 0.9012778616705345,
+        "PSNR_O": 17.069313794652246,
+        "PSNR_S": 17.08177873809093
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R4",
+            "EN"
+          ],
+          "MI": [
+            "R4",
+            "MI"
+          ],
+          "FMI": [
+            "R4",
+            "FMI"
+          ],
+          "PSNR": [
+            "R4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R4",
+            "Nabf"
+          ],
+          "AG": [
+            "R4",
+            "AG"
+          ],
+          "SF": [
+            "R4",
+            "SF"
+          ],
+          "SD": [
+            "R4",
+            "SD"
+          ],
+          "CC": [
+            "R4",
+            "CC"
+          ],
+          "SCD": [
+            "R4",
+            "SCD"
+          ],
+          "SSIM": [
+            "R4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R4",
+            "VIF"
+          ],
+          "MI_O": [
+            "R4",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R4",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R4",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R4",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R4",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R4",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R4",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R4",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R4",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R4",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R4",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "R4",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R4",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "R4",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R5",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R5",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R5",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 6.52878020863596,
+        "MI": 2.2138419809902827,
+        "FMI": 0.2019709980071388,
+        "PSNR": 16.106525206303196,
+        "Qabf": 0.11461582236724743,
+        "Nabf": 9.176946398799792e-08,
+        "AG": 6.42570355992362,
+        "SF": 14.074372882417759,
+        "SD": 26.026430545770125,
+        "CC": 0.6907914321852582,
+        "SCD": 1.3121877835214357,
+        "SSIM": 0.5178294927864077,
+        "MS_SSIM": 0.6294586632135154,
+        "VIF": 0.19373384295622478,
+        "MI_O": 1.3472094206072103,
+        "MI_S": 0.8666325603830723,
+        "VIF_O": 0.19698158599639867,
+        "VIF_S": 0.1904860999160509,
+        "SSIM_O": 0.6061109937371106,
+        "SSIM_S": 0.42954799183570486,
+        "MS_SSIM_O": 0.7647663196324838,
+        "CC_O": 0.7929424044347961,
+        "CC_S": 0.58864045993572,
+        "SCD_O": 0.4109567498960158,
+        "SCD_S": 0.90123103362542,
+        "PSNR_O": 23.095710544577006,
+        "PSNR_S": 13.553857751597661
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R5",
+            "EN"
+          ],
+          "MI": [
+            "R5",
+            "MI"
+          ],
+          "FMI": [
+            "R5",
+            "FMI"
+          ],
+          "PSNR": [
+            "R5",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R5",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R5",
+            "Nabf"
+          ],
+          "AG": [
+            "R5",
+            "AG"
+          ],
+          "SF": [
+            "R5",
+            "SF"
+          ],
+          "SD": [
+            "R5",
+            "SD"
+          ],
+          "CC": [
+            "R5",
+            "CC"
+          ],
+          "SCD": [
+            "R5",
+            "SCD"
+          ],
+          "SSIM": [
+            "R5",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R5",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R5",
+            "VIF"
+          ],
+          "MI_O": [
+            "R5",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R5",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R5",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R5",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R5",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R5",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R5",
+            "MS_SSIM_O"
+          ],
+          "CC_O": [
+            "R5",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R5",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R5",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "R5",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R5",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "R5",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R6",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R6",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R6",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metrics": {
+        "EN": 7.319535539756691,
+        "MI": 4.363200928071698,
+        "FMI": 0.7872733231104015,
+        "PSNR": 15.100993811983349,
+        "Qabf": 0.8827787260440846,
+        "Nabf": 0.0002456052540210446,
+        "AG": 19.62365261023524,
+        "SF": 45.687781036443575,
+        "SD": 52.57998860397012,
+        "CC": 0.5301369398230258,
+        "SCD": 1.2860090061175151,
+        "SSIM": 0.5346961538960319,
+        "MS_SSIM": 0.5788896271434463,
+        "VIF": 0.43998447353583786,
+        "MI_O": 0.49196372642769703,
+        "MI_S": 3.8712372016440004,
+        "VIF_O": 0.018830317915640164,
+        "VIF_S": 0.8611386291560357,
+        "SSIM_O": 0.0914900346468823,
+        "SSIM_S": 0.9779022731451815,
+        "MS_SSIM_O": 0.1673270894232228,
+        "MS_SSIM_S": 0.9897028645187848,
+        "CC_O": 0.06284575941980626,
+        "CC_S": 0.9974281202262454,
+        "SCD_O": 0.38628038061122,
+        "SCD_S": 0.8997286255062952,
+        "PSNR_O": 12.18810993485813,
+        "PSNR_S": 29.15293156739729
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R6",
+            "EN"
+          ],
+          "MI": [
+            "R6",
+            "MI"
+          ],
+          "FMI": [
+            "R6",
+            "FMI"
+          ],
+          "PSNR": [
+            "R6",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R6",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R6",
+            "Nabf"
+          ],
+          "AG": [
+            "R6",
+            "AG"
+          ],
+          "SF": [
+            "R6",
+            "SF"
+          ],
+          "SD": [
+            "R6",
+            "SD"
+          ],
+          "CC": [
+            "R6",
+            "CC"
+          ],
+          "SCD": [
+            "R6",
+            "SCD"
+          ],
+          "SSIM": [
+            "R6",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R6",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R6",
+            "VIF"
+          ],
+          "MI_O": [
+            "R6",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R6",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R6",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R6",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R6",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R6",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R6",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R6",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R6",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R6",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R6",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "R6",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R6",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "R6",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R7",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R7",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R7",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metrics": {
+        "EN": 7.221852521602114,
+        "MI": 3.573997362020908,
+        "FMI": 0.6553799737187412,
+        "PSNR": 15.874988738879257,
+        "Qabf": 0.8717988146770509,
+        "Nabf": 0.00011953940051944855,
+        "AG": 17.473529227929575,
+        "SF": 40.63760340333311,
+        "SD": 47.07731287366843,
+        "CC": 0.5588774398693488,
+        "SCD": 1.3007239739938015,
+        "SSIM": 0.5349733385926678,
+        "MS_SSIM": 0.5938890881145578,
+        "VIF": 0.38466945441490163,
+        "MI_O": 0.533103257598149,
+        "MI_S": 3.040894104422758,
+        "VIF_O": 0.023694729210588576,
+        "VIF_S": 0.7456441796192146,
+        "SSIM_O": 0.12608752681043714,
+        "SSIM_S": 0.9438591503748984,
+        "MS_SSIM_O": 0.22100990682244587,
+        "MS_SSIM_S": 0.9634425759470101,
+        "CC_O": 0.12696690310636155,
+        "CC_S": 0.9907879766323359,
+        "SCD_O": 0.40099749983415117,
+        "SCD_S": 0.8997264741596502,
+        "PSNR_O": 13.211118511339986,
+        "PSNR_S": 24.172082385613717
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R7",
+            "EN"
+          ],
+          "MI": [
+            "R7",
+            "MI"
+          ],
+          "FMI": [
+            "R7",
+            "FMI"
+          ],
+          "PSNR": [
+            "R7",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R7",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R7",
+            "Nabf"
+          ],
+          "AG": [
+            "R7",
+            "AG"
+          ],
+          "SF": [
+            "R7",
+            "SF"
+          ],
+          "SD": [
+            "R7",
+            "SD"
+          ],
+          "CC": [
+            "R7",
+            "CC"
+          ],
+          "SCD": [
+            "R7",
+            "SCD"
+          ],
+          "SSIM": [
+            "R7",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R7",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R7",
+            "VIF"
+          ],
+          "MI_O": [
+            "R7",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R7",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R7",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R7",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R7",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R7",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R7",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R7",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R7",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R7",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R7",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "R7",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R7",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "R7",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R8",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R8",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R8",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metrics": {
+        "EN": 7.109650775103489,
+        "MI": 3.035166240646801,
+        "FMI": 0.5342715914358712,
+        "PSNR": 16.51734650168104,
+        "Qabf": 0.8273911730935936,
+        "Nabf": 7.846168211047704e-05,
+        "AG": 15.344633803047863,
+        "SF": 35.61156717016351,
+        "SD": 41.84686084274887,
+        "CC": 0.5912829532284867,
+        "SCD": 1.305137788230142,
+        "SSIM": 0.5316186618728636,
+        "MS_SSIM": 0.6058155980855339,
+        "VIF": 0.3330390443632647,
+        "MI_O": 0.5812659014205134,
+        "MI_S": 2.4539003392262875,
+        "VIF_O": 0.03126409575446926,
+        "VIF_S": 0.6348139929720601,
+        "SSIM_O": 0.170630687825248,
+        "SSIM_S": 0.8926066359204791,
+        "MS_SSIM_O": 0.28640503490627295,
+        "MS_SSIM_S": 0.9172293922301415,
+        "CC_O": 0.20661652774557815,
+        "CC_S": 0.9759493787113953,
+        "SCD_O": 0.4054187433506229,
+        "SCD_S": 0.8997190448795194,
+        "PSNR_O": 14.370912787852735,
+        "PSNR_S": 21.007218005549827
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R8",
+            "EN"
+          ],
+          "MI": [
+            "R8",
+            "MI"
+          ],
+          "FMI": [
+            "R8",
+            "FMI"
+          ],
+          "PSNR": [
+            "R8",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R8",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R8",
+            "Nabf"
+          ],
+          "AG": [
+            "R8",
+            "AG"
+          ],
+          "SF": [
+            "R8",
+            "SF"
+          ],
+          "SD": [
+            "R8",
+            "SD"
+          ],
+          "CC": [
+            "R8",
+            "CC"
+          ],
+          "SCD": [
+            "R8",
+            "SCD"
+          ],
+          "SSIM": [
+            "R8",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R8",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R8",
+            "VIF"
+          ],
+          "MI_O": [
+            "R8",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R8",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R8",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R8",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R8",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R8",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R8",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R8",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R8",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R8",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R8",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "R8",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R8",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "R8",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R9",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R9",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R9",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metrics": {
+        "EN": 6.9888007076659555,
+        "MI": 2.636130143113835,
+        "FMI": 0.45254786328623503,
+        "PSNR": 16.939296284356683,
+        "Qabf": 0.6953603481825807,
+        "Nabf": 5.39733004645435e-05,
+        "AG": 13.244668943845554,
+        "SF": 30.621247196654913,
+        "SD": 37.00129263673561,
+        "CC": 0.6263044076499004,
+        "SCD": 1.3071947394415424,
+        "SSIM": 0.5253730547788887,
+        "MS_SSIM": 0.6147307755641084,
+        "VIF": 0.2866959836662408,
+        "MI_O": 0.6487445467987126,
+        "MI_S": 1.9873855963151221,
+        "VIF_O": 0.043277000862885856,
+        "VIF_S": 0.5301149664695957,
+        "SSIM_O": 0.22811036891461825,
+        "SSIM_S": 0.8226357406431591,
+        "MS_SSIM_O": 0.36589996793576224,
+        "MS_SSIM_S": 0.8487367725433441,
+        "CC_O": 0.3055333120256537,
+        "CC_S": 0.9470755032741471,
+        "SCD_O": 0.40748086219351215,
+        "SCD_S": 0.8997138772480304,
+        "PSNR_O": 15.70981335792703,
+        "PSNR_S": 18.68831932343258
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R9",
+            "EN"
+          ],
+          "MI": [
+            "R9",
+            "MI"
+          ],
+          "FMI": [
+            "R9",
+            "FMI"
+          ],
+          "PSNR": [
+            "R9",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R9",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R9",
+            "Nabf"
+          ],
+          "AG": [
+            "R9",
+            "AG"
+          ],
+          "SF": [
+            "R9",
+            "SF"
+          ],
+          "SD": [
+            "R9",
+            "SD"
+          ],
+          "CC": [
+            "R9",
+            "CC"
+          ],
+          "SCD": [
+            "R9",
+            "SCD"
+          ],
+          "SSIM": [
+            "R9",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R9",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R9",
+            "VIF"
+          ],
+          "MI_O": [
+            "R9",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R9",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R9",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R9",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R9",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R9",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R9",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R9",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R9",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R9",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R9",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "R9",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R9",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "R9",
+            "PSNR_S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-ICCR-V2-VAL200-OFFSET200-R10",
+      "comparable_group": "QXS-ICCR-V2-VAL200-OFFSET200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 200,
+      "sample_count": 200,
+      "task": "fusion_diagnostic",
+      "status": "development_validation",
+      "method": "R10",
+      "result_dir": "test_result/e2_iccr_validation_v2/val200/offset200/R10",
+      "metadata_path": "test_result/e2_iccr_validation_v2/val200/offset200/run_metadata.json",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metrics": {
+        "EN": 6.734163774370123,
+        "MI": 2.149778823781742,
+        "FMI": 0.2744206495083504,
+        "PSNR": 16.86515437193544,
+        "Qabf": 0.23558145174035303,
+        "Nabf": 2.2605668561305914e-05,
+        "AG": 9.189496223225934,
+        "SF": 20.85115630412023,
+        "SD": 29.170838030849872,
+        "CC": 0.6882019628290951,
+        "SCD": 1.3090631713964485,
+        "SSIM": 0.5118572564996566,
+        "MS_SSIM": 0.6257203151010253,
+        "VIF": 0.21378077052468142,
+        "MI_O": 0.9040666486171895,
+        "MI_S": 1.2457121751645526,
+        "VIF_O": 0.09585281213359248,
+        "VIF_S": 0.33170872891577036,
+        "SSIM_O": 0.40093560657040556,
+        "SSIM_S": 0.6227789064289078,
+        "MS_SSIM_O": 0.5744464760132945,
+        "MS_SSIM_S": 0.6433813885839658,
+        "CC_O": 0.5689510438111239,
+        "CC_S": 0.8074528818470662,
+        "SCD_O": 0.409384786580196,
+        "SCD_S": 0.8996783848162524,
+        "PSNR_O": 19.231331191325374,
+        "PSNR_S": 15.347255652170116
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R10",
+            "EN"
+          ],
+          "MI": [
+            "R10",
+            "MI"
+          ],
+          "FMI": [
+            "R10",
+            "FMI"
+          ],
+          "PSNR": [
+            "R10",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R10",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R10",
+            "Nabf"
+          ],
+          "AG": [
+            "R10",
+            "AG"
+          ],
+          "SF": [
+            "R10",
+            "SF"
+          ],
+          "SD": [
+            "R10",
+            "SD"
+          ],
+          "CC": [
+            "R10",
+            "CC"
+          ],
+          "SCD": [
+            "R10",
+            "SCD"
+          ],
+          "SSIM": [
+            "R10",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R10",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R10",
+            "VIF"
+          ],
+          "MI_O": [
+            "R10",
+            "MI_O"
+          ],
+          "MI_S": [
+            "R10",
+            "MI_S"
+          ],
+          "VIF_O": [
+            "R10",
+            "VIF_O"
+          ],
+          "VIF_S": [
+            "R10",
+            "VIF_S"
+          ],
+          "SSIM_O": [
+            "R10",
+            "SSIM_O"
+          ],
+          "SSIM_S": [
+            "R10",
+            "SSIM_S"
+          ],
+          "MS_SSIM_O": [
+            "R10",
+            "MS_SSIM_O"
+          ],
+          "MS_SSIM_S": [
+            "R10",
+            "MS_SSIM_S"
+          ],
+          "CC_O": [
+            "R10",
+            "CC_O"
+          ],
+          "CC_S": [
+            "R10",
+            "CC_S"
+          ],
+          "SCD_O": [
+            "R10",
+            "SCD_O"
+          ],
+          "SCD_S": [
+            "R10",
+            "SCD_S"
+          ],
+          "PSNR_O": [
+            "R10",
+            "PSNR_O"
+          ],
+          "PSNR_S": [
+            "R10",
+            "PSNR_S"
+          ]
+        }
+      }
     }
   ]
 }

@@ -1555,6 +1555,58 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-HCFDR-V1-FROZEN-SEED42-VAL1000-EPOCH04-JOINT-REF-FMI-CF2_E02`：`test_result/e2_hcfdr_v1_frozen/val1000/epoch_004_joint_v1/registry_metrics.json`；checkpoint `models/e2_cfdr_v21_frozen/seed42/CF2/epoch_002.pth`。
 - `QXS-HCFDR-V1-FROZEN-SEED42-VAL1000-EPOCH04-JOINT-REF-FMI-H2_E02`：`test_result/e2_hcfdr_v1_frozen/val1000/epoch_004_joint_v1/registry_metrics.json`；checkpoint `models/e2_hcfdr_v1_frozen/seed42/H2/epoch_002.pth`。
 
+## QXS-ICCR-V2-VAL200-OFFSET200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-ICCR-V2-VAL200-OFFSET200-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | val@200 | 200 | EN=7.3947, MI=5.6433, FMI=0.9321, PSNR=14.2680, Qabf=0.8835, Nabf=0.0108, AG=21.7916, SF=50.7549, SD=58.2789, CC=0.5051, SCD=1.0658, SSIM=0.5299, MS_SSIM=0.5609, VIF=0.4832, MI_O=0.4451, MI_S=5.1982, VIF_O=0.0157, VIF_S=0.9507, SSIM_O=0.0647, SSIM_S=0.9950, MS_SSIM_O=0.1226, MS_SSIM_S=0.9993, CC_O=0.0108, CC_S=0.9994, SCD_O=0.1661, SCD_S=0.8997, PSNR_O=11.2730, PSNR_S=39.7654 |
+| QXS-ICCR-V2-VAL200-OFFSET200-E2-FT | E2-FT | development_validation | val@200 | 200 | EN=7.3951, MI=5.6876, FMI=0.9224, PSNR=14.2110, Qabf=0.8837, Nabf=0.0249, AG=21.9521, SF=51.0293, SD=58.7342, CC=0.5043, SCD=1.0358, SSIM=0.5292, MS_SSIM=0.5597, VIF=0.4828, MI_O=0.4461, MI_S=5.2415, VIF_O=0.0156, VIF_S=0.9499, SSIM_O=0.0637, SSIM_S=0.9947, MS_SSIM_O=0.1201, MS_SSIM_S=0.9994, CC_O=0.0092, CC_S=0.9994, SCD_O=0.1353, SCD_S=0.9005, PSNR_O=11.2181, PSNR_S=39.1869 |
+| QXS-ICCR-V2-VAL200-OFFSET200-E2-G50 | E2-G50 | development_validation | val@200 | 200 | EN=7.3799, MI=5.3788, FMI=0.9258, PSNR=14.2867, Qabf=0.8842, Nabf=0.0257, AG=21.9826, SF=51.1878, SD=58.3685, CC=0.5060, SCD=1.0794, SSIM=0.5281, MS_SSIM=0.5607, VIF=0.4774, MI_O=0.4420, MI_S=4.9368, VIF_O=0.0157, VIF_S=0.9390, SSIM_O=0.0664, SSIM_S=0.9898, MS_SSIM_O=0.1231, MS_SSIM_S=0.9986, CC_O=0.0129, CC_S=0.9991, SCD_O=0.1790, SCD_S=0.9004, PSNR_O=11.3194, PSNR_S=37.2805 |
+| QXS-ICCR-V2-VAL200-OFFSET200-E2-G20 | E2-G20 | development_validation | val@200 | 200 | EN=7.3355, MI=4.3133, FMI=0.8319, PSNR=14.5721, Qabf=0.8829, Nabf=0.0195, AG=21.8413, SF=50.9776, SD=55.8721, CC=0.5224, SCD=1.2035, SSIM=0.5178, VIF=0.4325, MI_O=0.4462, MI_S=3.8670, VIF_O=0.0194, VIF_S=0.8456, SSIM_O=0.0865, SSIM_S=0.9490, MS_SSIM_O=0.1543, CC_O=0.0634, CC_S=0.9815, SCD_O=0.3057, SCD_S=0.8979, PSNR_O=12.1499, PSNR_S=29.6687 |
+| QXS-ICCR-V2-VAL200-OFFSET200-R3 | R3 | development_validation | val@200 | 200 | EN=7.1573, MI=3.5306, FMI=0.6074, PSNR=16.1056, Qabf=0.8553, Nabf=0.0000, AG=16.4993, SF=38.4148, SD=45.2161, CC=0.5710, SCD=1.3127, SSIM=0.5353, MS_SSIM=0.5996, VIF=0.3661, MI_O=0.6783, MI_S=2.8522, VIF_O=0.0266, VIF_S=0.7057, SSIM_O=0.1408, SSIM_S=0.9298, MS_SSIM_O=0.2450, MS_SSIM_S=0.9495, CC_O=0.1549, CC_S=0.9871, SCD_O=0.4114, SCD_S=0.9012, PSNR_O=13.5524, PSNR_S=23.1002 |
+| QXS-ICCR-V2-VAL200-OFFSET200-R4 | R4 | development_validation | val@200 | 200 | EN=6.7310, MI=2.4449, FMI=0.3543, PSNR=17.0755, Qabf=0.4626, Nabf=0.0000, AG=11.2523, SF=25.8961, SD=33.1389, CC=0.6581, SCD=1.3124, SSIM=0.5186, MS_SSIM=0.6214, VIF=0.2490, MI_O=0.8026, MI_S=1.6423, VIF_O=0.0615, VIF_S=0.4365, SSIM_O=0.2970, SSIM_S=0.7403, MS_SSIM_O=0.4536, MS_SSIM_S=0.7669, CC_O=0.4143, CC_S=0.9019, SCD_O=0.4111, SCD_S=0.9013, PSNR_O=17.0693, PSNR_S=17.0818 |
+| QXS-ICCR-V2-VAL200-OFFSET200-R5 | R5 | development_validation | val@200 | 200 | EN=6.5288, MI=2.2138, FMI=0.2020, PSNR=16.1065, Qabf=0.1146, Nabf=0.0000, AG=6.4257, SF=14.0744, SD=26.0264, CC=0.6908, SCD=1.3122, SSIM=0.5178, MS_SSIM=0.6295, VIF=0.1937, MI_O=1.3472, MI_S=0.8666, VIF_O=0.1970, VIF_S=0.1905, SSIM_O=0.6061, SSIM_S=0.4295, MS_SSIM_O=0.7648, CC_O=0.7929, CC_S=0.5886, SCD_O=0.4110, SCD_S=0.9012, PSNR_O=23.0957, PSNR_S=13.5539 |
+| QXS-ICCR-V2-VAL200-OFFSET200-R6 | R6 | development_validation | val@200 | 200 | EN=7.3195, MI=4.3632, FMI=0.7873, PSNR=15.1010, Qabf=0.8828, Nabf=0.0002, AG=19.6237, SF=45.6878, SD=52.5800, CC=0.5301, SCD=1.2860, SSIM=0.5347, MS_SSIM=0.5789, VIF=0.4400, MI_O=0.4920, MI_S=3.8712, VIF_O=0.0188, VIF_S=0.8611, SSIM_O=0.0915, SSIM_S=0.9779, MS_SSIM_O=0.1673, MS_SSIM_S=0.9897, CC_O=0.0628, CC_S=0.9974, SCD_O=0.3863, SCD_S=0.8997, PSNR_O=12.1881, PSNR_S=29.1529 |
+| QXS-ICCR-V2-VAL200-OFFSET200-R7 | R7 | development_validation | val@200 | 200 | EN=7.2219, MI=3.5740, FMI=0.6554, PSNR=15.8750, Qabf=0.8718, Nabf=0.0001, AG=17.4735, SF=40.6376, SD=47.0773, CC=0.5589, SCD=1.3007, SSIM=0.5350, MS_SSIM=0.5939, VIF=0.3847, MI_O=0.5331, MI_S=3.0409, VIF_O=0.0237, VIF_S=0.7456, SSIM_O=0.1261, SSIM_S=0.9439, MS_SSIM_O=0.2210, MS_SSIM_S=0.9634, CC_O=0.1270, CC_S=0.9908, SCD_O=0.4010, SCD_S=0.8997, PSNR_O=13.2111, PSNR_S=24.1721 |
+| QXS-ICCR-V2-VAL200-OFFSET200-R8 | R8 | development_validation | val@200 | 200 | EN=7.1097, MI=3.0352, FMI=0.5343, PSNR=16.5173, Qabf=0.8274, Nabf=0.0001, AG=15.3446, SF=35.6116, SD=41.8469, CC=0.5913, SCD=1.3051, SSIM=0.5316, MS_SSIM=0.6058, VIF=0.3330, MI_O=0.5813, MI_S=2.4539, VIF_O=0.0313, VIF_S=0.6348, SSIM_O=0.1706, SSIM_S=0.8926, MS_SSIM_O=0.2864, MS_SSIM_S=0.9172, CC_O=0.2066, CC_S=0.9759, SCD_O=0.4054, SCD_S=0.8997, PSNR_O=14.3709, PSNR_S=21.0072 |
+| QXS-ICCR-V2-VAL200-OFFSET200-R9 | R9 | development_validation | val@200 | 200 | EN=6.9888, MI=2.6361, FMI=0.4525, PSNR=16.9393, Qabf=0.6954, Nabf=0.0001, AG=13.2447, SF=30.6212, SD=37.0013, CC=0.6263, SCD=1.3072, SSIM=0.5254, MS_SSIM=0.6147, VIF=0.2867, MI_O=0.6487, MI_S=1.9874, VIF_O=0.0433, VIF_S=0.5301, SSIM_O=0.2281, SSIM_S=0.8226, MS_SSIM_O=0.3659, MS_SSIM_S=0.8487, CC_O=0.3055, CC_S=0.9471, SCD_O=0.4075, SCD_S=0.8997, PSNR_O=15.7098, PSNR_S=18.6883 |
+| QXS-ICCR-V2-VAL200-OFFSET200-R10 | R10 | development_validation | val@200 | 200 | EN=6.7342, MI=2.1498, FMI=0.2744, PSNR=16.8652, Qabf=0.2356, Nabf=0.0000, AG=9.1895, SF=20.8512, SD=29.1708, CC=0.6882, SCD=1.3091, SSIM=0.5119, MS_SSIM=0.6257, VIF=0.2138, MI_O=0.9041, MI_S=1.2457, VIF_O=0.0959, VIF_S=0.3317, SSIM_O=0.4009, SSIM_S=0.6228, MS_SSIM_O=0.5744, MS_SSIM_S=0.6434, CC_O=0.5690, CC_S=0.8075, SCD_O=0.4094, SCD_S=0.8997, PSNR_O=19.2313, PSNR_S=15.3473 |
+
+来源：
+
+- `QXS-ICCR-V2-VAL200-OFFSET200-LWPD-E2-E16`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-E2-FT`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-E2-G50`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-E2-G20`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-R3`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-R4`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-R5`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-R6`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-R7`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-R8`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-R9`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-ICCR-V2-VAL200-OFFSET200-R10`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-ICCR-V2-VAL200-OFFSET200-R1-SOURCE
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-ICCR-V2-VAL200-OFFSET200-R1 | R1 | development_validation | val@200 | 200 | EN=6.5331, MI=6.9838, FMI=0.2641, PSNR=14.0657, Qabf=0.1296, Nabf=0.0000, AG=3.6940, SF=7.6116, SD=28.0246, CC=0.5019, SSIM=0.5292, MS_SSIM=0.5588, VIF=0.5042, MI_O=6.5331, MI_S=0.4508, VIF_O=1.0000, VIF_S=0.0084, SSIM_O=1.0000, SSIM_S=0.0584, MS_SSIM_O=1.0000, MS_SSIM_S=0.1175, CC_O=1.0000, CC_S=0.0038, SCD_O=0.4108, PSNR_S=11.0554 |
+
+来源：
+
+- `QXS-ICCR-V2-VAL200-OFFSET200-R1`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`。
+
+## QXS-ICCR-V2-VAL200-OFFSET200-R2-SOURCE
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-ICCR-V2-VAL200-OFFSET200-R2 | R2 | development_validation | val@200 | 200 | EN=7.3278, MI=7.7786, FMI=1.0251, PSNR=14.0657, Qabf=0.8824, Nabf=0.0000, AG=21.9071, SF=51.1270, SD=59.3969, CC=0.5019, SSIM=0.5292, MS_SSIM=0.5588, VIF=0.5078, MI_O=0.4508, MI_S=7.3278, VIF_O=0.0156, VIF_S=1.0000, SSIM_O=0.0584, SSIM_S=1.0000, MS_SSIM_O=0.1175, MS_SSIM_S=1.0000, CC_O=0.0038, CC_S=1.0000, SCD_S=0.9011, PSNR_O=11.0554 |
+
+来源：
+
+- `QXS-ICCR-V2-VAL200-OFFSET200-R2`：`test_result/e2_iccr_validation_v2/val200/offset200/registry_metrics.json`。
+
 ## QXS-LOCAL-EXCHANGE-SCALE-V1-SCENE4-full
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
