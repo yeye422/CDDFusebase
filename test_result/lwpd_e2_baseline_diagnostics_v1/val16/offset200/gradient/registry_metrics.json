@@ -1,0 +1,14 @@
+{
+  "E2-shared": {
+    "fusion_dot_optical": -59.30659458317883,
+    "intensity_dot_optical": 5.680345595212627,
+    "weighted_gradient_dot_optical": -64.98694065606144,
+    "optical_dot_optical": 10.294076918536765
+  },
+  "E2-joint": {
+    "fusion_dot_optical": -67.66145903513008,
+    "intensity_dot_optical": 7.045888315110893,
+    "weighted_gradient_dot_optical": -74.70734795348153,
+    "optical_dot_optical": 12.511498104052649
+  }
+}

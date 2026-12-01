@@ -1,6 +1,6 @@
 # 测试输出目录记录
 
-更新时间：2026-11-27  
+更新时间：2026-12-01  
 来源：`EXPERIMENT_REGISTRY.json`（自动生成，请勿手工修改表格）
 
 ## 维护规则
@@ -343,6 +343,34 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_rddr_fixed_v1/val200/first200/R1` | `QXS-RDDR-FIXED-V1-CF1-E04-VAL200-FIRST200-REF-FMI-R1`：温和协调 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-RDDR-FIXED-V1-CF1-E04-VAL200-FIRST200-REF-FMI |
 | `test_result/e2_rddr_fixed_v1/val200/first200/R2` | `QXS-RDDR-FIXED-V1-CF1-E04-VAL200-FIRST200-REF-FMI-R2`：中等协调 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-RDDR-FIXED-V1-CF1-E04-VAL200-FIRST200-REF-FMI |
 | `test_result/e2_rddr_fixed_v1/val200/first200/R3` | `QXS-RDDR-FIXED-V1-CF1-E04-VAL200-FIRST200-REF-FMI-R3`：完全协调 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-RDDR-FIXED-V1-CF1-E04-VAL200-FIRST200-REF-FMI |
+| `test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/LWPD-E2-E16` | `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-LWPD-E2-E16`：LWPD-E2-E16 | development_validation | QXS-SAROPT / test@0 | 1000 | QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0 |
+| `test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/U2Fusion` | `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-U2Fusion`：U2Fusion | development_validation | QXS-SAROPT / test@0 | 1000 | QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0 |
+| `test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/Laplacian` | `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-Laplacian`：Laplacian | development_validation | QXS-SAROPT / test@0 | 1000 | QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0 |
+| `test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/SwinFusion` | `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-SwinFusion`：SwinFusion | development_validation | QXS-SAROPT / test@0 | 1000 | QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0 |
+| `test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/MLFuse` | `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-MLFuse`：MLFuse | development_validation | QXS-SAROPT / test@0 | 1000 | QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0 |
+| `test_result/lwpd_e2_baseline_diagnostics_v1/val16/offset200/gradient/E2-shared` | `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200-E2-shared`：E2-shared | development_validation | QXS-SAROPT / val@200 | 16 | QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200 |
+| `test_result/lwpd_e2_baseline_diagnostics_v1/val16/offset200/gradient/E2-joint` | `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200-E2-joint`：E2-joint | development_validation | QXS-SAROPT / val@200 | 16 | QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200 |
+| `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT` | `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-FT`：E2-FT | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-FT |
+| `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50` | `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G50`：E2-G50 | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G50 |
+| `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20` | `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G20`：E2-G20 | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G20 |
+| `test_result/lwpd_e2_gradient_weight_v1/val200/offset200/LWPD-E2-E16` | `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-LWPD-E2-E16`：LWPD-E2-E16 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200 |
+| `test_result/lwpd_e2_gradient_weight_v1/val200/offset200/E2-FT` | `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-FT`：E2-FT | development_validation | QXS-SAROPT / val@200 | 200 | QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200 |
+| `test_result/lwpd_e2_gradient_weight_v1/val200/offset200/E2-G50` | `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-G50`：E2-G50 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200 |
+| `test_result/lwpd_e2_gradient_weight_v1/val200/offset200/E2-G20` | `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-G20`：E2-G20 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/LWPD-E2-E16` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-LWPD-E2-E16`：LWPD-E2-E16 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/E2-FT` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-FT`：E2-FT | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/E2-G50` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-G50`：E2-G50 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/E2-G20` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-G20`：E2-G20 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R1` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R1`：R1 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R2` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R2`：R2 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R3` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R3`：R3 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R4` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R4`：R4 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R5` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R5`：R5 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R6` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R6`：R6 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R7` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R7`：R7 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R8` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R8`：R8 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R9` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R9`：R9 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
+| `test_result/e2_iccr_screen_v1/val200/offset200/R10` | `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R10`：R10 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200 |
 
 ## 当前 SPD 主线目录
 

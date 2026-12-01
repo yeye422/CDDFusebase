@@ -1,6 +1,6 @@
 # 实验数据索引
 
-更新时间：2026-11-27  
+更新时间：2026-12-01  
 Schema：v1
 
 ## 使用规则
@@ -664,6 +664,42 @@ cd /d D:\#imageInfusion\CDDFuse
 来源：
 
 - `E2-GENERAL-LOSS-V1-S-SEED42-TRAIN8000`：`models/e2_general_loss_v1/s_seed42/history.csv`；checkpoint `models/e2_general_loss_v1/s_seed42/epoch_016.pth`。
+
+## QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | val@200 | 200 | 0.9321 | 0.8835 | 0.0108 | 0.5299 | 0.5608 | 0.4832 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-FT | E2-FT | development_validation | val@200 | 200 | 0.9224 | 0.8837 | 0.0249 | 0.5292 | 0.5596 | 0.4828 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-G50 | E2-G50 | development_validation | val@200 | 200 | 0.9258 | 0.8842 | 0.0257 | 0.5281 | 0.5606 | 0.4774 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-G20 | E2-G20 | development_validation | val@200 | 200 | 0.8319 | 0.8829 | 0.0195 | 0.5178 | 0.5668 | 0.4325 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R1 | R1 | development_validation | val@200 | 200 | 0.2641 | 0.1296 | 0.0000 | 0.5292 | 0.5583 | 0.5042 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R2 | R2 | development_validation | val@200 | 200 | 1.0251 | 0.8824 | 0.0000 | 0.5292 | 0.5583 | 0.5078 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R3 | R3 | development_validation | val@200 | 200 | 0.6074 | 0.8553 | 0.0000 | 0.5353 | 0.5995 | 0.3661 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R4 | R4 | development_validation | val@200 | 200 | 0.3543 | 0.4626 | 0.0000 | 0.5186 | 0.6213 | 0.2490 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R5 | R5 | development_validation | val@200 | 200 | 0.2020 | 0.1146 | 0.0000 | 0.5178 | 0.6296 | 0.1937 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R6 | R6 | development_validation | val@200 | 200 | 0.7873 | 0.8828 | 0.0002 | 0.5347 | 0.5788 | 0.4400 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R7 | R7 | development_validation | val@200 | 200 | 0.6554 | 0.8718 | 0.0001 | 0.5350 | 0.5938 | 0.3847 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R8 | R8 | development_validation | val@200 | 200 | 0.5343 | 0.8274 | 0.0001 | 0.5316 | 0.6057 | 0.3330 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R9 | R9 | development_validation | val@200 | 200 | 0.4525 | 0.6954 | 0.0001 | 0.5254 | 0.6146 | 0.2867 |
+| QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R10 | R10 | development_validation | val@200 | 200 | 0.2744 | 0.2356 | 0.0000 | 0.5119 | 0.6257 | 0.2138 |
+
+来源：
+
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-LWPD-E2-E16`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-FT`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-G50`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-E2-G20`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R1`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R2`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R3`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R4`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R5`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R6`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R7`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R8`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R9`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200-R10`：`test_result/e2_iccr_screen_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 
 ## QXS-E2-INFORMATION-PATH-FIXED4-20261113
 
@@ -1538,6 +1574,82 @@ cd /d D:\#imageInfusion\CDDFuse
 来源：
 
 - `QXS-LOCAL-EXCHANGE-SCALE-V1-SCENE4-pilot`：`test_result/e2_local_exchange_scale_diagnosis_v1/scene4/summary.json`；checkpoint `models/e2_scratch_local_correspondence_pilot_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | test@0 | 1000 | MI_O=1.1197, MI_S=3.4429, VIF_O=0.1486, VIF_S=0.6478, SSIM_O=0.3116, SSIM_S=0.7431, MS_SSIM_O=0.4500, MS_SSIM_S=0.7974, CC_O=0.3398, CC_S=0.7890, SCD_O=0.4243, SCD_S=0.8361, PSNR_O=14.9400, PSNR_S=27.9912, MI_O_minus_S=-2.3231, VIF_O_minus_S=-0.4991, SSIM_O_minus_S=-0.4315, MS_SSIM_O_minus_S=-0.3260, CC_O_minus_S=-0.4492, SCD_O_minus_S=-0.4118, PSNR_O_minus_S=-13.0513 |
+| QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-U2Fusion | U2Fusion | development_validation | test@0 | 1000 | MI_O=1.0647, MI_S=1.2505, VIF_O=0.1356, VIF_S=0.3229, SSIM_O=0.4379, SSIM_S=0.6201, MS_SSIM_O=0.5915, MS_SSIM_S=0.7057, CC_O=0.5882, CC_S=0.7788, SCD_O=0.5497, SCD_S=0.7690, PSNR_O=16.2537, PSNR_S=16.2268, MI_O_minus_S=-0.1858, VIF_O_minus_S=-0.1873, SSIM_O_minus_S=-0.1822, MS_SSIM_O_minus_S=-0.1147, CC_O_minus_S=-0.1907, SCD_O_minus_S=-0.2194, PSNR_O_minus_S=0.0268 |
+| QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-Laplacian | Laplacian | development_validation | test@0 | 1000 | MI_O=0.9567, MI_S=0.9522, VIF_O=0.1393, VIF_S=0.2793, SSIM_O=0.3758, SSIM_S=0.6224, MS_SSIM_O=0.5457, MS_SSIM_S=0.6261, CC_O=0.5996, CC_S=0.6366, SCD_O=0.7103, SCD_S=0.8217, PSNR_O=16.3243, PSNR_S=12.5139, MI_O_minus_S=0.0045, VIF_O_minus_S=-0.1400, SSIM_O_minus_S=-0.2466, MS_SSIM_O_minus_S=-0.0876, CC_O_minus_S=-0.0370, SCD_O_minus_S=-0.1114, PSNR_O_minus_S=3.8103 |
+| QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-SwinFusion | SwinFusion | development_validation | test@0 | 1000 | MI_O=2.2805, MI_S=0.9227, VIF_O=0.3421, VIF_S=0.1642, SSIM_O=0.6208, SSIM_S=0.4556, MS_SSIM_O=0.7288, MS_SSIM_S=0.5513, CC_O=0.7157, CC_S=0.5766, SCD_O=0.6951, SCD_S=0.8711, PSNR_O=20.1954, PSNR_S=12.1193, MI_O_minus_S=1.3578, VIF_O_minus_S=0.1778, SSIM_O_minus_S=0.1652, MS_SSIM_O_minus_S=0.1828, CC_O_minus_S=0.1391, SCD_O_minus_S=-0.1761, PSNR_O_minus_S=8.0761 |
+| QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-MLFuse | MLFuse | development_validation | test@0 | 1000 | MI_O=1.1272, MI_S=1.1249, VIF_O=0.1714, VIF_S=0.2561, SSIM_O=0.4766, SSIM_S=0.6128, MS_SSIM_O=0.6457, MS_SSIM_S=0.6586, CC_O=0.6038, CC_S=0.7074, SCD_O=0.6185, SCD_S=0.8182, PSNR_O=16.9939, PSNR_S=15.4084, MI_O_minus_S=0.0024, VIF_O_minus_S=-0.0847, SSIM_O_minus_S=-0.1362, MS_SSIM_O_minus_S=-0.0048, CC_O_minus_S=-0.1036, SCD_O_minus_S=-0.1997, PSNR_O_minus_S=1.5855 |
+
+来源：
+
+- `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-LWPD-E2-E16`：`test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-U2Fusion`：`test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/registry_metrics.json`；checkpoint `../comparation/U2Fusion-main/model/model.pth`。
+- `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-Laplacian`：`test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/registry_metrics.json`。
+- `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-SwinFusion`：`test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/registry_metrics.json`；checkpoint `D:/#imageInfusion/comparation/upstream/swinfusion/Model/Infrared_Visible_Fusion/Infrared_Visible_Fusion/models/10000_E.pth`。
+- `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0-MLFuse`：`test_result/lwpd_e2_baseline_diagnostics_v1/test1000/sourcewise/registry_metrics.json`；checkpoint `D:/#imageInfusion/comparation/upstream/mlfuse/model/model_fuse.pth`。
+
+## QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200-E2-shared | E2-shared | development_validation | val@200 | 16 | fusion_dot_optical=-59.3066, intensity_dot_optical=5.6803, weighted_gradient_dot_optical=-64.9869, optical_dot_optical=10.2941 |
+| QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200-E2-joint | E2-joint | development_validation | val@200 | 16 | fusion_dot_optical=-67.6615, intensity_dot_optical=7.0459, weighted_gradient_dot_optical=-74.7073, optical_dot_optical=12.5115 |
+
+来源：
+
+- `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200-E2-shared`：`test_result/lwpd_e2_baseline_diagnostics_v1/val16/offset200/gradient/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200-E2-joint`：`test_result/lwpd_e2_baseline_diagnostics_v1/val16/offset200/gradient/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-FT
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-FT | E2-FT | training_complete | train@0 | 8000 | train_loss=0.7606, train_intensity=0.1013, train_gradient=0.0659, samples=8000.0000, updates=1000.0000 |
+
+来源：
+
+- `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-FT`：`models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/run_metadata.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+
+## QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G20
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G20 | E2-G20 | training_complete | train@0 | 8000 | train_loss=0.2237, train_intensity=0.0801, train_gradient=0.0718, samples=8000.0000, updates=1000.0000 |
+
+来源：
+
+- `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G20`：`models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/run_metadata.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
+
+## QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G50
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G50 | E2-G50 | training_complete | train@0 | 8000 | train_loss=0.4290, train_intensity=0.0945, train_gradient=0.0669, samples=8000.0000, updates=1000.0000 |
+
+来源：
+
+- `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-G50`：`models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/run_metadata.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+
+## QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | val@200 | 200 | 0.9321 | 0.8835 | 0.0108 | 0.5299 | 0.5604 | 0.4832 |
+| QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-FT | E2-FT | development_validation | val@200 | 200 | 0.9224 | 0.8837 | 0.0249 | 0.5292 | 0.5592 | 0.4828 |
+| QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-G50 | E2-G50 | development_validation | val@200 | 200 | 0.9258 | 0.8842 | 0.0257 | 0.5281 | 0.5602 | 0.4774 |
+| QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-G20 | E2-G20 | development_validation | val@200 | 200 | 0.8319 | 0.8829 | 0.0195 | 0.5178 | 0.5665 | 0.4325 |
+
+来源：
+
+- `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-LWPD-E2-E16`：`test_result/lwpd_e2_gradient_weight_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-FT`：`test_result/lwpd_e2_gradient_weight_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-G50`：`test_result/lwpd_e2_gradient_weight_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+- `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-G20`：`test_result/lwpd_e2_gradient_weight_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
 
 ## QXS-LWPD-E2-LLCTX-V1-SMOKE
 

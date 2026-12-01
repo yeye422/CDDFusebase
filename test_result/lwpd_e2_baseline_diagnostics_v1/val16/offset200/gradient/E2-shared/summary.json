@@ -1,0 +1,1350 @@
+{
+  "gradients": {
+    "all": {
+      "fusion": {
+        "norm": {
+          "count": 16,
+          "mean": 61.63229397635024,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            55.56295988663412,
+            67.31595788537405
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 2.8460326187034055,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.2014769835806773,
+            3.6648579908688066
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": -59.30659458317883,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -88.7402248306757,
+            -39.330395930253225
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": -0.360661749874004,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.4736730261054595,
+            -0.2638388599020083
+          ]
+        }
+      },
+      "intensity": {
+        "norm": {
+          "count": 16,
+          "mean": 4.850384127198865,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            3.825430709639546,
+            5.936263602653635
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 2.8460326187034055,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.2014769835806773,
+            3.6648579908688066
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": 5.680345595212627,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            2.5338493067310432,
+            8.251474449548999
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": 0.47513618181781797,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            0.2348728129216655,
+            0.6519428607432428
+          ]
+        }
+      },
+      "weighted_gradient": {
+        "norm": {
+          "count": 16,
+          "mean": 59.56868681197091,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            54.29864941347434,
+            64.71890364941073
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 2.8460326187034055,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.2014769835806773,
+            3.6648579908688066
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": -64.98694065606144,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -91.5609616496599,
+            -47.190671242311204
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": -0.41209445761159946,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.5109966774081048,
+            -0.31976977177196475
+          ]
+        }
+      },
+      "optical": {
+        "norm": {
+          "count": 16,
+          "mean": 2.8460326187034055,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.2014769835806773,
+            3.6648579908688066
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 2.8460326187034055,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.2014769835806773,
+            3.6648579908688066
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": 10.294076918536765,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            5.169477858110953,
+            17.42477522617286
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": 1.0,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.9999999999999998,
+            1.0
+          ]
+        }
+      }
+    },
+    "base_fusion": {
+      "fusion": {
+        "norm": {
+          "count": 16,
+          "mean": 17.98310712393117,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            16.1502889564878,
+            19.695498193376526
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 1.022317503285119,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.7994889101040594,
+            1.3097676072821713
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": -4.768156252217774,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -6.8832380288442305,
+            -3.2637131327343245
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": -0.29025483767980814,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.3921051880503916,
+            -0.20801422143535167
+          ]
+        }
+      },
+      "intensity": {
+        "norm": {
+          "count": 16,
+          "mean": 1.3171698083533985,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            1.0648419101978548,
+            1.5896769419553456
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 1.022317503285119,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.7994889101040594,
+            1.3097676072821713
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": 0.6502505944204203,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            0.3613916549680424,
+            0.942042697315553
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": 0.49854129047400203,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            0.2663126163180739,
+            0.6783455924536236
+          ]
+        }
+      },
+      "weighted_gradient": {
+        "norm": {
+          "count": 16,
+          "mean": 17.4226105760276,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            15.829365206985326,
+            18.946177315602764
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 1.022317503285119,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.7994889101040594,
+            1.3097676072821713
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": -5.418406733070289,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -7.291041991717988,
+            -4.085914149940725
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": -0.337593789902046,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.4299248036708597,
+            -0.2635133041984208
+          ]
+        }
+      },
+      "optical": {
+        "norm": {
+          "count": 16,
+          "mean": 1.022317503285119,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.7994889101040594,
+            1.3097676072821713
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 1.022317503285119,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.7994889101040594,
+            1.3097676072821713
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": 1.3106156991955114,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.6706166599073741,
+            2.213203307121072
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": 1.0,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.9999999999999999,
+            1.0
+          ]
+        }
+      }
+    },
+    "decoder": {
+      "fusion": {
+        "norm": {
+          "count": 16,
+          "mean": 58.93934357445904,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            53.1614153258568,
+            64.37624273572222
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 2.653080348305607,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.0481115217922348,
+            3.4245932099876475
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": -54.53843833096106,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -81.77761754185632,
+            -36.055264836158315
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": -0.37106532900058176,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.4873252563009162,
+            -0.27086578094292857
+          ]
+        }
+      },
+      "intensity": {
+        "norm": {
+          "count": 16,
+          "mean": 4.66576767763719,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            3.669637437947459,
+            5.722421605223967
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 2.653080348305607,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.0481115217922348,
+            3.4245932099876475
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": 5.0300950007922065,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            2.1500742574235288,
+            7.318429399302613
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": 0.47530410538743706,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            0.23365661391003123,
+            0.6513969685170132
+          ]
+        }
+      },
+      "weighted_gradient": {
+        "norm": {
+          "count": 16,
+          "mean": 56.95337627405418,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            51.90610165300806,
+            61.91724328275142
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 2.653080348305607,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.0481115217922348,
+            3.4245932099876475
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": -59.56853392299114,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -84.15029365597864,
+            -42.96310068741819
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": -0.4233416296346425,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.5271876808933922,
+            -0.3283719710806661
+          ]
+        }
+      },
+      "optical": {
+        "norm": {
+          "count": 16,
+          "mean": 2.653080348305607,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.0481115217922348,
+            3.4245932099876475
+          ]
+        },
+        "optical_norm": {
+          "count": 16,
+          "mean": 2.653080348305607,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            2.0481115217922348,
+            3.4245932099876475
+          ]
+        },
+        "dot_with_optical": {
+          "count": 16,
+          "mean": 8.983461219341255,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            4.486918698275883,
+            15.248945063530574
+          ]
+        },
+        "cos_with_optical": {
+          "count": 16,
+          "mean": 1.0,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "virtual_steps": {
+    "0.25": {
+      "fusion": {
+        "target_norm": {
+          "count": 16,
+          "mean": 0.0005815195613485921,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0005224040331752752,
+            0.0006354859233339332
+          ]
+        },
+        "actual_parameter_norm": {
+          "count": 16,
+          "mean": 0.0005815217231236872,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0005224059360990511,
+            0.0006354891562596363
+          ]
+        },
+        "optical_delta_first_order": {
+          "count": 16,
+          "mean": 0.00046007036727170456,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0003076052716091802,
+            0.0006851784992220045
+          ]
+        },
+        "fusion_loss_delta": {
+          "count": 16,
+          "mean": -0.021770330145955086,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.025298240268602966,
+            -0.01827909101266414
+          ]
+        },
+        "intensity_loss_delta": {
+          "count": 16,
+          "mean": -0.0007333985413424671,
+          "negative_count": 12,
+          "positive_count": 4,
+          "ci95": [
+            -0.0012155363845522515,
+            -0.00027129113732371636
+          ]
+        },
+        "weighted_gradient_loss_delta": {
+          "count": 16,
+          "mean": -0.021036932594142854,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.02447588620998431,
+            -0.01769811620761175
+          ]
+        },
+        "optical_probe_delta": {
+          "count": 16,
+          "mean": 0.00045805424451828003,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.00030690571293234825,
+            0.0006811936385929584
+          ]
+        },
+        "optical_ssim_delta": {
+          "count": 16,
+          "mean": -0.0004655260827471212,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.0006462491317704557,
+            -0.00033505217290329906
+          ]
+        },
+        "optical_ms_ssim_delta": {
+          "count": 7,
+          "mean": -0.0009244405329636321,
+          "negative_count": 7,
+          "positive_count": 0,
+          "ci95": [
+            -0.0013440464222420905,
+            -0.0006073906048543916
+          ]
+        },
+        "raw_image_delta_rms": {
+          "count": 16,
+          "mean": 0.0028881160251330584,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0025055685271581753,
+            0.0032548252997003147
+          ]
+        }
+      },
+      "intensity": {
+        "target_norm": {
+          "count": 16,
+          "mean": 0.0005815195613485921,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0005224040331752752,
+            0.0006354859233339332
+          ]
+        },
+        "actual_parameter_norm": {
+          "count": 16,
+          "mean": 0.0005815221976340523,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.000522407130462707,
+            0.0006354886204919576
+          ]
+        },
+        "optical_delta_first_order": {
+          "count": 16,
+          "mean": -0.0005944823580487333,
+          "negative_count": 14,
+          "positive_count": 2,
+          "ci95": [
+            -0.0009016883733641927,
+            -0.00015514542059817075
+          ]
+        },
+        "fusion_loss_delta": {
+          "count": 16,
+          "mean": -0.009230850264430046,
+          "negative_count": 14,
+          "positive_count": 2,
+          "ci95": [
+            -0.013755613751709462,
+            -0.004875709861516953
+          ]
+        },
+        "intensity_loss_delta": {
+          "count": 16,
+          "mean": -0.0017147515900433064,
+          "negative_count": 15,
+          "positive_count": 1,
+          "ci95": [
+            -0.0023178245523013175,
+            -0.0010670169955119492
+          ]
+        },
+        "weighted_gradient_loss_delta": {
+          "count": 16,
+          "mean": -0.007516094483435154,
+          "negative_count": 14,
+          "positive_count": 2,
+          "ci95": [
+            -0.01215159785351716,
+            -0.003390223893802615
+          ]
+        },
+        "optical_probe_delta": {
+          "count": 16,
+          "mean": -0.000591721385717392,
+          "negative_count": 14,
+          "positive_count": 2,
+          "ci95": [
+            -0.0008994182571768761,
+            -0.0001547837629914287
+          ]
+        },
+        "optical_ssim_delta": {
+          "count": 16,
+          "mean": 0.0005667962428190193,
+          "negative_count": 1,
+          "positive_count": 15,
+          "ci95": [
+            0.0001634700193268468,
+            0.0008547969828687504
+          ]
+        },
+        "optical_ms_ssim_delta": {
+          "count": 7,
+          "mean": -0.00036681862291516084,
+          "negative_count": 5,
+          "positive_count": 2,
+          "ci95": [
+            -0.0008639803345897632,
+            -1.926675567968344e-05
+          ]
+        },
+        "raw_image_delta_rms": {
+          "count": 16,
+          "mean": 0.004104748757526977,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.003350233355376986,
+            0.004783350307116052
+          ]
+        }
+      },
+      "weighted_gradient": {
+        "target_norm": {
+          "count": 16,
+          "mean": 0.0005815195613485921,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0005224040331752752,
+            0.0006354859233339332
+          ]
+        },
+        "actual_parameter_norm": {
+          "count": 16,
+          "mean": 0.0005815206114633047,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0005224054046694339,
+            0.0006354861019392356
+          ]
+        },
+        "optical_delta_first_order": {
+          "count": 16,
+          "mean": 0.0005213902549453653,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.00038286651122267714,
+            0.0007279476998960124
+          ]
+        },
+        "fusion_loss_delta": {
+          "count": 16,
+          "mean": -0.021817841567099094,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.02534618810750544,
+            -0.01830708479974419
+          ]
+        },
+        "intensity_loss_delta": {
+          "count": 16,
+          "mean": -0.000623167201410979,
+          "negative_count": 12,
+          "positive_count": 4,
+          "ci95": [
+            -0.001069325569551438,
+            -0.00019947941909777012
+          ]
+        },
+        "weighted_gradient_loss_delta": {
+          "count": 16,
+          "mean": -0.021194671280682087,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.024617174873128533,
+            -0.017906111461343244
+          ]
+        },
+        "optical_probe_delta": {
+          "count": 16,
+          "mean": 0.0005190372467041016,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0003811153583228588,
+            0.0007242347113788126
+          ]
+        },
+        "optical_ssim_delta": {
+          "count": 16,
+          "mean": -0.0005266023672904018,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.0006966034110387601,
+            -0.0004040891076950147
+          ]
+        },
+        "optical_ms_ssim_delta": {
+          "count": 7,
+          "mean": -0.0009355608663388934,
+          "negative_count": 7,
+          "positive_count": 0,
+          "ci95": [
+            -0.0013486773250726777,
+            -0.00061436286859281
+          ]
+        },
+        "raw_image_delta_rms": {
+          "count": 16,
+          "mean": 0.0026876159536186606,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0023354610273599976,
+            0.0030405774257815208
+          ]
+        }
+      },
+      "optical": {
+        "target_norm": {
+          "count": 16,
+          "mean": 0.0005815195613485921,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0005224040331752752,
+            0.0006354859233339332
+          ]
+        },
+        "actual_parameter_norm": {
+          "count": 16,
+          "mean": 0.0005815214666276635,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0005224073353980849,
+            0.0006354873390208826
+          ]
+        },
+        "optical_delta_first_order": {
+          "count": 16,
+          "mean": -0.0012452050020512093,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.0014480321346225303,
+            -0.0010584154964660758
+          ]
+        },
+        "fusion_loss_delta": {
+          "count": 16,
+          "mean": 0.01317097619175911,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.007697575003840029,
+            0.02061883560381829
+          ]
+        },
+        "intensity_loss_delta": {
+          "count": 16,
+          "mean": -0.000696012401022017,
+          "negative_count": 14,
+          "positive_count": 2,
+          "ci95": [
+            -0.0012273442116566002,
+            5.5560554028488e-05
+          ]
+        },
+        "weighted_gradient_loss_delta": {
+          "count": 16,
+          "mean": 0.0138669996522367,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.00882453375379555,
+            0.020567753992509093
+          ]
+        },
+        "optical_probe_delta": {
+          "count": 16,
+          "mean": -0.0012454316020011902,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.0014484786428511144,
+            -0.0010584590956568718
+          ]
+        },
+        "optical_ssim_delta": {
+          "count": 16,
+          "mean": 0.0011913021033861473,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0009978415612217153,
+            0.0014097643685274499
+          ]
+        },
+        "optical_ms_ssim_delta": {
+          "count": 7,
+          "mean": 0.0008781828321329252,
+          "negative_count": 0,
+          "positive_count": 7,
+          "ci95": [
+            0.000511390720687511,
+            0.001330770403719301
+          ]
+        },
+        "raw_image_delta_rms": {
+          "count": 16,
+          "mean": 0.0020300986761867534,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0016508146331034369,
+            0.0025366679105900394
+          ]
+        }
+      }
+    },
+    "1.0": {
+      "fusion": {
+        "target_norm": {
+          "count": 16,
+          "mean": 0.0023260782453943685,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.002089616132701101,
+            0.0025419436933357326
+          ]
+        },
+        "actual_parameter_norm": {
+          "count": 16,
+          "mean": 0.002326077914372324,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.002089616690378474,
+            0.0025419436552806467
+          ]
+        },
+        "optical_delta_first_order": {
+          "count": 16,
+          "mean": 0.0018402741027893073,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0012304192658486044,
+            0.0027406981911799913
+          ]
+        },
+        "fusion_loss_delta": {
+          "count": 16,
+          "mean": 0.044874148443341255,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            0.03207553375978023,
+            0.05833480150904506
+          ]
+        },
+        "intensity_loss_delta": {
+          "count": 16,
+          "mean": 0.0002890650648623705,
+          "negative_count": 8,
+          "positive_count": 8,
+          "ci95": [
+            -0.0015796535939443857,
+            0.0022287360858172173
+          ]
+        },
+        "weighted_gradient_loss_delta": {
+          "count": 16,
+          "mean": 0.044585082679986954,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            0.03148560048430227,
+            0.05724552798783406
+          ]
+        },
+        "optical_probe_delta": {
+          "count": 16,
+          "mean": 0.0018100515007972717,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0012185179628431797,
+            0.0026799621991813183
+          ]
+        },
+        "optical_ssim_delta": {
+          "count": 16,
+          "mean": -0.0019273459826229518,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.0026720773665407766,
+            -0.0014212023193722566
+          ]
+        },
+        "optical_ms_ssim_delta": {
+          "count": 7,
+          "mean": -0.003633295010101345,
+          "negative_count": 7,
+          "positive_count": 0,
+          "ci95": [
+            -0.005187965419322799,
+            -0.002403735634876162
+          ]
+        },
+        "raw_image_delta_rms": {
+          "count": 16,
+          "mean": 0.01160427083959803,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.010069616702821804,
+            0.01307733954672585
+          ]
+        }
+      },
+      "intensity": {
+        "target_norm": {
+          "count": 16,
+          "mean": 0.0023260782453943685,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.002089616132701101,
+            0.0025419436933357326
+          ]
+        },
+        "actual_parameter_norm": {
+          "count": 16,
+          "mean": 0.0023260784211826153,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0020896170046226206,
+            0.002541943345763286
+          ]
+        },
+        "optical_delta_first_order": {
+          "count": 16,
+          "mean": -0.0023779183547500927,
+          "negative_count": 14,
+          "positive_count": 2,
+          "ci95": [
+            -0.003606741697684784,
+            -0.0006205810609552794
+          ]
+        },
+        "fusion_loss_delta": {
+          "count": 16,
+          "mean": 0.02517324686050415,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.01733436540234834,
+            0.03441905211657284
+          ]
+        },
+        "intensity_loss_delta": {
+          "count": 16,
+          "mean": -0.002779028145596385,
+          "negative_count": 12,
+          "positive_count": 4,
+          "ci95": [
+            -0.005800662923138589,
+            0.0005114157916977974
+          ]
+        },
+        "weighted_gradient_loss_delta": {
+          "count": 16,
+          "mean": 0.027952281525358558,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.020913043757900596,
+            0.03628334126551634
+          ]
+        },
+        "optical_probe_delta": {
+          "count": 16,
+          "mean": -0.0023164935410022736,
+          "negative_count": 14,
+          "positive_count": 2,
+          "ci95": [
+            -0.0035298996604979037,
+            -0.0005868231877684605
+          ]
+        },
+        "optical_ssim_delta": {
+          "count": 16,
+          "mean": 0.002181725592183012,
+          "negative_count": 1,
+          "positive_count": 15,
+          "ci95": [
+            0.0006664064644912187,
+            0.003248405073214893
+          ]
+        },
+        "optical_ms_ssim_delta": {
+          "count": 7,
+          "mean": -0.0012243673010707298,
+          "negative_count": 5,
+          "positive_count": 2,
+          "ci95": [
+            -0.002943536533874072,
+            -3.328141808017137e-05
+          ]
+        },
+        "raw_image_delta_rms": {
+          "count": 16,
+          "mean": 0.01648017537081614,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.013450923314667306,
+            0.01921944328350946
+          ]
+        }
+      },
+      "weighted_gradient": {
+        "target_norm": {
+          "count": 16,
+          "mean": 0.0023260782453943685,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.002089616132701101,
+            0.0025419436933357326
+          ]
+        },
+        "actual_parameter_norm": {
+          "count": 16,
+          "mean": 0.0023260798436674085,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.002089618004216164,
+            0.002541944663501809
+          ]
+        },
+        "optical_delta_first_order": {
+          "count": 16,
+          "mean": 0.0020855576778380605,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.001531459612479735,
+            0.0029117989296223085
+          ]
+        },
+        "fusion_loss_delta": {
+          "count": 16,
+          "mean": 0.04392732307314873,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            0.03095816420391202,
+            0.05751318770926445
+          ]
+        },
+        "intensity_loss_delta": {
+          "count": 16,
+          "mean": 0.0005062252748757601,
+          "negative_count": 7,
+          "positive_count": 9,
+          "ci95": [
+            -0.001160677964799106,
+            0.0022330801293719543
+          ]
+        },
+        "weighted_gradient_loss_delta": {
+          "count": 16,
+          "mean": 0.04342109989374876,
+          "negative_count": 2,
+          "positive_count": 14,
+          "ci95": [
+            0.03044959096587263,
+            0.056199088582070546
+          ]
+        },
+        "optical_probe_delta": {
+          "count": 16,
+          "mean": 0.002049695700407028,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0015097579918801785,
+            0.002858136035501956
+          ]
+        },
+        "optical_ssim_delta": {
+          "count": 16,
+          "mean": -0.002147968393536407,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.0028242586795816584,
+            -0.001685382836426398
+          ]
+        },
+        "optical_ms_ssim_delta": {
+          "count": 7,
+          "mean": -0.00367105605031457,
+          "negative_count": 7,
+          "positive_count": 0,
+          "ci95": [
+            -0.005222531635095756,
+            -0.002449205745118151
+          ]
+        },
+        "raw_image_delta_rms": {
+          "count": 16,
+          "mean": 0.010795738780871034,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.009377711956040003,
+            0.012205603576148858
+          ]
+        }
+      },
+      "optical": {
+        "target_norm": {
+          "count": 16,
+          "mean": 0.0023260782453943685,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.002089616132701101,
+            0.0025419436933357326
+          ]
+        },
+        "actual_parameter_norm": {
+          "count": 16,
+          "mean": 0.0023260781363936703,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.002089615797270058,
+            0.0025419434139551055
+          ]
+        },
+        "optical_delta_first_order": {
+          "count": 16,
+          "mean": -0.004980811395550914,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.005792109141941628,
+            -0.004233660569645948
+          ]
+        },
+        "fusion_loss_delta": {
+          "count": 16,
+          "mean": 0.06373373325914145,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.03947515124455094,
+            0.09647912334185092
+          ]
+        },
+        "intensity_loss_delta": {
+          "count": 16,
+          "mean": -0.002194758737459779,
+          "negative_count": 14,
+          "positive_count": 2,
+          "ci95": [
+            -0.004438242019386962,
+            0.0011572849645745003
+          ]
+        },
+        "weighted_gradient_loss_delta": {
+          "count": 16,
+          "mean": 0.06592849059961736,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.04351855280692689,
+            0.09564448602031914
+          ]
+        },
+        "optical_probe_delta": {
+          "count": 16,
+          "mean": -0.004967160522937775,
+          "negative_count": 16,
+          "positive_count": 0,
+          "ci95": [
+            -0.005767743196338415,
+            -0.004222143813967705
+          ]
+        },
+        "optical_ssim_delta": {
+          "count": 16,
+          "mean": 0.004560002345952682,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0038748569507172743,
+            0.005316424662640731
+          ]
+        },
+        "optical_ms_ssim_delta": {
+          "count": 7,
+          "mean": 0.0035115294261883023,
+          "negative_count": 0,
+          "positive_count": 7,
+          "ci95": [
+            0.002139097988407041,
+            0.0053119775132169774
+          ]
+        },
+        "raw_image_delta_rms": {
+          "count": 16,
+          "mean": 0.008099721671896987,
+          "negative_count": 0,
+          "positive_count": 16,
+          "ci95": [
+            0.0065957934461039255,
+            0.010104887836132547
+          ]
+        }
+      }
+    }
+  },
+  "components_with_negative_dot_ci95": [
+    "weighted_gradient"
+  ],
+  "weighted_gradient_minus_intensity_dot": {
+    "count": 16,
+    "mean": -70.66728625127405,
+    "negative_count": 16,
+    "positive_count": 0,
+    "ci95": [
+      -94.49505425527707,
+      -54.83631281513833
+    ]
+  },
+  "max_absolute_dot_residual": 1.306377576071327e-05
+}

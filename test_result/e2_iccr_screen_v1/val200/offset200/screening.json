@@ -1,0 +1,373 @@
+{
+  "thresholds": {
+    "structure": {
+      "MS_SSIM": 0.015,
+      "CC": 0.025,
+      "SSIM": 0.005,
+      "SCD": 0.05
+    },
+    "min_structure_passes": 3,
+    "remaining_structure_min_delta": 0.0,
+    "min_optical_cc_delta": 0.05,
+    "min_retained": {
+      "MI": 0.88,
+      "FMI": 0.97,
+      "VIF": 0.88,
+      "Qabf": 0.975,
+      "MI_S": 0.8,
+      "VIF_S": 0.8
+    },
+    "max_nabf_delta": 0.0,
+    "psnr_target_db": 0.3
+  },
+  "by_arm": {
+    "E2-FT": {
+      "passed": false,
+      "structure_gains": [],
+      "structure_negative_or_unverified": [
+        "MS_SSIM",
+        "CC",
+        "SSIM",
+        "SCD"
+      ],
+      "retained": {
+        "MI": 1.0078451221456797,
+        "FMI": 0.989579632178045,
+        "Qabf": 1.0001769467155597,
+        "VIF": 0.9991636301673722,
+        "MI_S": 1.0083332831498428,
+        "VIF_S": 0.9991856466208504
+      },
+      "retention_failures": [],
+      "optical_cc_passed": false,
+      "nabf_passed": false,
+      "psnr_target_met": false
+    },
+    "E2-G50": {
+      "passed": false,
+      "structure_gains": [],
+      "structure_negative_or_unverified": [
+        "MS_SSIM",
+        "SSIM"
+      ],
+      "retained": {
+        "MI": 0.9531375580004917,
+        "FMI": 0.99321919144613,
+        "Qabf": 1.0008229164461708,
+        "VIF": 0.9879640626767153,
+        "MI_S": 0.9497165985436058,
+        "VIF_S": 0.9877319057835265
+      },
+      "retention_failures": [],
+      "optical_cc_passed": false,
+      "nabf_passed": false,
+      "psnr_target_met": false
+    },
+    "E2-G20": {
+      "passed": false,
+      "structure_gains": [
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [
+        "MS_SSIM",
+        "SSIM"
+      ],
+      "retained": {
+        "MI": 0.7643157114998407,
+        "FMI": 0.8924926928757839,
+        "Qabf": 0.9993238004834907,
+        "VIF": 0.8950896647908959,
+        "MI_S": 0.7439185043161732,
+        "VIF_S": 0.8894853874118046
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "MI_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": false,
+      "psnr_target_met": true
+    },
+    "R1": {
+      "passed": false,
+      "structure_gains": [],
+      "structure_negative_or_unverified": [
+        "MS_SSIM",
+        "CC",
+        "SSIM",
+        "SCD"
+      ],
+      "retained": {
+        "MI": 1.2375449375126981,
+        "FMI": 0.283346880579808,
+        "Qabf": 0.1466531314803703,
+        "VIF": 1.0435578258785223,
+        "MI_S": 0.08671321112267744,
+        "VIF_S": 0.008870625870926196
+      },
+      "retention_failures": [
+        "FMI",
+        "Qabf",
+        "MI_S",
+        "VIF_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": false
+    },
+    "R2": {
+      "passed": false,
+      "structure_gains": [],
+      "structure_negative_or_unverified": [
+        "MS_SSIM",
+        "CC",
+        "SSIM",
+        "SCD"
+      ],
+      "retained": {
+        "MI": 1.3783725797319335,
+        "FMI": 1.0997695234418154,
+        "Qabf": 0.9987676625031566,
+        "VIF": 1.0509778079030343,
+        "MI_S": 1.4096900904915264,
+        "VIF_S": 1.0518991961966746
+      },
+      "retention_failures": [],
+      "optical_cc_passed": false,
+      "nabf_passed": true,
+      "psnr_target_met": false
+    },
+    "R3": {
+      "passed": false,
+      "structure_gains": [
+        "MS_SSIM",
+        "CC",
+        "SSIM",
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [],
+      "retained": {
+        "MI": 0.6256172344307269,
+        "FMI": 0.6515869865398776,
+        "Qabf": 0.9681017088096713,
+        "VIF": 0.75777661814673,
+        "MI_S": 0.548696186346042,
+        "VIF_S": 0.742312325200692
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "VIF",
+        "Qabf",
+        "MI_S",
+        "VIF_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": true
+    },
+    "R4": {
+      "passed": false,
+      "structure_gains": [
+        "MS_SSIM",
+        "CC",
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [
+        "SSIM"
+      ],
+      "retained": {
+        "MI": 0.43323732449830915,
+        "FMI": 0.38013462704873446,
+        "Qabf": 0.5235603353345349,
+        "VIF": 0.5152901977859701,
+        "MI_S": 0.315944297845496,
+        "VIF_S": 0.45911103785763707
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "VIF",
+        "Qabf",
+        "MI_S",
+        "VIF_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": true
+    },
+    "R5": {
+      "passed": false,
+      "structure_gains": [
+        "MS_SSIM",
+        "CC",
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [
+        "SSIM"
+      ],
+      "retained": {
+        "MI": 0.392295073781129,
+        "FMI": 0.21668077923187654,
+        "Qabf": 0.1297263503920569,
+        "VIF": 0.40096362493266546,
+        "MI_S": 0.16671829896823873,
+        "VIF_S": 0.20037217538996321
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "VIF",
+        "Qabf",
+        "MI_S",
+        "VIF_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": true
+    },
+    "R6": {
+      "passed": false,
+      "structure_gains": [
+        "MS_SSIM",
+        "CC",
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [],
+      "retained": {
+        "MI": 0.7731636876965023,
+        "FMI": 0.8446113491700487,
+        "Qabf": 0.9991610230436527,
+        "VIF": 0.9106192636816817,
+        "MI_S": 0.7447286320229733,
+        "VIF_S": 0.9058310318305083
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "MI_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": true
+    },
+    "R7": {
+      "passed": false,
+      "structure_gains": [
+        "MS_SSIM",
+        "CC",
+        "SSIM",
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [],
+      "retained": {
+        "MI": 0.6333160048760077,
+        "FMI": 0.7031120546986862,
+        "Qabf": 0.9867335605881674,
+        "VIF": 0.796135855715827,
+        "MI_S": 0.5849915126750072,
+        "VIF_S": 0.7843425131965606
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "VIF",
+        "MI_S",
+        "VIF_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": true
+    },
+    "R8": {
+      "passed": false,
+      "structure_gains": [
+        "MS_SSIM",
+        "CC",
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [],
+      "retained": {
+        "MI": 0.5378345765129634,
+        "FMI": 0.5731832089560082,
+        "Qabf": 0.9364713790397786,
+        "VIF": 0.6892783441155333,
+        "MI_S": 0.47206868180968664,
+        "VIF_S": 0.6677603289471431
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "VIF",
+        "Qabf",
+        "MI_S",
+        "VIF_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": true
+    },
+    "R9": {
+      "passed": false,
+      "structure_gains": [
+        "MS_SSIM",
+        "CC",
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [
+        "SSIM"
+      ],
+      "retained": {
+        "MI": 0.4671249700156622,
+        "FMI": 0.4855074472282213,
+        "Qabf": 0.7870340962876827,
+        "VIF": 0.593363859975806,
+        "MI_S": 0.38232298341661497,
+        "VIF_S": 0.5576275071257305
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "VIF",
+        "Qabf",
+        "MI_S",
+        "VIF_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": true
+    },
+    "R10": {
+      "passed": false,
+      "structure_gains": [
+        "MS_SSIM",
+        "CC",
+        "SCD"
+      ],
+      "structure_negative_or_unverified": [
+        "SSIM"
+      ],
+      "retained": {
+        "MI": 0.38094301649809975,
+        "FMI": 0.2944070225898736,
+        "Qabf": 0.26663964296670795,
+        "VIF": 0.4424539945240394,
+        "MI_S": 0.2396436786954531,
+        "VIF_S": 0.34892414532075766
+      },
+      "retention_failures": [
+        "MI",
+        "FMI",
+        "VIF",
+        "Qabf",
+        "MI_S",
+        "VIF_S"
+      ],
+      "optical_cc_passed": true,
+      "nabf_passed": true,
+      "psnr_target_met": true
+    }
+  },
+  "complement_passes": []
+}
