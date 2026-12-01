@@ -29,11 +29,11 @@ FIELDS = (*SOURCE_FIELDS, "MI_total_256", *BIN_FIELDS)
 ATOL = 1e-10
 
 
-def sourcewise(fused, optical, sar):
+def sourcewise_pairs(fused, optical, sar):
     # Use float arithmetic for signed SCD differences, and the production pair evaluators.
     f, o, s = (np.asarray(image, dtype=np.float64) for image in (fused, optical, sar))
     E.input_check(f, o, s)
-    out = dict(
+    return dict(
         MI_O=E._mutual_information_bits(o, f), MI_S=E._mutual_information_bits(s, f),
         VIF_O=E.compare_viff(o, f), VIF_S=E.compare_viff(s, f),
         SSIM_O=E._ssim_pair(o, f), SSIM_S=E._ssim_pair(s, f),
@@ -41,6 +41,11 @@ def sourcewise(fused, optical, sar):
         CC_O=E._correlation(o, f), CC_S=E._correlation(s, f),
         SCD_O=E._correlation(o, f - s), SCD_S=E._correlation(s, f - o),
     )
+
+
+def sourcewise(fused, optical, sar):
+    out = sourcewise_pairs(fused, optical, sar)
+    f, o, s = (np.asarray(image) for image in (fused, optical, sar))
     out["MI_total_256"] = out["MI_O"] + out["MI_S"]
     for bins in MI_BINS:
         # Contiguous fixed-width bin IDs preserve MI under the official estimator.

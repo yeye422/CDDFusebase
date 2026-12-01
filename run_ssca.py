@@ -38,7 +38,6 @@ GRAY_ARMS = ("A0", "A1", "A2", "A3")
 CACHE_SEED, RESAMPLES = 42, 2000
 EPS = 1e-8
 DIAGNOSTICS = (*CLIPPING, "correction_rms", "correction_mean", "gray_changed_fraction", "gray_mae_levels")
-GROUPS = ("all", *PARAMETERS)
 COMPONENTS = ("fusion", "intensity", "weighted_gradient", "optical")
 
 
@@ -266,7 +265,11 @@ def component_probe(model, pair, protocol, device):
     valid = (s > protocol["invalid_threshold"] / 255).float()
     direct, opt = DirectFusionLosses().to(device), DCFDLoss().to(device)
     weight = protocol["gradient_weight"]
+    rates_by_group = protocol["parameter_learning_rates"]
     params = {name: p for name, p in model.named_parameters() if p.requires_grad}
+    group_by_param = protocol.get("parameter_groups")
+    group_by_param = ({name: name.split(".", 1)[0] for name in params}
+                      if group_by_param is None else group_by_param)
     with torch.enable_grad():
         raw = model(o, s)
         total, intensity, gradient = direct.fusion(o, s, raw, valid, weight)
@@ -282,8 +285,8 @@ def component_probe(model, pair, protocol, device):
     if err > 1e-6 + 1e-4 * scale:
         raise ArithmeticError(f"Fusion gradient fails component closure: {pair[0].stem}, residual {err}")
     grad_rows, closure = [], []
-    for group in GROUPS:
-        positions = [i for i, name in enumerate(params) if group == "all" or name.startswith(group + ".")]
+    for group in ("all", *rates_by_group):
+        positions = [i for i, name in enumerate(params) if group == "all" or group_by_param[name] == group]
         vectors = {key: torch.cat([tape[i].detach().reshape(-1) for i in positions]).double() for key, tape in tapes.items()}
         go = vectors["optical"]
         no = float(go.norm())
@@ -294,7 +297,7 @@ def component_probe(model, pair, protocol, device):
             grad_rows.append((group, key, norm, no, dot, max(-1., min(1., dot / (norm * no))) if norm * no else None))
         closure.append((group, dots["fusion"], dots["intensity"] + dots["weighted_gradient"],
                         dots["fusion"] - dots["intensity"] - dots["weighted_gradient"], err if group == "all" else None))
-    rates = [PARAMETERS[name.split(".", 1)[0]] for name in params]
+    rates = [rates_by_group[group_by_param[name]] for name in params]
     movements = {key: torch.cat([(-rate * g).flatten() for rate, g in zip(rates, tape)]).double()
                  for key, tape in tapes.items()}
     fusion_norm = float(movements["fusion"].norm())
@@ -323,7 +326,7 @@ def component_probe(model, pair, protocol, device):
     return grad_rows, closure, move_rows
 
 
-def export_grad(output, model, pairs, protocol, device):
+def export_grad(output, model, pairs, protocol, device, label="CF1-E04"):
     grad, closure, moved = [], [], []
     frozen = ft.snapshot(model)
     for pair in pairs:
@@ -331,15 +334,16 @@ def export_grad(output, model, pairs, protocol, device):
         a, b, c = component_probe(model, pair, protocol, device)
         for dst, src in ((grad, a), (closure, b), (moved, c)):
             dst.extend((scene, *row) for row in src)
-        print(f"CF1 component probe: {scene}", flush=True)
+        print(f"{label} component probe: {scene}", flush=True)
     ft.require_unchanged(frozen, model)
-    target = output / "CF1-E04"
+    target = output / label
     target.mkdir()
     write_csv(target / "gradients.csv", ("image", *GRAD_FIELDS), grad)
     write_csv(target / "dot_closure.csv", ("image", "group", "fusion_dot", "sum_component_dot", "dot_residual", "gradient_residual_l2"), closure)
     write_csv(target / "virtual_steps.csv", ("image", *MOVE_FIELDS), moved)
     groups = {group: {key: {name: stats(row[i] for row in grad if row[1:3] == (group, key))
-                          for i, name in enumerate(GRAD_FIELDS[2:], 3)} for key in COMPONENTS} for group in GROUPS}
+                          for i, name in enumerate(GRAD_FIELDS[2:], 3)} for key in COMPONENTS}
+              for group in ("all", *protocol["parameter_learning_rates"])}
     moves = {str(dose): {key: {name: stats(row[i] for row in moved if row[1:3] == (dose, key))
                          for i, name in enumerate(MOVE_FIELDS[2:], 3)} for key in COMPONENTS} for dose in (.25, 1.)}
     all_dots = {key: np.asarray([row[5] for row in grad if row[1:3] == ("all", key)])
@@ -350,7 +354,7 @@ def export_grad(output, model, pairs, protocol, device):
         components_with_negative_dot_ci95=conflict,
         weighted_gradient_minus_intensity_dot=stats(all_dots["weighted_gradient"] - all_dots["intensity"]),
         max_absolute_dot_residual=max(abs(row[4]) for row in closure)))
-    return {"CF1-E04": {key + "_dot_optical": groups["all"][key]["dot_with_optical"]["mean"] for key in COMPONENTS}}
+    return {label: {key + "_dot_optical": groups["all"][key]["dot_with_optical"]["mean"] for key in COMPONENTS}}
 
 
 def register(output, protocol, stage):
