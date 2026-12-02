@@ -112,6 +112,20 @@ class TestMCRLLoss(unittest.TestCase):
 
 
 class TestMCRLScreening(unittest.TestCase):
+    def test_screening_accepts_the_mcrl_metric_panel(self):
+        import e2_mcrl_evaluation as evaluation
+
+        aggregate = (1.,) * len(evaluation.reference.METRICS)
+        source = (1.,) * len(evaluation.matched.PAIR_FIELDS)
+        results = {arm: [(aggregate, source, ())] * 2
+                   for arm in (*evaluation.reference.CONTROLS, "E2-BalRel")}
+        with patch.object(evaluation, "write_csv"), patch.object(evaluation, "write_json") as write:
+            evaluation.analyze(Path("."), ["a", "b"], results, {"E2-BalRel": "E2-G50"}, 1)
+        _, payload = write.call_args_list[1].args
+        screen = payload["candidates"]["E2-BalRel"]
+        self.assertIn("SCD/MI", screen["axis_pairs"])
+        self.assertEqual(list(screen["axis_pairs"]), ["/".join(axis) for axis in payload["protocol"]["axes"]])
+
     def test_ms_ssim_coverage_and_factorial_use_their_prescribed_cohorts(self):
         from e2_mcrl_evaluation import ARMS, reference, write_factorial
 

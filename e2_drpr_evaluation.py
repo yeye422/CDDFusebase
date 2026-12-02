@@ -41,6 +41,7 @@ MS_SCREEN_POLICY = "fixed_e2_reference_valid_no_new_candidate_loss_v2"
 # This revision used the same inference, quantization and raw scoring code.
 PREVIOUS_RUNNER_SHA256 = "1d2e6ec43eb4cb39cfa0150a1b7ad4d9b421ef82e96b049f2512690d4d549983"
 SCREEN_V2_RUNNER_SHA256 = "fdb2ef7bd0328dcd6482f365c018f074d8c3907591fcb94a8fc353bfa2f627ad"
+PRE_OPTIONAL_AXES_RUNNER_SHA256 = "27a9bcb1a10d6fa69d85d5a8a4d2d20148f18c0ecb1841143c7b7ca36aa03b4b"
 
 
 def lock_validation(write=False):
@@ -130,7 +131,8 @@ def infer(arms, pairs, device, paths, cache):
 
 def same_scoring_sources(archived, current):
     return archived == current or any(archived == {**current, "e2_drpr_evaluation.py": digest}
-                                      for digest in (PREVIOUS_RUNNER_SHA256, SCREEN_V2_RUNNER_SHA256))
+                                      for digest in (PREVIOUS_RUNNER_SHA256, SCREEN_V2_RUNNER_SHA256,
+                                                     PRE_OPTIONAL_AXES_RUNNER_SHA256))
 
 
 def read_cache(paths, roots, protocol):
@@ -228,7 +230,7 @@ def ms_screen_comparison(values, ids, reference, candidate):
     )
 
 
-def assess_candidate(arm, values, common, ids, *, matched_control=None):
+def assess_candidate(arm, values, common, ids, *, matched_control=None, axes=AXES):
     def pair(control, candidate, key):
         return paired_stats(values[key], common[key], control, candidate)
 
@@ -287,7 +289,7 @@ def assess_candidate(arm, values, common, ids, *, matched_control=None):
                 architecture_control=matched_control, structure_gains=gains, structure_losses=losses,
                 structure=metrics, retention=retention_stats, nabf=nabf, matched_ms_ssim_coverage=matched_ms,
                 historical_frontier=histories, axis_pairs={
-                    f"{x}/{y}": {key: pair(E2, arm, key) for key in (x, y)} for x, y in AXES})
+                    f"{x}/{y}": {key: pair(E2, arm, key) for key in (x, y)} for x, y in axes})
 
 
 def validate(stage, arm, training, archived, device):

@@ -21,6 +21,7 @@ from utils.dataset_os import manifest_pairs
 
 
 FIELDS = (*reference.METRICS, *matched.PAIR_FIELDS)
+AXES = tuple((x, y) for x, y in reference.AXES if x in FIELDS and y in FIELDS)
 VALIDATION_FIELDS = ("L_I", "L_G", "L_regional", "L_global", "L_rel", "L_ref10", "L_ref5")
 RADIOMETRIC_FIELDS = ("output_mean", "output_sd", "output_saturation", "valid_fraction")
 
@@ -95,7 +96,7 @@ def analyze(work, ids, results, controls, epoch):
     common = {key: np.isfinite(list(series.values())).all(axis=0) for key, series in values.items()}
     coverage, screens, paired = {}, {}, []
     for arm, control in controls.items():
-        screen = reference.assess_candidate(arm, values, common, ids, matched_control=control)
+        screen = reference.assess_candidate(arm, values, common, ids, matched_control=control, axes=AXES)
         screen["continuation_signal"] = continue_reason(screen, epoch)
         screens[arm] = screen
         coverage[arm] = {}
@@ -116,7 +117,8 @@ def analyze(work, ids, results, controls, epoch):
     write_csv(work / "paired_comparison.csv", ("control", "candidate", "metric", "common_count", "control_mean",
               "candidate_mean", "candidate_minus_control", "relative_pct", "ci95_low", "ci95_high"), paired)
     write_json(work / "fixed_e2_ms_ssim_coverage.json", coverage)
-    write_json(work / "screening.json", dict(protocol=reference.SCREEN, candidates=screens))
+    screen_protocol = dict(reference.SCREEN, axes=[list(axis) for axis in AXES])
+    write_json(work / "screening.json", dict(protocol=screen_protocol, candidates=screens))
     write_factorial(work, ids, values, controls)
 
 
