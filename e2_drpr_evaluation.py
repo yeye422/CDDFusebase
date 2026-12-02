@@ -37,6 +37,9 @@ AXES = (("CC", "FMI"), ("SCD", "MI"), ("MS_SSIM", "VIF"),
 SCREEN = dict(structure_targets=TARGETS, structure_loss_tolerance={key: value / 2 for key, value in TARGETS.items()},
               information_retention=RETENTION, nabf_max_increase=.010, mode_b_information_gain=.03,
               mode_b_information_loss_tolerance=.03, axes=[list(axis) for axis in AXES])
+MS_SCREEN_POLICY = "fixed_e2_reference_valid_no_new_candidate_loss_v2"
+# This revision used the same inference, quantization and raw scoring code.
+PREVIOUS_RUNNER_SHA256 = "1d2e6ec43eb4cb39cfa0150a1b7ad4d9b421ef82e96b049f2512690d4d549983"
 
 
 def lock_validation(write=False):
@@ -124,15 +127,19 @@ def infer(arms, pairs, device, paths, cache):
     return results
 
 
+def same_scoring_sources(archived, current):
+    return archived == current or archived == {**current, "e2_drpr_evaluation.py": PREVIOUS_RUNNER_SHA256}
+
+
 def read_cache(paths, roots, protocol):
     cache = {arm: {} for arm in paths}
     for root in roots:
         if not root.exists():
             continue
         meta = read_json(root / "run_metadata.json")
-        if any(meta.get(key) != protocol[key] for key in
-               ("metric_profile", "output_policy", "inference_precision", "evaluation_source_sha256",
-                "validation_lock_sha256", "device", "r6_optical_mix")):
+        if not same_scoring_sources(meta["evaluation_source_sha256"], protocol["evaluation_source_sha256"]) or any(
+                meta.get(key) != protocol[key] for key in ("metric_profile", "output_policy", "inference_precision",
+                                                          "validation_lock_sha256", "device", "r6_optical_mix")):
             raise ValueError(f"Cannot reuse results from a different protocol: {root}")
         checksums = read_json(root / "csv_sha256.json")
         for arm, expected in paths.items():
@@ -196,40 +203,70 @@ def analyses(work, ids, results, candidates):
               ("metric", "scene_id", "arch_g100_gain", "arch_g50_gain", "interaction_gain"), scene_rows)
     for key in MS_FIELDS:
         common[key] &= np.isfinite(values[key][E2])
-    screen = {arm: assess_candidate(arm, values, common, coverage) for arm in candidates}
-    write_json(work / "screening.json", dict(protocol=SCREEN, candidates=screen))
+    screen = {arm: assess_candidate(arm, values, common, ids) for arm in candidates}
+    write_json(work / "screening.json", dict(protocol=dict(SCREEN, ms_ssim_policy=MS_SCREEN_POLICY),
+                                             candidates=screen))
 
 
-def assess_candidate(arm, values, common, coverage):
+def ms_screen_comparison(values, ids, reference, candidate):
+    fixed = np.isfinite(values[E2])
+    reference_finite = np.isfinite(values[reference])
+    candidate_finite = np.isfinite(values[candidate])
+    expected = fixed & reference_finite
+    common = expected & candidate_finite
+    scenes = np.asarray(ids)
+    newly_nonfinite = scenes[expected & ~candidate_finite].tolist()
+    return dict(
+        fixed_e2_count=int(fixed.sum()), reference_valid_count=int(expected.sum()),
+        reference_nonfinite_ids=scenes[fixed & ~reference_finite].tolist(),
+        candidate_nonfinite_ids=scenes[fixed & ~candidate_finite].tolist(),
+        candidate_newly_nonfinite_ids=newly_nonfinite,
+        common_ids=scenes[common].tolist(), eligible=bool(common.any() and not newly_nonfinite),
+        stats=paired_stats(values, common, reference, candidate),
+    )
+
+
+def assess_candidate(arm, values, common, ids):
     def pair(control, candidate, key):
         return paired_stats(values[key], common[key], control, candidate)
+
+    def structure_against(reference):
+        ms = ms_screen_comparison(values["MS_SSIM"], ids, reference, arm)
+        structure = {key: ms["stats"] if key == "MS_SSIM" else pair(reference, arm, key) for key in TARGETS}
+        return structure, ms
 
     def delta(stats, field="delta", default=-float("inf")):
         return stats[field] if stats[field] is not None else default
 
     matched_control = ARMS[arm]
-    metrics = {key: pair(matched_control, arm, key) for key in TARGETS}
-    gains = [key for key, stats in metrics.items() if delta(stats) >= TARGETS[key]]
+    metrics, matched_ms = structure_against(matched_control)
+    gains = [key for key, stats in metrics.items()
+             if delta(stats) >= TARGETS[key] and (key != "MS_SSIM" or matched_ms["eligible"])]
     losses = [key for key, stats in metrics.items() if delta(stats) < -SCREEN["structure_loss_tolerance"][key]]
     retention_stats = {key: pair(E2, arm, key) for key in RETENTION}
     retained = [key for key, stats in retention_stats.items()
                 if delta(stats, "relative_pct") >= (RETENTION[key] - 1) * 100]
     nabf = pair(E2, arm, "Nabf")
-    required_arms = (arm, matched_control)
-    ms_complete = bool(coverage["MS_SSIM"]["baseline_valid_ids"]) and all(
-        coverage["MS_SSIM"]["arms"][name]["comparison"] is not None for name in required_arms)
     mode_a = len(gains) >= 3 and not losses and len(retained) == len(RETENTION) and (
-        ms_complete and delta(nabf, default=float("inf")) <= SCREEN["nabf_max_increase"])
+        matched_ms["eligible"] and delta(nabf, default=float("inf")) <= SCREEN["nabf_max_increase"])
     primary = tuple(TARGETS) + tuple(RETENTION)
+    historical_ms = np.isfinite([values["MS_SSIM"][name] for name in (E2, *HISTORY)]).all(axis=0)
+
+    def historical_delta(left, right, key):
+        if key == "MS_SSIM":
+            return delta(paired_stats(values[key], historical_ms, left, right))
+        return delta(pair(left, right, key))
+
     historical_frontier = [name for name in HISTORY if not any(
-        all(delta(pair(name, other, key)) >= 0 for key in primary)
-        and any(delta(pair(name, other, key)) > 0 for key in primary)
+        all(historical_delta(name, other, key) >= 0 for key in primary)
+        and any(historical_delta(name, other, key) > 0 for key in primary)
         for other in HISTORY if name != other)]
     histories = {}
     for control in historical_frontier:
-        structure = {key: pair(control, arm, key) for key in TARGETS}
+        structure, historical_coverage = structure_against(control)
         fidelity = {key: pair(control, arm, key) for key in RETENTION}
         structure_gain = any(delta(row) >= TARGETS[key] and row["ci95"] and row["ci95"][0] > 0
+                             and (key != "MS_SSIM" or historical_coverage["eligible"])
                              for key, row in structure.items())
         fidelity_gain = any(delta(fidelity[key], "relative_pct") >= 100 * SCREEN["mode_b_information_gain"]
                             and fidelity[key]["ci95"] and fidelity[key]["ci95"][0] > 0
@@ -238,14 +275,14 @@ def assess_candidate(arm, values, common, coverage):
         balance &= all(delta(row, "relative_pct") >= -100 * SCREEN["mode_b_information_loss_tolerance"]
                        for row in fidelity.values())
         noise = pair(control, arm, "Nabf")
-        fixed_ok = coverage["MS_SSIM"]["arms"][control]["comparison"] is not None
-        passed = ms_complete and fixed_ok and (structure_gain or fidelity_gain) and balance and (
+        passed = historical_coverage["eligible"] and (structure_gain or fidelity_gain) and balance and (
             delta(noise, default=float("inf")) <= SCREEN["nabf_max_increase"])
         histories[control] = dict(passed=passed, structure_gain=structure_gain, fidelity_gain=fidelity_gain,
-                                  balanced=balance, structure=structure, fidelity=fidelity, nabf=noise)
+                                  balanced=balance, structure=structure, fidelity=fidelity, nabf=noise,
+                                  ms_ssim_coverage=historical_coverage)
     return dict(mode_a_passed=mode_a, mode_b_passed=any(row["passed"] for row in histories.values()),
                 architecture_control=matched_control, structure_gains=gains, structure_losses=losses,
-                structure=metrics, retention=retention_stats, nabf=nabf, fixed_ms_ssim_complete=ms_complete,
+                structure=metrics, retention=retention_stats, nabf=nabf, matched_ms_ssim_coverage=matched_ms,
                 historical_frontier=histories, axis_pairs={
                     f"{x}/{y}": {key: pair(E2, arm, key) for key in (x, y)} for x, y in AXES})
 
@@ -256,7 +293,7 @@ def validate(stage, arm, training, archived, device):
     candidates = () if stage == "controls" else tuple(ARMS) if arm == "all" else (arm,)
     ids = list(pool) if stage == "val1000" else lock_validation()["splits"]["val"]
     split_file = matched.MANIFEST if stage == "val1000" else MANIFEST
-    scope = "val200_controls" if stage == "controls" else stage
+    scope = "val200_controls" if stage == "controls" else f"{stage}_screen_v2"
     if arm != "all" and stage != "controls":
         scope += f"_{arm}"
     root = OUTPUT / scope
@@ -269,18 +306,27 @@ def validate(stage, arm, training, archived, device):
                         "e2_drpr_evaluation.py", "e2_drpr.py", "run_e2_iccr_screen.py", "run_dpca_sourcewise.py",
                         "run_dcfd_frozen.py", "run_e2_aspr_pilot.py", "rjrf_evaluation.py",
                         "utils/fusion_metrics.py", "utils/reference_metrics.py", "utils/Evaluator.py")})
+    if candidates:
+        protocol["ms_ssim_screen_policy"] = MS_SCREEN_POLICY
     if root.exists():
-        if read_json(root / "run_metadata.json") != protocol:
+        archived_protocol = read_json(root / "run_metadata.json")
+        archived_sources = archived_protocol.pop("evaluation_source_sha256")
+        current_sources = protocol["evaluation_source_sha256"]
+        if archived_protocol != {key: value for key, value in protocol.items() if key != "evaluation_source_sha256"} or (
+                not same_scoring_sources(archived_sources, current_sources)):
             raise FileExistsError(f"DRPR evaluation output has different provenance: {root}")
         read_cache(paths, (root,), protocol)
     else:
         work = root.with_name(f".{root.name}-pending-{uuid4().hex}")
         work.mkdir(parents=True)
         roots = [OUTPUT / "val200_controls"]
-        if stage == "val1000" or (stage == "val200" and arm == "all"):
-            roots.extend(OUTPUT / f"val200_{name}" for name in candidates)
-        if stage == "val1000":
+        if candidates:
             roots.append(OUTPUT / "val200")
+            roots.extend(OUTPUT / f"val200_{name}" for name in candidates)
+        if stage == "val1000" or (stage == "val200" and arm == "all"):
+            roots.extend(OUTPUT / f"val200_screen_v2_{name}" for name in candidates)
+        if stage == "val1000":
+            roots.append(OUTPUT / "val200_screen_v2")
         cache = read_cache(paths, roots, protocol)
         contrasts = tuple((reference, name) for name in candidates
                           for reference in dict.fromkeys((ARMS[name], E2, *HISTORY)))
