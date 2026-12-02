@@ -163,6 +163,11 @@ def format_value(value):
     return f"{value:.4f}" if value is not None else "—"
 
 
+def format_split(entry):
+    offset = entry.get("offset")
+    return entry["split"] if offset is None else f"{entry['split']}@{offset}"
+
+
 def render(registry):
     groups = defaultdict(list)
     for entry in registry["experiments"]:
@@ -200,13 +205,12 @@ def render(registry):
             )
             for entry in entries:
                 metrics = entry.get("metrics", {})
-                split = f"{entry['split']}@{entry['offset']}"
                 lines.append(
                     "| {id} | {method} | {status} | {split} | {n} | {values} |".format(
                         id=entry["id"],
                         method=entry["method"],
                         status=entry["status"],
-                        split=split,
+                        split=format_split(entry),
                         n=entry["sample_count"],
                         values=" | ".join(
                             format_value(metrics.get(name)) for name in FUSION_METRICS
@@ -227,7 +231,7 @@ def render(registry):
                 )
                 lines.append(
                     f"| {entry['id']} | {entry['method']} | {entry['status']} | "
-                    f"{entry['split']}@{entry['offset']} | {entry['sample_count']} | {metrics} |"
+                    f"{format_split(entry)} | {entry['sample_count']} | {metrics} |"
                 )
         lines.append("")
         lines.append("来源：")
@@ -235,8 +239,10 @@ def render(registry):
         for entry in entries:
             checkpoint = entry.get("checkpoint")
             checkpoint_note = f"；checkpoint `{checkpoint}`" if checkpoint else ""
+            source = entry.get("metric_source")
+            source_path = source["path"] if source else entry.get("raw_metrics") or entry["metadata_path"]
             lines.append(
-                f"- `{entry['id']}`：`{entry['metric_source']['path']}`{checkpoint_note}。"
+                f"- `{entry['id']}`：`{source_path}`{checkpoint_note}。"
             )
         lines.append("")
     lines.extend(
@@ -290,7 +296,7 @@ def render_output_log(registry):
         statuses = "<br>".join(dict.fromkeys(entry["status"] for entry in entries))
         protocols = "<br>".join(
             dict.fromkeys(
-                f"{entry['dataset']} / {entry['split']}@{entry['offset']}"
+                f"{entry['dataset']} / {format_split(entry)}"
                 for entry in entries
             )
         )
