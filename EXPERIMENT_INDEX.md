@@ -1,6 +1,6 @@
 # 实验数据索引
 
-更新时间：2026-12-01  
+更新时间：2026-12-02  
 Schema：v1
 
 ## 使用规则
@@ -614,6 +614,66 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-DRF-MANUAL-BACKGROUND-V1-VAL8-REF-FMI-E2`：`test_result/drf_manual_mask_v1/val8_paired_20261117/registry_metrics.json`；checkpoint `models/e2_scratch_original_loss_pilot_v1/seed42/epoch_016.pth`。
 - `QXS-E2-DRF-MANUAL-BACKGROUND-V1-VAL8-REF-FMI-UNIFORM`：`test_result/drf_manual_mask_v1/val8_paired_20261117/registry_metrics.json`；checkpoint `models/e2_scratch_original_loss_pilot_v1/seed42/epoch_016.pth`。
 - `QXS-E2-DRF-MANUAL-BACKGROUND-V1-VAL8-REF-FMI-MANUAL-BACKGROUND`：`test_result/drf_manual_mask_v1/val8_paired_20261117/registry_metrics.json`；checkpoint `models/e2_scratch_original_loss_pilot_v1/seed42/epoch_016.pth`。
+
+## QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G100
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G100 | DRPR-G100 | training_complete | train@0 | 8000 | train_loss=0.7625, train_intensity=0.1013, train_gradient=0.0661, samples=8000.0000, updates=1000.0000 |
+
+来源：
+
+- `QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G100`：`models/e2_drpr_v21/seed42/DRPR-G100/run_metadata.json`；checkpoint `models/e2_drpr_v21/seed42/DRPR-G100/epoch_001.pth`。
+
+## QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G50
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G50 | DRPR-G50 | training_complete | train@0 | 8000 | train_loss=0.4301, train_intensity=0.0946, train_gradient=0.0671, samples=8000.0000, updates=1000.0000 |
+
+来源：
+
+- `QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G50`：`models/e2_drpr_v21/seed42/DRPR-G50/run_metadata.json`；checkpoint `models/e2_drpr_v21/seed42/DRPR-G50/epoch_001.pth`。
+
+## QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | val@0 | 200 | 0.7463 | 0.8248 | 0.0183 | 0.5308 | 0.5814 | 0.4167 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-FT | E2-FT | development_validation | val@0 | 200 | 0.7432 | 0.8253 | 0.0309 | 0.5302 | 0.5802 | 0.4177 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-G50 | E2-G50 | development_validation | val@0 | 200 | 0.7292 | 0.8249 | 0.0320 | 0.5288 | 0.5797 | 0.4136 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-G20 | E2-G20 | development_validation | val@0 | 200 | 0.6531 | 0.8220 | 0.0271 | 0.5196 | 0.5824 | 0.3764 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-R6 | R6 | development_validation | val@0 | 200 | 0.6520 | 0.8228 | 0.0072 | 0.5371 | 0.5947 | 0.3867 |
+
+来源：
+
+- `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-LWPD-E2-E16`：`test_result/e2_drpr_v21/val200_controls/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-FT`：`test_result/e2_drpr_v21/val200_controls/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-G50`：`test_result/e2_drpr_v21/val200_controls/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-G20`：`test_result/e2_drpr_v21/val200_controls/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-R6`：`test_result/e2_drpr_v21/val200_controls/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | val@0 | 200 | 0.7463 | 0.8248 | 0.0183 | 0.5308 | 0.5814 | 0.4167 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-FT | E2-FT | development_validation | val@0 | 200 | 0.7432 | 0.8253 | 0.0309 | 0.5302 | 0.5802 | 0.4177 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-G50 | E2-G50 | development_validation | val@0 | 200 | 0.7292 | 0.8249 | 0.0320 | 0.5288 | 0.5797 | 0.4136 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-G20 | E2-G20 | development_validation | val@0 | 200 | 0.6531 | 0.8220 | 0.0271 | 0.5196 | 0.5824 | 0.3764 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-R6 | R6 | development_validation | val@0 | 200 | 0.6520 | 0.8228 | 0.0072 | 0.5371 | 0.5947 | 0.3867 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-DRPR-G100 | DRPR-G100 | development_validation | val@0 | 200 | 0.7464 | 0.8250 | 0.0253 | 0.5307 | 0.5786 | 0.4183 |
+| QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-DRPR-G50 | DRPR-G50 | development_validation | val@0 | 200 | 0.7278 | 0.8250 | 0.0257 | 0.5282 | 0.5780 | 0.4137 |
+
+来源：
+
+- `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-LWPD-E2-E16`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-FT`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-G50`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-G20`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-R6`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-DRPR-G100`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/e2_drpr_v21/seed42/DRPR-G100/epoch_001.pth`。
+- `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-DRPR-G50`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/e2_drpr_v21/seed42/DRPR-G50/epoch_001.pth`。
 
 ## QXS-E2-GATE-SCALE-FIXED4-20261113
 

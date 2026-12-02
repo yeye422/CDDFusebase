@@ -1,6 +1,6 @@
 # 测试输出目录记录
 
-更新时间：2026-12-01  
+更新时间：2026-12-02  
 来源：`EXPERIMENT_REGISTRY.json`（自动生成，请勿手工修改表格）
 
 ## 维护规则
@@ -385,6 +385,20 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_iccr_validation_v2/val200/offset200/R8` | `QXS-ICCR-V2-VAL200-OFFSET200-R8`：R8 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-ICCR-V2-VAL200-OFFSET200 |
 | `test_result/e2_iccr_validation_v2/val200/offset200/R9` | `QXS-ICCR-V2-VAL200-OFFSET200-R9`：R9 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-ICCR-V2-VAL200-OFFSET200 |
 | `test_result/e2_iccr_validation_v2/val200/offset200/R10` | `QXS-ICCR-V2-VAL200-OFFSET200-R10`：R10 | development_validation | QXS-SAROPT / val@200 | 200 | QXS-ICCR-V2-VAL200-OFFSET200 |
+| `test_result/e2_drpr_v21/val200_controls/LWPD-E2-E16` | `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-LWPD-E2-E16`：LWPD-E2-E16 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS |
+| `test_result/e2_drpr_v21/val200_controls/E2-FT` | `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-FT`：E2-FT | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS |
+| `test_result/e2_drpr_v21/val200_controls/E2-G50` | `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-G50`：E2-G50 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS |
+| `test_result/e2_drpr_v21/val200_controls/E2-G20` | `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-E2-G20`：E2-G20 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS |
+| `test_result/e2_drpr_v21/val200_controls/R6` | `QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS-R6`：R6 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_CONTROLS |
+| `models/e2_drpr_v21/seed42/DRPR-G100` | `QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G100`：DRPR-G100 | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G100 |
+| `models/e2_drpr_v21/seed42/DRPR-G50` | `QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G50`：DRPR-G50 | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-DRPR-V21-SEED42-TRAIN-DRPR-G50 |
+| `test_result/e2_drpr_v21/val200_screen_v2/LWPD-E2-E16` | `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-LWPD-E2-E16`：LWPD-E2-E16 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2 |
+| `test_result/e2_drpr_v21/val200_screen_v2/E2-FT` | `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-FT`：E2-FT | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2 |
+| `test_result/e2_drpr_v21/val200_screen_v2/E2-G50` | `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-G50`：E2-G50 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2 |
+| `test_result/e2_drpr_v21/val200_screen_v2/E2-G20` | `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-E2-G20`：E2-G20 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2 |
+| `test_result/e2_drpr_v21/val200_screen_v2/R6` | `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-R6`：R6 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2 |
+| `test_result/e2_drpr_v21/val200_screen_v2/DRPR-G100` | `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-DRPR-G100`：DRPR-G100 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2 |
+| `test_result/e2_drpr_v21/val200_screen_v2/DRPR-G50` | `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-DRPR-G50`：DRPR-G50 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2 |
 
 ## 当前 SPD 主线目录
 

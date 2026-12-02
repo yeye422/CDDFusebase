@@ -1,0 +1,50 @@
+{
+  "protocol": {
+    "structure_targets": {
+      "CC": 0.03,
+      "SCD": 0.08,
+      "MS_SSIM": 0.015,
+      "SSIM": 0.005,
+      "PSNR": 0.3
+    },
+    "structure_loss_tolerance": {
+      "CC": 0.015,
+      "SCD": 0.04,
+      "MS_SSIM": 0.0075,
+      "SSIM": 0.0025,
+      "PSNR": 0.15
+    },
+    "information_retention": {
+      "MI": 0.95,
+      "FMI": 0.95,
+      "VIF": 0.95,
+      "Qabf": 0.98
+    },
+    "nabf_max_increase": 0.01,
+    "mode_b_information_gain": 0.03,
+    "mode_b_information_loss_tolerance": 0.03,
+    "axes": [
+      [
+        "CC",
+        "FMI"
+      ],
+      [
+        "SCD",
+        "MI"
+      ],
+      [
+        "MS_SSIM",
+        "VIF"
+      ],
+      [
+        "SSIM_O",
+        "MI_S"
+      ],
+      [
+        "Highpass_O",
+        "Qabf"
+      ]
+    ]
+  },
+  "candidates": {}
+}

@@ -1,0 +1,75 @@
+{
+  "protocol": {
+    "parent_checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+    "parent_checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+    "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+    "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+    "source_sha256": {
+      "run_e2_gradient_weight_pilot.py": "3ddb919bee12d868ea5de05086f9616524c2cebf93d406605b8c12bb56090d2b",
+      "run_e2_baseline_diagnostics.py": "662fb6bd059bcfac40056f639b4578b5f09ba398fc8f7b7dc0d887c7ec5c6160",
+      "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+      "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+      "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+      "train_lwpd.py": "36ad2fb147bdc2880f8ed8df71556d75abb36ada9fca9176adde00c4e119609c",
+      "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+      "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8"
+    },
+    "seed": 42,
+    "device": {
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "capability": [
+        8,
+        9
+      ],
+      "total_memory": 17175150592,
+      "torch": "2.5.1+cu121",
+      "cuda": "12.1"
+    },
+    "precision": "bf16_forward_fp32_loss",
+    "optimizer": "fresh_adamw",
+    "weight_decay": 0.0001,
+    "clip_grad": 1.0,
+    "learning_rates": {
+      "encoder_early": 2e-06,
+      "encoder_tail": 1e-05,
+      "decoder": 2e-05,
+      "base_fusion": 5e-05,
+      "detail_fusion": 5e-05,
+      "lwpd": 5e-05
+    },
+    "gradient_weights": {
+      "E2-FT": 10.0,
+      "E2-G50": 5.0,
+      "E2-G20": 2.0
+    },
+    "objective": "intensity_plus_weighted_max_gradient",
+    "epochs": 1,
+    "samples": 8000,
+    "batch_size": 2,
+    "accumulation_steps": 4,
+    "updates": 1000,
+    "dataset_config": {
+      "patch_size": 256,
+      "invalid_threshold": 0,
+      "min_valid_fraction": 0.9
+    },
+    "train_order_sha256": "90ff90ce42233fb38f7a7cd8af817834eb9ee81e0e54049c0ebb336857c4e3b6",
+    "arm": "DRPR-G50",
+    "architecture": "drpr_v21",
+    "gradient_weight": 5.0,
+    "drpr_init_seed": 42,
+    "model_source_sha256": "b181043ad075e4428e084751d238aa843875f95df044dfe6b1deb85a2f03bfe4",
+    "runner_sha256": "53341397f6a68ef23b9d52e2f662ac5a892395078f6cfb85d9c01098444665ff",
+    "reconstruction_runner_sha256": "40a1ecc46785c810b964d634b538a1e031ad12268a92e4fa50ac8a9d0a95ab4a",
+    "reconstruction_manifest_sha256": "eb3357c833f6c45c207c7cf36833fd6c946938768d45ff5a2e5f53afdfffdb42"
+  },
+  "checkpoint": "models/e2_drpr_v21/seed42/DRPR-G50/epoch_001.pth",
+  "checkpoint_sha256": "f3a8940c42d4be815ac60edd5bf513bdb6ae211793dd6952d58f2b8cea7c04fd",
+  "metrics": {
+    "train_loss": 0.4301246334388852,
+    "train_intensity": 0.09457257707091048,
+    "train_gradient": 0.06711041128169745,
+    "samples": 8000,
+    "updates": 1000
+  }
+}

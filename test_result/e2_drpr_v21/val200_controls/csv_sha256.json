@@ -1,0 +1,12 @@
+{
+  "LWPD-E2-E16/diagnostics.csv": "3ae21bd3834dc449689e8ec44bcb852de8c409e3acc92e63e975be9e7cbf2ddb",
+  "LWPD-E2-E16/metrics.csv": "384be295f3577cd78799c1834d7c7b3acac3799dc15ad65dbae591da3eb8a0cf",
+  "E2-FT/diagnostics.csv": "c6d44b1d3160737de6cdb5e12151ad429ac1326704f479058f725e94d427eb34",
+  "E2-FT/metrics.csv": "90532114d11cc59602f485b3fa164632547977c3920386ca4bdf185808ebc9d9",
+  "E2-G50/diagnostics.csv": "6ed6a80de151e7621d56f75a4fee13b0c4373ab48b1e0ceb764893a2a88e946d",
+  "E2-G50/metrics.csv": "c97fc0a085e3a31d77fae520411d99c10625e9945061475fae801ef6c0cad51d",
+  "E2-G20/diagnostics.csv": "38811a229c6af5185eeea7aa33afee8c5a27c313b9c8ac4d5dd11a4350c389f0",
+  "E2-G20/metrics.csv": "31bcca06a5ca091c3b188ef576a0b0a5e9aa619140456eb74bcd914d0a167432",
+  "R6/diagnostics.csv": "c960a97268e7f2d599fef15bf919e17366a9ed6a849ad1060974346ee620184b",
+  "R6/metrics.csv": "94aaf0e60ea8f5ba17e796092a96135f80e4cf1d711bd3e4fb96fe36e97c1d84"
+}
