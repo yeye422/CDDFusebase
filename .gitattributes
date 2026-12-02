@@ -1,0 +1,5 @@
+# Preserve the original bytes covered by MCRL experiment SHA-256 records.
+/test_result/e2_mcrl_v1/**/*.csv -text
+/test_result/e2_mcrl_v1/**/*.json -text
+/models/e2_mcrl_v1/**/*.csv -text
+/models/e2_mcrl_v1/**/*.json -text

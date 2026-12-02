@@ -1,0 +1,200 @@
+{
+  "protocol": {
+    "matched_training": {
+      "parent_checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "parent_checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "source_sha256": {
+        "run_e2_gradient_weight_pilot.py": "3ddb919bee12d868ea5de05086f9616524c2cebf93d406605b8c12bb56090d2b",
+        "run_e2_baseline_diagnostics.py": "662fb6bd059bcfac40056f639b4578b5f09ba398fc8f7b7dc0d887c7ec5c6160",
+        "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+        "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+        "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+        "train_lwpd.py": "36ad2fb147bdc2880f8ed8df71556d75abb36ada9fca9176adde00c4e119609c",
+        "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+        "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8"
+      },
+      "seed": 42,
+      "device": {
+        "name": "NVIDIA GeForce RTX 4060 Ti",
+        "capability": [
+          8,
+          9
+        ],
+        "total_memory": 17175150592,
+        "torch": "2.5.1+cu121",
+        "cuda": "12.1"
+      },
+      "precision": "bf16_forward_fp32_loss",
+      "optimizer": "fresh_adamw",
+      "weight_decay": 0.0001,
+      "clip_grad": 1.0,
+      "learning_rates": {
+        "encoder_early": 2e-06,
+        "encoder_tail": 1e-05,
+        "decoder": 2e-05,
+        "base_fusion": 5e-05,
+        "detail_fusion": 5e-05,
+        "lwpd": 5e-05
+      },
+      "gradient_weights": {
+        "E2-FT": 10.0,
+        "E2-G50": 5.0,
+        "E2-G20": 2.0
+      },
+      "objective": "intensity_plus_weighted_max_gradient",
+      "epochs": 1,
+      "samples": 8000,
+      "batch_size": 2,
+      "accumulation_steps": 4,
+      "updates": 1000,
+      "dataset_config": {
+        "patch_size": 256,
+        "invalid_threshold": 0,
+        "min_valid_fraction": 0.9
+      },
+      "train_order_sha256": "90ff90ce42233fb38f7a7cd8af817834eb9ee81e0e54049c0ebb336857c4e3b6"
+    },
+    "train_protocol_sha256": "1d34668fcddd2251688ad23f12de8e61e44affa45867e2ee8701b81ad3db2935",
+    "source_sha256": {
+      "e2_mcrl_loss.py": "50fd548130b129ed0c674b9794cf5c93443955c4f07d2d6c4cb71eb23e711710",
+      "run_e2_mcrl_pilot.py": "fe41b5d11e9b15e4b1ec0fda92d4c25d0aea29f2075447288225f7b98d0c7e35"
+    },
+    "augmentation": "OpticalSARDataset(training=True): validity-aware crop, flips and quarter turns",
+    "adamw_betas": [
+      0.9,
+      0.999
+    ],
+    "continuation_seed": "42 + epoch - 1",
+    "calibration_limits": {
+      "min_core_relation_norm": 1e-10,
+      "max_lambda_r": 1000.0
+    }
+  },
+  "protocol_sha256": "75c3ffe91a3728b7d09bd5489444ce3f94808f432c0c5efeb7ed65c5c91a698b",
+  "git_head": "b9c314e6c0a481bfa8935e8cbbfdba86b288ee74",
+  "lambda_r": 0.20870825796016754,
+  "accepted": true,
+  "ratios": [
+    0.12789376582532586,
+    0.5438129120036957,
+    0.2895227500950092,
+    0.11060092148410784
+  ],
+  "seed": 42,
+  "batches": [
+    {
+      "scene_ids": [
+        "13922",
+        "4406",
+        "9864",
+        "14935",
+        "16886",
+        "4000",
+        "11205",
+        "2266"
+      ],
+      "valid_fraction": [
+        0.9999847412109375,
+        1.0,
+        0.9999847412109375,
+        0.9999847412109375,
+        0.999969482421875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "microbatch_sha256": [
+        "feee97d7d16e49723476af4fbdadebeee495e6a4653a58d863e051d64e4ea715",
+        "4a88ba1081ef968119df5a1f9d241527152bec2013fa5a075f7bc19e3de31b21",
+        "43b86caa04b50411b9f7199713026cb5a1d8ec5566214c0eb2264679c85d763a",
+        "5dee91f9b69d3614e244dbcc376464003d8aaeecdd14805411684a755bd3adad"
+      ]
+    },
+    {
+      "scene_ids": [
+        "14353",
+        "4321",
+        "14820",
+        "10595",
+        "4923",
+        "13594",
+        "19975",
+        "19993"
+      ],
+      "valid_fraction": [
+        0.999969482421875,
+        1.0,
+        0.999969482421875,
+        1.0,
+        1.0,
+        0.99945068359375,
+        0.9998931884765625,
+        0.9998931884765625
+      ],
+      "microbatch_sha256": [
+        "7c93ba9ddd03870fba91f04b86f68e69cf125f7ee1c85733278e1a649fa155f7",
+        "b319a992ffc4391fbbc1519cba84982c896d88efd0fcf807c874bcaeec948257",
+        "652b97a496eaf53ec5d69e32380757c1367aa684ebc76e118e94b66e649a6106",
+        "eff58ee97ee7efb6151160a2b358a6a0802b4114725f4610c5a7d94095da3915"
+      ]
+    },
+    {
+      "scene_ids": [
+        "18015",
+        "7482",
+        "16442",
+        "19815",
+        "18334",
+        "8850",
+        "6147",
+        "15243"
+      ],
+      "valid_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        0.9999542236328125,
+        0.999969482421875,
+        1.0,
+        1.0,
+        0.9997711181640625
+      ],
+      "microbatch_sha256": [
+        "255ea5fe2c06a2d471d4438e63ea0e4ad8a38c422b1635ee826fb1e0354ad07a",
+        "8dc1cc739aafe31314d688b199e399378730a69c53a8cffe32b7a59895ffb36b",
+        "0b1829d6dd182eddd83faa869dc9cf21bdaa202131cdbc2c081fc1c8180516b8",
+        "0d088a12b5e8a1aa816f1ebf677b908f88601b296abd96aa93afe7b4345ecaea"
+      ]
+    },
+    {
+      "scene_ids": [
+        "358",
+        "4408",
+        "7913",
+        "10250",
+        "7875",
+        "11051",
+        "3594",
+        "9010"
+      ],
+      "valid_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "microbatch_sha256": [
+        "fe6cbc8f21c51502f9f005c533f8f86d9e86178abc4dcbc96abd1fa891879fee",
+        "68ee3ac9a7a4af36775c53c8572ea82f7a93efea922345872e67596caa848c07",
+        "697f4695ba4804e064d5ad9586016c65df10b9a027df9b8804942d395d5a71d7",
+        "79516808a408f99169b0a2be76a164308e08afadfb5c2230a996378bd932ae43"
+      ]
+    }
+  ]
+}

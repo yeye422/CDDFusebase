@@ -963,6 +963,68 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `E2-MATCHED-NO-PAC-V1-SEED42-TRAIN8000`：`models/e2_matched_no_pac_v1/seed42/history.csv`；checkpoint `models/e2_matched_no_pac_v1/seed42/epoch_012.pth`。
 
+## QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-BalRel
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-BalRel | E2-BalRel | training_complete | train@0 | 8000 | L_total=0.4667, L_I=0.0981, L_G=0.0679, L_regional=0.1421, L_global=0.1372, L_rel=0.1397, samples=8000.0000, updates=1000.0000, cumulative_updates=1000.0000 |
+
+来源：
+
+- `QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-BalRel`：`models/e2_mcrl_v1/seed42/E2-BalRel/run_metadata.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-BalRel/epoch_001.pth`。
+
+## QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-Rel
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-Rel | E2-Rel | training_complete | train@0 | 8000 | L_total=0.8025, L_I=0.1039, L_G=0.0665, L_regional=0.1638, L_global=0.1556, L_rel=0.1597, samples=8000.0000, updates=1000.0000, cumulative_updates=1000.0000 |
+
+来源：
+
+- `QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-Rel`：`models/e2_mcrl_v1/seed42/E2-Rel/run_metadata.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-Rel/epoch_001.pth`。
+
+## QXS-E2-MCRL-V1-SEED42-VAL200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-MCRL-V1-SEED42-VAL200-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | val@0 | 200 | 0.7463 | 0.8248 | 0.0183 | 0.5308 | 0.5814 | 0.4167 |
+| QXS-E2-MCRL-V1-SEED42-VAL200-E2-FT | E2-FT | development_validation | val@0 | 200 | 0.7432 | 0.8253 | 0.0309 | 0.5302 | 0.5802 | 0.4177 |
+| QXS-E2-MCRL-V1-SEED42-VAL200-E2-G50 | E2-G50 | development_validation | val@0 | 200 | 0.7292 | 0.8249 | 0.0320 | 0.5288 | 0.5797 | 0.4136 |
+| QXS-E2-MCRL-V1-SEED42-VAL200-E2-G20 | E2-G20 | development_validation | val@0 | 200 | 0.6531 | 0.8220 | 0.0271 | 0.5196 | 0.5824 | 0.3764 |
+| QXS-E2-MCRL-V1-SEED42-VAL200-R6 | R6 | development_validation | val@0 | 200 | 0.6520 | 0.8228 | 0.0072 | 0.5371 | 0.5947 | 0.3867 |
+| QXS-E2-MCRL-V1-SEED42-VAL200-E2-Rel | E2-Rel | development_validation | val@0 | 200 | 0.7511 | 0.8234 | 0.0242 | 0.5313 | 0.5865 | 0.4146 |
+| QXS-E2-MCRL-V1-SEED42-VAL200-E2-BalRel | E2-BalRel | development_validation | val@0 | 200 | 0.7388 | 0.8225 | 0.0255 | 0.5311 | 0.5878 | 0.4110 |
+
+来源：
+
+- `QXS-E2-MCRL-V1-SEED42-VAL200-LWPD-E2-E16`：`test_result/e2_mcrl_v1/val200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200-E2-FT`：`test_result/e2_mcrl_v1/val200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200-E2-G50`：`test_result/e2_mcrl_v1/val200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200-E2-G20`：`test_result/e2_mcrl_v1/val200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200-R6`：`test_result/e2_mcrl_v1/val200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200-E2-Rel`：`test_result/e2_mcrl_v1/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-Rel/epoch_001.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200-E2-BalRel`：`test_result/e2_mcrl_v1/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-BalRel/epoch_001.pth`。
+
+## QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | val@0 | 200 | 0.7463 | 0.8248 | 0.0183 | 0.5308 | 0.5814 | 0.4167 |
+| QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-FT | E2-FT | development_validation | val@0 | 200 | 0.7432 | 0.8253 | 0.0309 | 0.5302 | 0.5802 | 0.4177 |
+| QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-G50 | E2-G50 | development_validation | val@0 | 200 | 0.7292 | 0.8249 | 0.0320 | 0.5288 | 0.5797 | 0.4136 |
+| QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-G20 | E2-G20 | development_validation | val@0 | 200 | 0.6531 | 0.8220 | 0.0271 | 0.5196 | 0.5824 | 0.3764 |
+| QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-R6 | R6 | development_validation | val@0 | 200 | 0.6520 | 0.8228 | 0.0072 | 0.5371 | 0.5947 | 0.3867 |
+| QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-BalRel | E2-BalRel | development_validation | val@0 | 200 | 0.7388 | 0.8225 | 0.0255 | 0.5311 | 0.5878 | 0.4110 |
+
+来源：
+
+- `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-LWPD-E2-E16`：`test_result/e2_mcrl_v1/val200_E2-BalRel/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-FT`：`test_result/e2_mcrl_v1/val200_E2-BalRel/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-G50`：`test_result/e2_mcrl_v1/val200_E2-BalRel/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-G20`：`test_result/e2_mcrl_v1/val200_E2-BalRel/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-R6`：`test_result/e2_mcrl_v1/val200_E2-BalRel/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-BalRel`：`test_result/e2_mcrl_v1/val200_E2-BalRel/registry_metrics.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-BalRel/epoch_001.pth`。
+
 ## QXS-E2-MRCF-V11-SEED42-SMOKE
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

@@ -415,6 +415,21 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_target_coordination_v1/oracle_f_l_1000/intensity_targets/max` | `QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS-max`：max (intensity_targets) | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS |
 | `test_result/e2_target_coordination_v1/oracle_f_l_1000/intensity_targets/radiometry` | `QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS-radiometry`：radiometry (intensity_targets) | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS |
 | `test_result/e2_mrcf_v11/smoke` | `QXS-E2-MRCF-V11-SEED42-SMOKE`：MRCF-V1.1 | smoke_passed | QXS-SAROPT / train | 1 | QXS-E2-MRCF-V11-SEED42-SMOKE |
+| `models/e2_mcrl_v1/seed42/E2-BalRel` | `QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-BalRel`：E2-BalRel | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-BalRel |
+| `test_result/e2_mcrl_v1/val200_E2-BalRel/LWPD-E2-E16` | `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-LWPD-E2-E16`：LWPD-E2-E16 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL |
+| `test_result/e2_mcrl_v1/val200_E2-BalRel/E2-FT` | `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-FT`：E2-FT | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL |
+| `test_result/e2_mcrl_v1/val200_E2-BalRel/E2-G50` | `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-G50`：E2-G50 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL |
+| `test_result/e2_mcrl_v1/val200_E2-BalRel/E2-G20` | `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-G20`：E2-G20 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL |
+| `test_result/e2_mcrl_v1/val200_E2-BalRel/R6` | `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-R6`：R6 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL |
+| `test_result/e2_mcrl_v1/val200_E2-BalRel/E2-BalRel` | `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-BalRel`：E2-BalRel | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL |
+| `models/e2_mcrl_v1/seed42/E2-Rel` | `QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-Rel`：E2-Rel | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-MCRL-V1-SEED42-TRAIN-E001-E2-Rel |
+| `test_result/e2_mcrl_v1/val200/LWPD-E2-E16` | `QXS-E2-MCRL-V1-SEED42-VAL200-LWPD-E2-E16`：LWPD-E2-E16 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200 |
+| `test_result/e2_mcrl_v1/val200/E2-FT` | `QXS-E2-MCRL-V1-SEED42-VAL200-E2-FT`：E2-FT | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200 |
+| `test_result/e2_mcrl_v1/val200/E2-G50` | `QXS-E2-MCRL-V1-SEED42-VAL200-E2-G50`：E2-G50 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200 |
+| `test_result/e2_mcrl_v1/val200/E2-G20` | `QXS-E2-MCRL-V1-SEED42-VAL200-E2-G20`：E2-G20 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200 |
+| `test_result/e2_mcrl_v1/val200/R6` | `QXS-E2-MCRL-V1-SEED42-VAL200-R6`：R6 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200 |
+| `test_result/e2_mcrl_v1/val200/E2-Rel` | `QXS-E2-MCRL-V1-SEED42-VAL200-E2-Rel`：E2-Rel | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200 |
+| `test_result/e2_mcrl_v1/val200/E2-BalRel` | `QXS-E2-MCRL-V1-SEED42-VAL200-E2-BalRel`：E2-BalRel | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-VAL200 |
 
 ## 当前 SPD 主线目录
 
