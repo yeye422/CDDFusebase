@@ -1,6 +1,7 @@
 """Compare fusion objectives through projected image-space Adam on locked validation scenes."""
 
 import argparse
+import csv
 from pathlib import Path
 from shutil import copyfile
 
@@ -32,7 +33,11 @@ PAIRINGS = ((ZERO, LIGHT), (ZERO, GRADIENT), (UNIFORM, GRADIENT),
             (ZERO, JOINT), (LIGHT, JOINT), (GRADIENT, JOINT))
 STEPS, LR = 300, .01
 NODES = (0, 50, 100, 200, 300)
+CONVERGENCE_NODES = (300, 500, 750, 1000)
+GRADIENT_INTERVAL = 25
 POLICY = "clamp_then_uint8"
+LOSS_FIELDS = ("step", "total", "intensity", "gradient", "change_mae")
+METRIC_FIELDS = (*METRICS, *SOURCE_FIELDS)
 
 
 def write_image(path, image):
@@ -40,7 +45,20 @@ def write_image(path, image):
         raise OSError(f"Could not write {path}")
 
 
-def optimize(objective, initial, intensity, gradient, steps=STEPS, nodes=NODES):
+def gradient_alignment(li, lg, image):
+    gi = torch.autograd.grad(li, image, retain_graph=True)[0].flatten()
+    gg = torch.autograd.grad(lg, image, retain_graph=True)[0].flatten()
+    ni, ng = torch.linalg.vector_norm(gi), torch.linalg.vector_norm(gg)
+    with torch.no_grad():
+        dot, ni, ng = torch.stack((torch.dot(gi, gg), ni, ng)).tolist()
+        if not np.isfinite((dot, ni, ng)).all():
+            raise FloatingPointError("Non-finite Oracle-F component gradient")
+        cosine = dot / (ni * ng + 1e-12) if ni and ng else None
+        weighted_norm_ratio = GRADIENT_WEIGHT * ng / ni if ni else None
+    return cosine, ni, ng, weighted_norm_ratio
+
+
+def optimize(objective, initial, intensity, gradient, steps=STEPS, nodes=NODES, gradient_trace=None):
     image = initial.detach().clone().float().clamp_(0, 1).requires_grad_(True)
     optimizer = torch.optim.Adam([image], lr=LR)
     history, snapshots = [], {}
@@ -49,6 +67,8 @@ def optimize(objective, initial, intensity, gradient, steps=STEPS, nodes=NODES):
     for step in range(steps + 1):
         optimizer.zero_grad(set_to_none=True)
         loss, li, lg = objective.loss(image, intensity, gradient)
+        if gradient_trace is not None and step % GRADIENT_INTERVAL == 0:
+            gradient_trace.append((step, *gradient_alignment(li, lg, image)))
         with torch.no_grad():
             total, i_value, g_value, change = torch.stack(
                 (loss, li, lg, (image - previous).abs().mean())).tolist()
@@ -150,6 +170,29 @@ def load_calibration(path, decision, splits, work):
     return calibration["tau_K"]
 
 
+def check_previous_run(path, ids, inside, outside, checkpoint, probe):
+    archived = read_json(path / "run_metadata.json")
+    expected = dict(scene_ids=ids, inside_val200=inside, outside_val200=outside, settings=SETTING,
+                    **checkpoint, steps=STEPS, save_nodes=list(NODES), optimizer="Adam", lr=LR,
+                    gradient_weight=GRADIENT_WEIGHT, initializer_precision="fp32", output_policy=POLICY,
+                    metric_profile=DEFAULT_PROFILE, structure_decision="fail",
+                    structure_probe_metadata_sha256=sha256_file(probe / "run_metadata.json"),
+                    structure_probe_regions_sha256=sha256_file(probe / "region_summary.json"))
+    mismatches = [key for key, value in expected.items() if archived.get(key) != value]
+    archived_sources = archived["source_sha256"]
+    mismatches.extend(name for name, digest in archived_sources.items()
+                      if name != Path(__file__).name and sha256_file(Path(name)) != digest)
+    if mismatches:
+        raise ValueError(f"Previous Oracle-F protocol differs: {', '.join(mismatches)}")
+    with (path / "optimization.csv").open(encoding="utf-8-sig", newline="") as handle:
+        records = {(row["scene_id"], row["arm"], row["initialization"]): float(row["final_loss"])
+                   for row in csv.DictReader(handle)}
+    expected_keys = {(scene, arm, kind) for scene in ids for arm in (ZERO, LIGHT) for kind in INITIALIZATIONS}
+    if records.keys() != expected_keys:
+        raise ValueError("Previous optimization archive must contain both arms and initializations on all scenes")
+    return records
+
+
 def run(args, device, work):
     use_fp32()
     splits, parent, val200 = pools()
@@ -163,6 +206,11 @@ def run(args, device, work):
     contrasts = [(left, right) for left, right in PAIRINGS if left in arms and right in arms]
     save_manifest(work, parent, [], ids)
     checkpoint = verified_checkpoint(CHECKPOINT, read_json(E2_ARCHIVE / "run_metadata.json")["checkpoint_sha256"])
+    previous_path = args.convergence_check
+    previous = check_previous_run(previous_path, ids, inside, outside, checkpoint, args.structure_probe) if previous_path else None
+    nodes = CONVERGENCE_NODES if previous is not None else NODES
+    steps = nodes[-1]
+    trajectory_scores, gradient_rows, node_sensitivity, replay = {}, [], [], []
     objective = TargetCoordination().to(device)
     model = get_model(E2, checkpoint["checkpoint"], device)
     cases = []
@@ -207,15 +255,29 @@ def run(args, device, work):
                                 float(reduction.mean()), float(reduction.max()),
                                 float(reduction.sum() / base.gradient.sum().clamp_min(1e-8))))
             best_outputs = []
+            mean_snapshots = {}
             for kind in INITIALIZATIONS:
                 folder = work / arm / kind / scene
                 folder.mkdir()
-                best, step, history, snapshots = optimize(objective, case["initial"][kind], target_i, target_g)
+                trace = [] if previous is not None else None
+                best, step, history, snapshots = optimize(objective, case["initial"][kind], target_i, target_g,
+                                                          steps, nodes, trace)
                 write_image(folder / "best.png", best)
                 np.save(folder / "best_fp32.npy", best[0, 0].cpu().numpy())
                 for at, image in snapshots.items():
                     write_image(folder / f"step_{at:03}.png", image)
-                write_csv(folder / "loss.csv", ("step", "total", "intensity", "gradient", "change_mae"), history)
+                    if trace is not None:
+                        node_scores = score_image(image, optical, sar)
+                        trajectory_scores.setdefault((kind, at, arm), []).append(node_scores)
+                        if kind == "mean":
+                            mean_snapshots[at] = image
+                        else:
+                            node_sensitivity.append((scene, arm, at, float((image - mean_snapshots[at]).abs().mean())))
+                write_csv(folder / "loss.csv", LOSS_FIELDS, history)
+                if trace is not None:
+                    gradient_rows.extend((scene, arm, kind, *row) for row in trace)
+                    archived_loss = previous[scene, arm, kind]
+                    replay.append((scene, arm, kind, archived_loss, history[STEPS][1], history[STEPS][1] - archived_loss))
                 trajectories.append((scene, arm, kind, step, history[step][1], history[-1][1],
                                      history[-101][1] - history[-1][1]))
                 scores = score_image(best, optical, sar)
@@ -229,9 +291,11 @@ def run(args, device, work):
     write_csv(work / "target_diagnostics.csv", ("scene_id", "arm", "valid_fraction", "clipped_fraction_on_valid",
               "gradient_reduction_mean", "gradient_reduction_max", "gradient_reduction_fraction"), target_rows)
     write_csv(work / "optimization.csv", ("scene_id", "arm", "initialization", "best_step", "best_loss",
-              "final_loss", "loss_200_minus_300"), trajectories)
+              "final_loss", f"loss_{steps - 100}_minus_{steps}"), trajectories)
     write_csv(work / "initialization_sensitivity.csv", ("scene_id", "arm", "fp32_mae", *(
         f"e2_minus_mean_{key}" for key in (*METRICS, *SOURCE_FIELDS))), differences)
+    if previous is not None:
+        export_convergence(work, ids, trajectory_scores, gradient_rows, node_sensitivity, replay)
     write_json(work / "run_metadata.json", dict(scene_ids=ids, inside_val200=inside, outside_val200=outside,
         settings=SETTING, **checkpoint, initializer_precision="fp32", metric_profile=DEFAULT_PROFILE,
         output_policy=POLICY, structure_decision=args.structure_decision,
@@ -240,8 +304,13 @@ def run(args, device, work):
         structure_probe_regions_sha256=sha256_file(args.structure_probe / "region_summary.json"),
         calibration_sha256=sha256_file(work / "calibration.json") if tau is not None else None,
         tau_K=tau, uniform=uniform,
-        optimizer="Adam", lr=LR, steps=STEPS, save_nodes=NODES, gradient_weight=GRADIENT_WEIGHT,
-        selection="lowest objective across steps 0–300; first in case of ties", device=device_identity(device),
+        optimizer="Adam", lr=LR, steps=steps, save_nodes=nodes, gradient_weight=GRADIENT_WEIGHT,
+        convergence_reference=dict(path=previous_path.as_posix(),
+                                   metadata_sha256=sha256_file(previous_path / "run_metadata.json"),
+                                   optimization_sha256=sha256_file(previous_path / "optimization.csv"),
+                                   initialization="restart_from_original_initial_images",
+                                   gradient_interval=GRADIENT_INTERVAL) if previous is not None else None,
+        selection=f"lowest objective across steps 0–{steps}; first in case of ties", device=device_identity(device),
         source_sha256=source_hashes("diagnose_e2_oracle_f.py", "diagnose_e2_structure_confidence.py",
             "e2_target_coordination.py", "train_direct_fusion.py", "direct_fusion.py", "lwpd.py", "net.py", "utils/loss.py",
             "run_dcfd_frozen.py", "run_e2_iccr_screen.py", "run_dpca_sourcewise.py", "run_e2_aspr_pilot.py",
@@ -286,6 +355,43 @@ def export(work, ids, contrasts, results, intensities, e2_scores):
     write_json(work / "registry_metrics.json", summaries)
 
 
+def export_convergence(work, ids, scores, gradients, sensitivity, replay):
+    write_csv(work / "gradient_alignment.csv", ("scene_id", "arm", "initialization", "step", "cosine",
+              "intensity_l2", "gradient_l2", "weighted_gradient_to_intensity_l2"), gradients)
+    write_csv(work / "initialization_trajectory.csv", ("scene_id", "arm", "step", "fp32_mae"), sensitivity)
+    write_csv(work / "replay_300.csv", ("scene_id", "arm", "initialization", "archived_loss", "replayed_loss",
+              "loss_delta"), replay)
+    write_csv(work / "trajectory_metrics.csv", ("scene_id", "initialization", "step", "arm", *METRIC_FIELDS),
+              ((scene, kind, at, arm, *row[0], *row[1])
+               for (kind, at, arm), rows in scores.items() for scene, row in zip(ids, rows)))
+    trajectory_comparison = []
+    for kind in INITIALIZATIONS:
+        values = {(at, arm): np.asarray([(*row[0], *row[1]) for row in scores[kind, at, arm]], dtype=float)
+                  for at in CONVERGENCE_NODES for arm in (ZERO, LIGHT)}
+        common = np.isfinite(list(values.values())).all(axis=0)
+        for at in CONVERGENCE_NODES:
+            for i, metric in enumerate(METRIC_FIELDS):
+                pair = {arm: values[at, arm][:, i] for arm in (ZERO, LIGHT)}
+                result = paired_stats(pair, common[:, i], ZERO, LIGHT)
+                trajectory_comparison.append((kind, at, metric, result["count"], result["baseline"],
+                    result["candidate"], result["delta"], result["relative_pct"], *(result["ci95"] or (None, None))))
+    write_csv(work / "trajectory_comparison.csv", ("initialization", "step", "metric", "common_count",
+              "oracle_0_mean", "oracle_l_mean", "delta", "relative_pct", "ci_low", "ci_high"), trajectory_comparison)
+    gradient_summary = []
+    for arm in (ZERO, LIGHT):
+        for kind in INITIALIZATIONS:
+            for step in range(0, CONVERGENCE_NODES[-1] + 1, GRADIENT_INTERVAL):
+                selected = [row for row in gradients if row[1:4] == (arm, kind, step)]
+                cosines = [row[4] for row in selected if row[4] is not None]
+                ratios = [row[7] for row in selected if row[7] is not None]
+                gradient_summary.append((arm, kind, step, len(cosines), len(selected) - len(cosines),
+                    float(np.median(cosines)) if cosines else None,
+                    sum(value < 0 for value in cosines) / len(cosines) if cosines else None,
+                    float(np.median(ratios)) if ratios else None))
+    write_csv(work / "gradient_alignment_summary.csv", ("arm", "initialization", "step", "defined_scenes",
+              "undefined_scenes", "median_cosine", "negative_fraction", "median_weighted_norm_ratio"), gradient_summary)
+
+
 def register(output):
     meta = read_json(output / "run_metadata.json")
     source = (output / "registry_metrics.json").as_posix()
@@ -310,6 +416,8 @@ def main():
     parser.add_argument("--device", choices=("cuda",), default="cuda")
     parser.add_argument("--structure-probe", type=Path)
     parser.add_argument("--structure-decision", choices=("pass", "fail"))
+    parser.add_argument("--convergence-check", type=Path, metavar="PREVIOUS_300_STEP_RUN",
+                        help="Replay the Oracle-0/Oracle-L diagnostic from the original inputs for 1000 steps")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--register-only", action="store_true")
     args = parser.parse_args()
@@ -318,6 +426,8 @@ def main():
             parser.error("CUDA is required")
         if not args.structure_decision or not args.structure_probe:
             parser.error("Review the structure probe and specify --structure-probe and --structure-decision")
+        if args.convergence_check and args.structure_decision != "fail":
+            parser.error("The 1000-step convergence check is restricted to Oracle-0 and Oracle-L")
         work = begin_run(args.output_dir)
         run(args, torch.device(args.device), work)
         work.rename(args.output_dir)
