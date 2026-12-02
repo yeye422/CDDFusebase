@@ -1,0 +1,47 @@
+{
+  "scene_ids": [
+    "679",
+    "2347",
+    "3758",
+    "4883",
+    "6138",
+    "7440",
+    "8806",
+    "10592",
+    "12047",
+    "13793",
+    "16045",
+    "19082"
+  ],
+  "settings": {
+    "sigma_base": 7.0,
+    "variance_window": 11,
+    "sigma_tensor": 2.0,
+    "min_weight": 0.4,
+    "epsilon": 1e-06,
+    "gaussian_truncation": 3,
+    "local_padding": "replicate",
+    "sobel_padding": "original_zero",
+    "invalid_threshold_uint8": 0,
+    "allow_tf32": false
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "capability": [
+      8,
+      9
+    ],
+    "total_memory": 17175150592,
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "calibration_sha256": "21232a20146dbf9bc0c4a1facd7e3b9286aa27a5b4d40b214b0ca8c6b99bfcf7",
+  "roi_file": null,
+  "roi_sha256": null,
+  "source_sha256": {
+    "diagnose_e2_structure_confidence.py": "e6c2e93e3124da502e54f69670ec94a8e5b160c7681fe0d44c2e36e8f614fc34",
+    "e2_target_coordination.py": "98ae484cc06512bd93549d644ca051f7f54ec9ffd84ad09daa377da5e45a87d5",
+    "utils/loss.py": "ece14f163541982a1f3e92a7964c5ad57670e1b0e99e1e0cb299c7e3135c9ebc",
+    "run_dcfd_frozen.py": "6f9289c7b22e2a6bc0a9b7cee8d52ec7f402bc0564fe0242ad6737bee6954313"
+  }
+}

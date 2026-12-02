@@ -1475,6 +1475,108 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-STRICT-OVERSHOOT-V1-SEED42-VAL1000-REFERENCE-FMI-e2`：`test_result/e2_scratch_strict_overshoot_v1/val1000/seed42/e2/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
 - `QXS-E2-STRICT-OVERSHOOT-V1-SEED42-VAL1000-REFERENCE-FMI-strict_overshoot`：`test_result/e2_scratch_strict_overshoot_v1/val1000/seed42/strict_overshoot/metrics.csv`；checkpoint `models/e2_scratch_strict_overshoot_v1/seed42/epoch_016.pth`。
 
+## QXS-E2-TARGET-V1-2537BF3FA77A-STRUCTURE
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-2537BF3FA77A-STRUCTURE | E2-G 结构张量核查 | diagnostic_fixed_subset | val@0 | 12 |  |
+
+来源：
+
+- `QXS-E2-TARGET-V1-2537BF3FA77A-STRUCTURE`：`test_result/e2_target_coordination_v1/structure_probe/per_image.csv`。
+
+## QXS-E2-TARGET-V1-D1379BAA26A4-E2_E16
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-D1379BAA26A4-E2_E16-Oracle-0 | Oracle-0 (e2_e16) | diagnostic_fixed_subset | val@0 | 32 | EN=7.3726, MI=2.8720, FMI=0.5209, PSNR=13.7472, Qabf=0.7858, Nabf=0.0396, AG=20.2932, SF=52.6944, SD=53.3738, CC=0.5467, SCD=1.1221, SSIM=0.4709, MS_SSIM=0.5819, VIF=0.2801 |
+| QXS-E2-TARGET-V1-D1379BAA26A4-E2_E16-Oracle-L | Oracle-L (e2_e16) | diagnostic_fixed_subset | val@0 | 32 | EN=7.4033, MI=2.6298, FMI=0.5301, PSNR=14.1714, Qabf=0.7865, Nabf=0.0399, AG=20.3534, SF=52.8224, SD=53.1247, CC=0.5551, SCD=1.1877, SSIM=0.4711, MS_SSIM=0.5870, VIF=0.2745 |
+
+来源：
+
+- `QXS-E2-TARGET-V1-D1379BAA26A4-E2_E16-Oracle-0`：`test_result/e2_target_coordination_v1/oracle_f_l_only/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-TARGET-V1-D1379BAA26A4-E2_E16-Oracle-L`：`test_result/e2_target_coordination_v1/oracle_f_l_only/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-E2-TARGET-V1-D1379BAA26A4-E2_E16_ANCHOR
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-D1379BAA26A4-E2_E16_ANCHOR-LWPD-E2-E16 | LWPD-E2-E16 (e2_e16_anchor) | diagnostic_fixed_subset | val@0 | 32 | EN=7.2476, MI=4.6410, FMI=0.7078, PSNR=13.9394, Qabf=0.8216, Nabf=0.0189, AG=18.4460, SF=44.1165, SD=52.5571, CC=0.5656, SCD=1.2561, SSIM=0.5306, MS_SSIM=0.5905, VIF=0.4062 |
+
+来源：
+
+- `QXS-E2-TARGET-V1-D1379BAA26A4-E2_E16_ANCHOR-LWPD-E2-E16`：`test_result/e2_target_coordination_v1/oracle_f_l_only/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-E2-TARGET-V1-D1379BAA26A4-INTENSITY_TARGETS
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-D1379BAA26A4-INTENSITY_TARGETS-max | max (intensity_targets) | diagnostic_fixed_subset | val@0 | 32 | EN=6.8760, MI=6.8038, FMI=0.3506, PSNR=13.5765, Qabf=0.6280, Nabf=0.0008, AG=13.0336, SF=35.5611, SD=44.4308, CC=0.6136, SCD=1.4209, SSIM=0.5247, MS_SSIM=0.5955, VIF=0.2781 |
+| QXS-E2-TARGET-V1-D1379BAA26A4-INTENSITY_TARGETS-radiometry | radiometry (intensity_targets) | diagnostic_fixed_subset | val@0 | 32 | EN=7.3539, MI=2.4648, FMI=0.5156, PSNR=14.8125, Qabf=0.7527, Nabf=0.0399, AG=18.9529, SF=46.4995, SD=51.1818, CC=0.5948, SCD=1.4255, SSIM=0.5067, MS_SSIM=0.5695, VIF=0.2568 |
+
+来源：
+
+- `QXS-E2-TARGET-V1-D1379BAA26A4-INTENSITY_TARGETS-max`：`test_result/e2_target_coordination_v1/oracle_f_l_only/registry_metrics.json`。
+- `QXS-E2-TARGET-V1-D1379BAA26A4-INTENSITY_TARGETS-radiometry`：`test_result/e2_target_coordination_v1/oracle_f_l_only/registry_metrics.json`。
+
+## QXS-E2-TARGET-V1-D1379BAA26A4-MEAN
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-D1379BAA26A4-MEAN-Oracle-0 | Oracle-0 (mean) | diagnostic_fixed_subset | val@0 | 32 | EN=7.3766, MI=2.0802, FMI=0.4529, PSNR=14.5898, Qabf=0.7440, Nabf=0.0420, AG=20.8537, SF=55.9817, SD=50.3235, CC=0.5775, SCD=1.2982, SSIM=0.4505, MS_SSIM=0.5862, VIF=0.2092 |
+| QXS-E2-TARGET-V1-D1379BAA26A4-MEAN-Oracle-L | Oracle-L (mean) | diagnostic_fixed_subset | val@0 | 32 | EN=7.3778, MI=2.1425, FMI=0.4767, PSNR=14.7443, Qabf=0.7497, Nabf=0.0417, AG=20.6984, SF=54.8789, SD=50.6742, CC=0.5794, SCD=1.3192, SSIM=0.4601, MS_SSIM=0.5840, VIF=0.2262 |
+
+来源：
+
+- `QXS-E2-TARGET-V1-D1379BAA26A4-MEAN-Oracle-0`：`test_result/e2_target_coordination_v1/oracle_f_l_only/registry_metrics.json`。
+- `QXS-E2-TARGET-V1-D1379BAA26A4-MEAN-Oracle-L`：`test_result/e2_target_coordination_v1/oracle_f_l_only/registry_metrics.json`。
+
+## QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16-Oracle-0 | Oracle-0 (e2_e16) | diagnostic_fixed_subset | val@0 | 32 | EN=7.3983, MI=2.6338, FMI=0.4865, PSNR=13.6323, Qabf=0.7811, Nabf=0.0406, AG=20.8327, SF=57.0491, SD=53.6509, CC=0.5384, SCD=1.0940, SSIM=0.4483, MS_SSIM=0.5792, VIF=0.2531 |
+| QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16-Oracle-L | Oracle-L (e2_e16) | diagnostic_fixed_subset | val@0 | 32 | EN=7.4185, MI=2.4200, FMI=0.5113, PSNR=14.2301, Qabf=0.7826, Nabf=0.0407, AG=20.8425, SF=56.6723, SD=53.3434, CC=0.5487, SCD=1.1610, SSIM=0.4524, MS_SSIM=0.5863, VIF=0.2561 |
+
+来源：
+
+- `QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16-Oracle-0`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16-Oracle-L`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16_ANCHOR
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16_ANCHOR-LWPD-E2-E16 | LWPD-E2-E16 (e2_e16_anchor) | diagnostic_fixed_subset | val@0 | 32 | EN=7.2476, MI=4.6410, FMI=0.7078, PSNR=13.9394, Qabf=0.8216, Nabf=0.0189, AG=18.4460, SF=44.1165, SD=52.5571, CC=0.5656, SCD=1.2561, SSIM=0.5306, MS_SSIM=0.5905, VIF=0.4062 |
+
+来源：
+
+- `QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16_ANCHOR-LWPD-E2-E16`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS-max | max (intensity_targets) | diagnostic_fixed_subset | val@0 | 32 | EN=6.8760, MI=6.8038, FMI=0.3506, PSNR=13.5765, Qabf=0.6280, Nabf=0.0008, AG=13.0336, SF=35.5611, SD=44.4308, CC=0.6136, SCD=1.4209, SSIM=0.5247, MS_SSIM=0.5955, VIF=0.2781 |
+| QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS-radiometry | radiometry (intensity_targets) | diagnostic_fixed_subset | val@0 | 32 | EN=7.3539, MI=2.4648, FMI=0.5156, PSNR=14.8125, Qabf=0.7527, Nabf=0.0399, AG=18.9529, SF=46.4995, SD=51.1818, CC=0.5948, SCD=1.4255, SSIM=0.5067, MS_SSIM=0.5695, VIF=0.2568 |
+
+来源：
+
+- `QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS-max`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`。
+- `QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS-radiometry`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`。
+
+## QXS-E2-TARGET-V1-FF8BC894E6B7-MEAN
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-TARGET-V1-FF8BC894E6B7-MEAN-Oracle-0 | Oracle-0 (mean) | diagnostic_fixed_subset | val@0 | 32 | EN=7.4091, MI=2.1630, FMI=0.4257, PSNR=13.9463, Qabf=0.7430, Nabf=0.0431, AG=21.5435, SF=61.3580, SD=51.9430, CC=0.5555, SCD=1.2037, SSIM=0.4252, MS_SSIM=0.5853, VIF=0.2030 |
+| QXS-E2-TARGET-V1-FF8BC894E6B7-MEAN-Oracle-L | Oracle-L (mean) | diagnostic_fixed_subset | val@0 | 32 | EN=7.4102, MI=2.1469, FMI=0.4630, PSNR=14.4912, Qabf=0.7495, Nabf=0.0426, AG=21.2110, SF=58.9774, SD=51.9727, CC=0.5655, SCD=1.2618, SSIM=0.4442, MS_SSIM=0.5895, VIF=0.2204 |
+
+来源：
+
+- `QXS-E2-TARGET-V1-FF8BC894E6B7-MEAN-Oracle-0`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`。
+- `QXS-E2-TARGET-V1-FF8BC894E6B7-MEAN-Oracle-L`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`。
+
 ## QXS-E2-V3-READOUTS-V1-SCENE4880
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
