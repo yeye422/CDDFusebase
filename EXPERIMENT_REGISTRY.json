@@ -34993,6 +34993,66 @@
         }
       },
       "notes": "图像域有限步优化诊断，或强度目标直接评分。"
+    },
+    {
+      "id": "QXS-E2-MRCF-V11-SEED42-SMOKE",
+      "comparable_group": "QXS-E2-MRCF-V11-SEED42-SMOKE",
+      "dataset": "QXS-SAROPT",
+      "method": "MRCF-V1.1",
+      "split": "train",
+      "offset": null,
+      "sample_count": 1,
+      "task": "engineering_diagnostic",
+      "status": "smoke_passed",
+      "result_dir": "test_result/e2_mrcf_v11/smoke",
+      "metadata_path": "test_result/e2_mrcf_v11/smoke/run_metadata.json",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "fp32_bf16_initialization_diagnostic",
+      "output_policy": "float_loss",
+      "metrics": {
+        "fp32_max_abs_B_f": 8.195638656616211e-08,
+        "fp32_max_abs_D_f": 2.9802322387695312e-08,
+        "fp32_max_abs_F": 1.2516975402832031e-06,
+        "bf16_max_abs_F": 0.015625,
+        "parameters": 1143185
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mrcf_v11/smoke/run_metadata.json",
+        "paths": {
+          "fp32_max_abs_B_f": [
+            "initialization",
+            "max_abs_error",
+            "fp32",
+            "B_f"
+          ],
+          "fp32_max_abs_D_f": [
+            "initialization",
+            "max_abs_error",
+            "fp32",
+            "D_f"
+          ],
+          "fp32_max_abs_F": [
+            "initialization",
+            "max_abs_error",
+            "fp32",
+            "F"
+          ],
+          "bf16_max_abs_F": [
+            "initialization",
+            "max_abs_error",
+            "bf16",
+            "F"
+          ],
+          "parameters": [
+            "initialization",
+            "mrcf_parameters"
+          ]
+        }
+      }
     }
   ]
 }

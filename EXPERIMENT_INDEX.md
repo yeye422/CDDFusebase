@@ -963,6 +963,16 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `E2-MATCHED-NO-PAC-V1-SEED42-TRAIN8000`：`models/e2_matched_no_pac_v1/seed42/history.csv`；checkpoint `models/e2_matched_no_pac_v1/seed42/epoch_012.pth`。
 
+## QXS-E2-MRCF-V11-SEED42-SMOKE
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MRCF-V11-SEED42-SMOKE | MRCF-V1.1 | smoke_passed | train | 1 | fp32_max_abs_B_f=0.0000, fp32_max_abs_D_f=0.0000, fp32_max_abs_F=0.0000, bf16_max_abs_F=0.0156, parameters=1143185.0000 |
+
+来源：
+
+- `QXS-E2-MRCF-V11-SEED42-SMOKE`：`test_result/e2_mrcf_v11/smoke/run_metadata.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
 ## QXS-E2-NO-PAC-STAGE-VAL100-V1
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |

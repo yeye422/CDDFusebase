@@ -1,0 +1,202 @@
+{
+  "protocol": {
+    "parent_checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+    "parent_checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+    "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+    "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+    "source_sha256": {
+      "run_e2_gradient_weight_pilot.py": "3ddb919bee12d868ea5de05086f9616524c2cebf93d406605b8c12bb56090d2b",
+      "run_e2_baseline_diagnostics.py": "662fb6bd059bcfac40056f639b4578b5f09ba398fc8f7b7dc0d887c7ec5c6160",
+      "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+      "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+      "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+      "train_lwpd.py": "36ad2fb147bdc2880f8ed8df71556d75abb36ada9fca9176adde00c4e119609c",
+      "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+      "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8"
+    },
+    "seed": 42,
+    "device": {
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "capability": [
+        8,
+        9
+      ],
+      "total_memory": 17175150592,
+      "torch": "2.5.1+cu121",
+      "cuda": "12.1"
+    },
+    "precision": "bf16_forward_fp32_loss",
+    "optimizer": "fresh_adamw",
+    "weight_decay": 0.0001,
+    "clip_grad": 1.0,
+    "learning_rates": {
+      "encoder_early": 2e-06,
+      "encoder_tail": 1e-05,
+      "decoder": 2e-05,
+      "base_fusion": 5e-05,
+      "detail_fusion": 5e-05,
+      "lwpd": 5e-05
+    },
+    "gradient_weights": {
+      "E2-FT": 10.0,
+      "E2-G50": 5.0,
+      "E2-G20": 2.0
+    },
+    "objective": "intensity_plus_weighted_max_gradient",
+    "epochs": 1,
+    "samples": 8000,
+    "batch_size": 2,
+    "accumulation_steps": 4,
+    "updates": 1000,
+    "dataset_config": {
+      "patch_size": 256,
+      "invalid_threshold": 0,
+      "min_valid_fraction": 0.9
+    },
+    "train_order_sha256": "90ff90ce42233fb38f7a7cd8af817834eb9ee81e0e54049c0ebb336857c4e3b6",
+    "arm": "MRCF-V1.1",
+    "architecture": "mrcf_v11",
+    "gradient_weight": 10.0,
+    "init_seed": 42,
+    "mrcf_learning_rates": {
+      "dynamic_experts": 5e-05,
+      "mre": 0.00025,
+      "crc": 0.00025,
+      "router": 0.00025
+    },
+    "warmup": {
+      "initial_lr": 5e-05,
+      "updates": 100
+    },
+    "validation_lock_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+    "mrcf_source_sha256": {
+      "e2_mrcf.py": "f2d3d81845d0e03c708c2c83acd5648e81d67f9d0af6a71c4a82f8c260f00409",
+      "run_e2_mrcf_pilot.py": "555198849bb5363d33c3649eb684a27c9ec8cc3120e8537bbae1cd8d1d7a7e3d"
+    }
+  },
+  "scene": "13922",
+  "initialization": {
+    "max_abs_error": {
+      "fp32": {
+        "B_f": 8.195638656616211e-08,
+        "D_f": 2.9802322387695312e-08,
+        "F": 1.2516975402832031e-06
+      },
+      "bf16": {
+        "B_f": 0.0009765625,
+        "D_f": 0.000651046633720398,
+        "F": 0.015625
+      }
+    },
+    "parent_parameters": 1001832,
+    "mrcf_parameters": 1143185,
+    "fp32_inference_cost": {
+      "parent": {
+        "mean_ms": 70.97945999994408,
+        "peak_extra_mib": 352.0
+      },
+      "mrcf": {
+        "mean_ms": 76.9901799998479,
+        "peak_extra_mib": 352.0
+      }
+    }
+  },
+  "optimizer_steps": [
+    {
+      "update": 1,
+      "shape": [
+        2,
+        1,
+        256,
+        256
+      ],
+      "grad_dynamic_experts": 0.2581760585308075,
+      "grad_mre": 0.0,
+      "grad_crc": 0.0,
+      "grad_router": 0.0014544239966198802,
+      "step_dynamic_experts": 0.02200276590883732,
+      "step_mre": 0.0,
+      "step_crc": 0.0,
+      "step_router": 0.0008942208369262516,
+      "relationship_lr": 5.2000000000000004e-05,
+      "total_gradient_before_clip": 20.908222198486328,
+      "base_weight_1": 0.333333283662796,
+      "base_weight_2": 0.333333283662796,
+      "base_weight_3": 0.333333283662796,
+      "base_spatial_std_1": 0.0,
+      "base_spatial_std_2": 0.0,
+      "base_spatial_std_3": 0.0,
+      "base_R_dyn": 2.2196953608499825e-08,
+      "base_R_local": 1.9002894191544328e-07,
+      "base_expert_relative_difference": 0.09999985992908478,
+      "detail_channel_weight_1": 0.333333283662796,
+      "detail_channel_weight_2": 0.333333283662796,
+      "detail_channel_weight_3": 0.333333283662796,
+      "detail_channel_spatial_std_1": 0.0,
+      "detail_channel_spatial_std_2": 0.0,
+      "detail_channel_spatial_std_3": 0.0,
+      "detail_channel_R_dyn": 2.5392257185785638e-08,
+      "detail_channel_R_local": 1.896990653449393e-07,
+      "detail_channel_expert_relative_difference": 0.09999985247850418,
+      "detail_spatial_weight_1": 0.333333283662796,
+      "detail_spatial_weight_2": 0.333333283662796,
+      "detail_spatial_weight_3": 0.333333283662796,
+      "detail_spatial_spatial_std_1": 0.0,
+      "detail_spatial_spatial_std_2": 0.0,
+      "detail_spatial_spatial_std_3": 0.0,
+      "detail_spatial_R_dyn": 2.0884655782538175e-08,
+      "detail_spatial_R_local": 1.8905834053839499e-07,
+      "detail_spatial_expert_relative_difference": 0.09999983012676239,
+      "peak_allocated_mib": 7469.95361328125,
+      "peak_reserved_mib": 7748.0
+    },
+    {
+      "update": 2,
+      "shape": [
+        2,
+        1,
+        31,
+        33
+      ],
+      "grad_dynamic_experts": 0.3072730600833893,
+      "grad_mre": 1.2336545296420809e-06,
+      "grad_crc": 6.5840231400216e-07,
+      "grad_router": 0.001321263494901359,
+      "step_dynamic_experts": 0.012918087653815746,
+      "step_mre": 0.0010441329795867205,
+      "step_crc": 0.000752856198232621,
+      "step_router": 0.0005413065664470196,
+      "relationship_lr": 5.4000000000000005e-05,
+      "total_gradient_before_clip": 59.679203033447266,
+      "base_weight_1": 0.3333952724933624,
+      "base_weight_2": 0.33321771025657654,
+      "base_weight_3": 0.33338701725006104,
+      "base_spatial_std_1": 1.3815025340591092e-05,
+      "base_spatial_std_2": 2.6199044441455044e-05,
+      "base_spatial_std_3": 1.4196240954333916e-05,
+      "base_R_dyn": 1.428543146175798e-05,
+      "base_R_local": 3.131279981971602e-06,
+      "base_expert_relative_difference": 0.09999452531337738,
+      "detail_channel_weight_1": 0.33325910568237305,
+      "detail_channel_weight_2": 0.33321285247802734,
+      "detail_channel_weight_3": 0.333528071641922,
+      "detail_channel_spatial_std_1": 3.670905061881058e-05,
+      "detail_channel_spatial_std_2": 4.127646388951689e-05,
+      "detail_channel_spatial_std_3": 6.033433965058066e-05,
+      "detail_channel_R_dyn": 4.089976573595777e-05,
+      "detail_channel_R_local": 1.3106371625326574e-05,
+      "detail_channel_expert_relative_difference": 0.09999293088912964,
+      "detail_spatial_weight_1": 0.33354389667510986,
+      "detail_spatial_weight_2": 0.3332263231277466,
+      "detail_spatial_weight_3": 0.33322980999946594,
+      "detail_spatial_spatial_std_1": 6.45000982331112e-05,
+      "detail_spatial_spatial_std_2": 3.5110202588839456e-05,
+      "detail_spatial_spatial_std_3": 3.5860030038747936e-05,
+      "detail_spatial_R_dyn": 6.437068805098534e-06,
+      "detail_spatial_R_local": 1.8933250203190255e-06,
+      "detail_spatial_expert_relative_difference": 0.0999927967786789,
+      "peak_allocated_mib": 7469.95361328125,
+      "peak_reserved_mib": 7852.0
+    }
+  ]
+}

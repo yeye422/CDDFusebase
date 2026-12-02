@@ -414,6 +414,7 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_target_coordination_v1/oracle_f_l_1000/e2_e16/Oracle-L` | `QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16-Oracle-L`：Oracle-L (e2_e16) | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-TARGET-V1-FF8BC894E6B7-E2_E16 |
 | `test_result/e2_target_coordination_v1/oracle_f_l_1000/intensity_targets/max` | `QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS-max`：max (intensity_targets) | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS |
 | `test_result/e2_target_coordination_v1/oracle_f_l_1000/intensity_targets/radiometry` | `QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS-radiometry`：radiometry (intensity_targets) | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-TARGET-V1-FF8BC894E6B7-INTENSITY_TARGETS |
+| `test_result/e2_mrcf_v11/smoke` | `QXS-E2-MRCF-V11-SEED42-SMOKE`：MRCF-V1.1 | smoke_passed | QXS-SAROPT / train | 1 | QXS-E2-MRCF-V11-SEED42-SMOKE |
 
 ## 当前 SPD 主线目录
 

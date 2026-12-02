@@ -40,6 +40,7 @@ SCREEN = dict(structure_targets=TARGETS, structure_loss_tolerance={key: value / 
 MS_SCREEN_POLICY = "fixed_e2_reference_valid_no_new_candidate_loss_v2"
 # This revision used the same inference, quantization and raw scoring code.
 PREVIOUS_RUNNER_SHA256 = "1d2e6ec43eb4cb39cfa0150a1b7ad4d9b421ef82e96b049f2512690d4d549983"
+SCREEN_V2_RUNNER_SHA256 = "fdb2ef7bd0328dcd6482f365c018f074d8c3907591fcb94a8fc353bfa2f627ad"
 
 
 def lock_validation(write=False):
@@ -128,7 +129,8 @@ def infer(arms, pairs, device, paths, cache):
 
 
 def same_scoring_sources(archived, current):
-    return archived == current or archived == {**current, "e2_drpr_evaluation.py": PREVIOUS_RUNNER_SHA256}
+    return archived == current or any(archived == {**current, "e2_drpr_evaluation.py": digest}
+                                      for digest in (PREVIOUS_RUNNER_SHA256, SCREEN_V2_RUNNER_SHA256))
 
 
 def read_cache(paths, roots, protocol):
@@ -226,7 +228,7 @@ def ms_screen_comparison(values, ids, reference, candidate):
     )
 
 
-def assess_candidate(arm, values, common, ids):
+def assess_candidate(arm, values, common, ids, *, matched_control=None):
     def pair(control, candidate, key):
         return paired_stats(values[key], common[key], control, candidate)
 
@@ -238,7 +240,8 @@ def assess_candidate(arm, values, common, ids):
     def delta(stats, field="delta", default=-float("inf")):
         return stats[field] if stats[field] is not None else default
 
-    matched_control = ARMS[arm]
+    if matched_control is None:
+        matched_control = ARMS[arm]
     metrics, matched_ms = structure_against(matched_control)
     gains = [key for key, stats in metrics.items()
              if delta(stats) >= TARGETS[key] and (key != "MS_SSIM" or matched_ms["eligible"])]
