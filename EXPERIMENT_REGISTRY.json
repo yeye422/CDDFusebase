@@ -39573,6 +39573,5480 @@
           ]
         }
       }
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_conditional_gain_0.005/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_conditional_gain_0.005/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005-optical_conditional_gain_0.005",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005",
+      "method": "optical_conditional_gain_0.005",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_conditional_gain_0.005/optical_conditional_gain_0.005",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_conditional_gain_0.005/optical_conditional_gain_0.005/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.379083985972123,
+        "MI": 4.271331650492116,
+        "FMI": 0.7428423415883427,
+        "PSNR": 13.45670172434069,
+        "Qabf": 0.8201035981764572,
+        "Nabf": 0.03186057454741388,
+        "AG": 18.8509425046389,
+        "SF": 44.618560757030906,
+        "SD": 54.48570894791455,
+        "CC": 0.5632845692268397,
+        "SCD": 1.6155955556773463,
+        "SSIM": 0.5338559371041844,
+        "MS_SSIM": 0.5739033379826611,
+        "VIF": 0.3976040483049927
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_conditional_gain_0.005",
+            "optical_conditional_gain_0.005",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_conditional_gain_0.010/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_conditional_gain_0.010/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010-optical_conditional_gain_0.010",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010",
+      "method": "optical_conditional_gain_0.010",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_conditional_gain_0.010/optical_conditional_gain_0.010",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_conditional_gain_0.010/optical_conditional_gain_0.010/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.3941633651782634,
+        "MI": 3.9517312551385384,
+        "FMI": 0.720272870399796,
+        "PSNR": 13.467624171548216,
+        "Qabf": 0.8131427563739364,
+        "Nabf": 0.03426749830742576,
+        "AG": 18.937051420435118,
+        "SF": 44.79407375020703,
+        "SD": 54.55479899934733,
+        "CC": 0.5661431168340878,
+        "SCD": 1.5871510784093146,
+        "SSIM": 0.5364702185815591,
+        "MS_SSIM": 0.5765547136437857,
+        "VIF": 0.3731942796487005
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_conditional_gain_0.010",
+            "optical_conditional_gain_0.010",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_add_0.005/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_add_0.005/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_detail_add_0.005",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005-optical_detail_add_0.005",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005",
+      "method": "optical_detail_add_0.005",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_add_0.005/optical_detail_add_0.005",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_add_0.005/optical_detail_add_0.005/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.3836503970191565,
+        "MI": 4.252154567918802,
+        "FMI": 0.7450676608013274,
+        "PSNR": 13.44973848595818,
+        "Qabf": 0.8212605694524239,
+        "Nabf": 0.034462396944681256,
+        "AG": 18.937623639855094,
+        "SF": 44.86909497679659,
+        "SD": 54.628168943164056,
+        "CC": 0.563196086182215,
+        "SCD": 1.627251352534361,
+        "SSIM": 0.5326182856836055,
+        "MS_SSIM": 0.5734917256920868,
+        "VIF": 0.39848463272161705
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_detail_add_0.005",
+            "optical_detail_add_0.005",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_add_0.010/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_add_0.010/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_detail_add_0.010",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010-optical_detail_add_0.010",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010",
+      "method": "optical_detail_add_0.010",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_add_0.010/optical_detail_add_0.010",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_add_0.010/optical_detail_add_0.010/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.403809413618797,
+        "MI": 3.9073694423944567,
+        "FMI": 0.7258350369862968,
+        "PSNR": 13.453872211015089,
+        "Qabf": 0.81586556074848,
+        "Nabf": 0.037034260385336804,
+        "AG": 19.102183967435142,
+        "SF": 45.2724130348472,
+        "SD": 54.83701544577853,
+        "CC": 0.5660197093002436,
+        "SCD": 1.6042367387976308,
+        "SSIM": 0.5343026266494346,
+        "MS_SSIM": 0.5758174567214138,
+        "VIF": 0.3743042177601197
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_detail_add_0.010",
+            "optical_detail_add_0.010",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_replace_0.005/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_replace_0.005/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005-optical_detail_replace_0.005",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005",
+      "method": "optical_detail_replace_0.005",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_replace_0.005/optical_detail_replace_0.005",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_replace_0.005/optical_detail_replace_0.005/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.367302048702541,
+        "MI": 4.47322544088994,
+        "FMI": 0.7368810272764277,
+        "PSNR": 13.51446364768896,
+        "Qabf": 0.82292224540197,
+        "Nabf": 0.013148401284231365,
+        "AG": 18.23323014020761,
+        "SF": 43.10183215314301,
+        "SD": 53.6968509922429,
+        "CC": 0.5605314125388511,
+        "SCD": 1.5140065386154589,
+        "SSIM": 0.5331510066907295,
+        "MS_SSIM": 0.5725464928355805,
+        "VIF": 0.4111600203062475
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_detail_replace_0.005",
+            "optical_detail_replace_0.005",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_replace_0.010/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_replace_0.010/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010-optical_detail_replace_0.010",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010",
+      "method": "optical_detail_replace_0.010",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_replace_0.010/optical_detail_replace_0.010",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/optical_detail_replace_0.010/optical_detail_replace_0.010/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.371927605775484,
+        "MI": 4.259231838794552,
+        "FMI": 0.7062303083241592,
+        "PSNR": 13.583262034679056,
+        "Qabf": 0.8204491887818227,
+        "Nabf": 0.0110731642305576,
+        "AG": 17.68907695679294,
+        "SF": 41.74659698790565,
+        "SD": 52.983435199182296,
+        "CC": 0.5608071794075613,
+        "SCD": 1.434141272741467,
+        "SSIM": 0.535758125927413,
+        "MS_SSIM": 0.5742044016084661,
+        "VIF": 0.39988993566907655
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "optical_detail_replace_0.010",
+            "optical_detail_replace_0.010",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/low_frequency_coordination_0.005/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/low_frequency_coordination_0.005/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005-low_frequency_coordination_0.005",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005",
+      "method": "low_frequency_coordination_0.005",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/low_frequency_coordination_0.005/low_frequency_coordination_0.005",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/low_frequency_coordination_0.005/low_frequency_coordination_0.005/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357376474382381,
+        "MI": 4.3224020701572226,
+        "FMI": 0.7122833288237966,
+        "PSNR": 13.566537602834789,
+        "Qabf": 0.8238781212593591,
+        "Nabf": 0.024575948591750062,
+        "AG": 18.730519618468172,
+        "SF": 44.401253385722974,
+        "SD": 53.80166195031184,
+        "CC": 0.563519801729486,
+        "SCD": 1.571875283199087,
+        "SSIM": 0.5306248123445596,
+        "MS_SSIM": 0.5738120552773291,
+        "VIF": 0.4106366068608114
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "low_frequency_coordination_0.005",
+            "low_frequency_coordination_0.005",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/low_frequency_coordination_0.010/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/low_frequency_coordination_0.010/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010-low_frequency_coordination_0.010",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010",
+      "method": "low_frequency_coordination_0.010",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/low_frequency_coordination_0.010/low_frequency_coordination_0.010",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/low_frequency_coordination_0.010/low_frequency_coordination_0.010/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357839355493038,
+        "MI": 4.0789450084522905,
+        "FMI": 0.7073164141908846,
+        "PSNR": 13.68941062179087,
+        "Qabf": 0.8237973655431405,
+        "Nabf": 0.02215013372156006,
+        "AG": 18.674402731056606,
+        "SF": 44.31584109884313,
+        "SD": 53.18015170273896,
+        "CC": 0.5669876183387005,
+        "SCD": 1.5520407911426684,
+        "SSIM": 0.5311779051777337,
+        "MS_SSIM": 0.5767549699657,
+        "VIF": 0.4024913020151324
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "low_frequency_coordination_0.010",
+            "low_frequency_coordination_0.010",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/local_full_band_replace_0.005/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/local_full_band_replace_0.005/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005-local_full_band_replace_0.005",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005",
+      "method": "local_full_band_replace_0.005",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/local_full_band_replace_0.005/local_full_band_replace_0.005",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/local_full_band_replace_0.005/local_full_band_replace_0.005/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.359963239058599,
+        "MI": 4.4182557202000154,
+        "FMI": 0.702845982013337,
+        "PSNR": 13.548745537291055,
+        "Qabf": 0.8232873055917169,
+        "Nabf": 0.01534992453899797,
+        "AG": 18.455050487583165,
+        "SF": 43.70250515476371,
+        "SD": 53.667051990752284,
+        "CC": 0.5621172295848024,
+        "SCD": 1.5717990116828644,
+        "SSIM": 0.5324524197529602,
+        "MS_SSIM": 0.5730684507066802,
+        "VIF": 0.4127314956705873
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "local_full_band_replace_0.005",
+            "local_full_band_replace_0.005",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/local_full_band_replace_0.010/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/local_full_band_replace_0.010/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010-local_full_band_replace_0.010",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010",
+      "method": "local_full_band_replace_0.010",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/local_full_band_replace_0.010/local_full_band_replace_0.010",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/directions/local_full_band_replace_0.010/local_full_band_replace_0.010/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.359637415921726,
+        "MI": 4.285988469388212,
+        "FMI": 0.6803388230545584,
+        "PSNR": 13.653888056757008,
+        "Qabf": 0.8221731316953549,
+        "Nabf": 0.011892906623580127,
+        "AG": 18.127326794821762,
+        "SF": 42.93179523692655,
+        "SD": 52.91720612885125,
+        "CC": 0.5641083262512498,
+        "SCD": 1.5443546404601765,
+        "SSIM": 0.5346367765045081,
+        "MS_SSIM": 0.5749717698176687,
+        "VIF": 0.4079537828032054
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "EN"
+          ],
+          "MI": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "MI"
+          ],
+          "FMI": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "FMI"
+          ],
+          "PSNR": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "PSNR"
+          ],
+          "Qabf": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "Qabf"
+          ],
+          "Nabf": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "Nabf"
+          ],
+          "AG": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "AG"
+          ],
+          "SF": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "SF"
+          ],
+          "SD": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "SD"
+          ],
+          "CC": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "CC"
+          ],
+          "SCD": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "SCD"
+          ],
+          "SSIM": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "directions",
+            "local_full_band_replace_0.010",
+            "local_full_band_replace_0.010",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_001/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_001/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "adamw",
+            "adamw_001",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001-adamw_001",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001",
+      "method": "adamw_001",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_001/adamw_001",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_001/adamw_001/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.353313278553207,
+        "MI": 4.571988479606395,
+        "FMI": 0.7392845738013373,
+        "PSNR": 13.446030555314705,
+        "Qabf": 0.8238476846819083,
+        "Nabf": 0.031087502447173614,
+        "AG": 18.81118110503823,
+        "SF": 44.56613591706072,
+        "SD": 54.40140323794033,
+        "CC": 0.5599625225610271,
+        "SCD": 1.554525421836919,
+        "SSIM": 0.5297823745554586,
+        "MS_SSIM": 0.5706339386718545,
+        "VIF": 0.4157612167461092
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "EN"
+          ],
+          "MI": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "MI"
+          ],
+          "FMI": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "FMI"
+          ],
+          "PSNR": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "PSNR"
+          ],
+          "Qabf": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "Qabf"
+          ],
+          "Nabf": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "Nabf"
+          ],
+          "AG": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "AG"
+          ],
+          "SF": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "SF"
+          ],
+          "SD": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "SD"
+          ],
+          "CC": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "CC"
+          ],
+          "SCD": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "SCD"
+          ],
+          "SSIM": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "adamw",
+            "adamw_001",
+            "adamw_001",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_002/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_002/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "adamw",
+            "adamw_002",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002-adamw_002",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002",
+      "method": "adamw_002",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_002/adamw_002",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_002/adamw_002/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.347347746226388,
+        "MI": 4.5931824818064015,
+        "FMI": 0.7333317188619464,
+        "PSNR": 13.482122789717902,
+        "Qabf": 0.8242761127989222,
+        "Nabf": 0.02512266886855393,
+        "AG": 18.72982900115374,
+        "SF": 44.40093590722611,
+        "SD": 54.07240936564796,
+        "CC": 0.5598349578885663,
+        "SCD": 1.5409313388818426,
+        "SSIM": 0.5302728701391675,
+        "MS_SSIM": 0.5710396349577129,
+        "VIF": 0.41694512007522755
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "EN"
+          ],
+          "MI": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "MI"
+          ],
+          "FMI": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "FMI"
+          ],
+          "PSNR": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "PSNR"
+          ],
+          "Qabf": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "Qabf"
+          ],
+          "Nabf": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "Nabf"
+          ],
+          "AG": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "AG"
+          ],
+          "SF": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "SF"
+          ],
+          "SD": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "SD"
+          ],
+          "CC": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "CC"
+          ],
+          "SCD": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "SCD"
+          ],
+          "SSIM": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "adamw",
+            "adamw_002",
+            "adamw_002",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_003/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_003/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "adamw",
+            "adamw_003",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003-adamw_003",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003",
+      "method": "adamw_003",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_003/adamw_003",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/adamw/adamw_003/adamw_003/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.348672234793564,
+        "MI": 4.61533585523209,
+        "FMI": 0.712596937813125,
+        "PSNR": 13.476489452726327,
+        "Qabf": 0.8244540377818259,
+        "Nabf": 0.024033634916694614,
+        "AG": 18.708998545809298,
+        "SF": 44.35667640279436,
+        "SD": 53.988669306729825,
+        "CC": 0.5590969111054621,
+        "SCD": 1.5328588298560657,
+        "SSIM": 0.5303112360493271,
+        "MS_SSIM": 0.5707032332836567,
+        "VIF": 0.41818880614217313
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "EN"
+          ],
+          "MI": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "MI"
+          ],
+          "FMI": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "FMI"
+          ],
+          "PSNR": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "PSNR"
+          ],
+          "Qabf": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "Qabf"
+          ],
+          "Nabf": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "Nabf"
+          ],
+          "AG": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "AG"
+          ],
+          "SF": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "SF"
+          ],
+          "SD": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "SD"
+          ],
+          "CC": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "CC"
+          ],
+          "SCD": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "SCD"
+          ],
+          "SSIM": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "adamw",
+            "adamw_003",
+            "adamw_003",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_010/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_010/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "oracle",
+            "oracle_010",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010-oracle_010",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010",
+      "method": "oracle_010",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_010/oracle_010",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_010/oracle_010/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.393138532754047,
+        "MI": 4.082529906820186,
+        "FMI": 0.7074381520984963,
+        "PSNR": 13.435496348034174,
+        "Qabf": 0.816859206088209,
+        "Nabf": 0.03228769303952794,
+        "AG": 19.120430376832118,
+        "SF": 44.99925896311652,
+        "SD": 54.462846386617485,
+        "CC": 0.5592878831790594,
+        "SCD": 1.4387349203828164,
+        "SSIM": 0.5226882451368301,
+        "MS_SSIM": 0.5700353825816808,
+        "VIF": 0.38574460961157553
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "EN"
+          ],
+          "MI": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "MI"
+          ],
+          "FMI": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "FMI"
+          ],
+          "PSNR": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "PSNR"
+          ],
+          "Qabf": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "Qabf"
+          ],
+          "Nabf": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "Nabf"
+          ],
+          "AG": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "AG"
+          ],
+          "SF": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "SF"
+          ],
+          "SD": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "SD"
+          ],
+          "CC": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "CC"
+          ],
+          "SCD": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "SCD"
+          ],
+          "SSIM": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "oracle",
+            "oracle_010",
+            "oracle_010",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_025/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_025/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "oracle",
+            "oracle_025",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025-oracle_025",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025",
+      "method": "oracle_025",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_025/oracle_025",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_025/oracle_025/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.403886557269413,
+        "MI": 3.8635465197545122,
+        "FMI": 0.665180851192572,
+        "PSNR": 13.431931553335655,
+        "Qabf": 0.8107656283401558,
+        "Nabf": 0.033616363076789335,
+        "AG": 19.314766211861805,
+        "SF": 45.60854845180776,
+        "SD": 54.53113510535757,
+        "CC": 0.5588172302378425,
+        "SCD": 1.3859152018409504,
+        "SSIM": 0.5171999808089864,
+        "MS_SSIM": 0.5700422557388841,
+        "VIF": 0.37019191952355507
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "EN"
+          ],
+          "MI": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "MI"
+          ],
+          "FMI": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "FMI"
+          ],
+          "PSNR": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "PSNR"
+          ],
+          "Qabf": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "Qabf"
+          ],
+          "Nabf": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "Nabf"
+          ],
+          "AG": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "AG"
+          ],
+          "SF": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "SF"
+          ],
+          "SD": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "SD"
+          ],
+          "CC": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "CC"
+          ],
+          "SCD": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "SCD"
+          ],
+          "SSIM": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "oracle",
+            "oracle_025",
+            "oracle_025",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_050/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_050/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "oracle",
+            "oracle_050",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050-oracle_050",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050",
+      "method": "oracle_050",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_050/oracle_050",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_050/oracle_050/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.4144052028994505,
+        "MI": 3.640896759128112,
+        "FMI": 0.6295467307171382,
+        "PSNR": 13.429525122199273,
+        "Qabf": 0.805683698261539,
+        "Nabf": 0.034858477432930086,
+        "AG": 19.506617557820505,
+        "SF": 46.42510535860218,
+        "SD": 54.60640669780017,
+        "CC": 0.5581431214142324,
+        "SCD": 1.3483903645469903,
+        "SSIM": 0.5110125282757589,
+        "MS_SSIM": 0.5699054579673598,
+        "VIF": 0.35355323584734394
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "EN"
+          ],
+          "MI": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "MI"
+          ],
+          "FMI": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "FMI"
+          ],
+          "PSNR": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "PSNR"
+          ],
+          "Qabf": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "Qabf"
+          ],
+          "Nabf": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "Nabf"
+          ],
+          "AG": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "AG"
+          ],
+          "SF": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "SF"
+          ],
+          "SD": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "SD"
+          ],
+          "CC": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "CC"
+          ],
+          "SCD": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "SCD"
+          ],
+          "SSIM": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "oracle",
+            "oracle_050",
+            "oracle_050",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100-V2-H",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100",
+      "method": "V2-H",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_100/V2-H",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_100/V2-H/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "oracle",
+            "oracle_100",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
+    },
+    {
+      "id": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100-oracle_100",
+      "comparable_group": "QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100",
+      "method": "oracle_100",
+      "task": "engineering",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "status": "diagnostic_fixed_subset",
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "result_dir": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_100/oracle_100",
+      "metadata_path": "test_result/e2_v2h_supervision_v1/val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_v2h_supervision_v1/val32_20261203/oracle/oracle_100/oracle_100/metrics.csv",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.428521061972247,
+        "MI": 3.3756671778189284,
+        "FMI": 0.6062686632253774,
+        "PSNR": 13.429886943880502,
+        "Qabf": 0.8008884580572767,
+        "Nabf": 0.03624757020646241,
+        "AG": 19.751987741672593,
+        "SF": 47.710442766391495,
+        "SD": 54.73391550210415,
+        "CC": 0.557277609573897,
+        "SCD": 1.3185361596025222,
+        "SSIM": 0.5022707889257791,
+        "MS_SSIM": 0.5697911657966617,
+        "VIF": 0.3320428424311873
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "EN"
+          ],
+          "MI": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "MI"
+          ],
+          "FMI": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "FMI"
+          ],
+          "PSNR": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "PSNR"
+          ],
+          "Qabf": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "Qabf"
+          ],
+          "Nabf": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "Nabf"
+          ],
+          "AG": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "AG"
+          ],
+          "SF": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "SF"
+          ],
+          "SD": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "SD"
+          ],
+          "CC": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "CC"
+          ],
+          "SCD": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "SCD"
+          ],
+          "SSIM": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "oracle",
+            "oracle_100",
+            "oracle_100",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "V2-H 固定验证子集监督方向诊断，按候选与基线的共同有限场景统计。"
     }
   ]
 }

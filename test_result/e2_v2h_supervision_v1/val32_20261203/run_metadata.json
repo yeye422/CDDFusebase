@@ -1,0 +1,191 @@
+{
+  "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+  "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+  "scene_ids": [
+    "220",
+    "837",
+    "1378",
+    "1897",
+    "2690",
+    "3020",
+    "3617",
+    "4041",
+    "4628",
+    "4903",
+    "5226",
+    "5707",
+    "6339",
+    "7164",
+    "7430",
+    "8019",
+    "8372",
+    "8834",
+    "9344",
+    "10095",
+    "10754",
+    "11109",
+    "12018",
+    "12739",
+    "13418",
+    "13894",
+    "14417",
+    "15710",
+    "16439",
+    "17684",
+    "19006",
+    "19683"
+  ],
+  "optimizer_group_config_source": {
+    "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+    "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444"
+  },
+  "validation_archive": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+  "validation_archive_sha256": "16af147d357a1fb76ca7ef999d897cd16a658c2b7fffe0252e51311f597d6ea2",
+  "split_manifest": "split_manifest.json",
+  "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+  "source_sha256": {
+    "diagnose_e2_v2h_supervision.py": "9f3fd34a7eb191612d6ccc5f6379e1e3d50d00740685c9c6064a445e7f43add8",
+    "diagnose_e2_oracle_f.py": "56ffb183dca9e7c56c995292a5b2c987f9b077f77c9eb5111b3a544c7d6b9142",
+    "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+    "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+    "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+    "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+    "e2_mcrl_loss.py": "50fd548130b129ed0c674b9794cf5c93443955c4f07d2d6c4cb71eb23e711710",
+    "e2_mcrl_v2_loss.py": "e42a9ffdc0a3f503b0c239ca602f1c2b3e61d26a45d73fab10ef63a6868094f5",
+    "run_dcfd_frozen.py": "6f9289c7b22e2a6bc0a9b7cee8d52ec7f402bc0564fe0242ad6737bee6954313",
+    "run_e2_iccr_screen.py": "e8657b62ae5900f0e9eaa15b7326b121f4d93fdf9f8bea2851d9ee15b3624009",
+    "utils/fusion_metrics.py": "a9bd272a90a69c8162f00eb2e79cdb8e8046459b2e0dc5c17eeacf3e9be7fb74",
+    "utils/reference_metrics.py": "0503957123ddfbbafdf52b6991a0abad4eaff86e91e4fa6fc6cd98401b429a6c",
+    "utils/Evaluator.py": "061cf9d05b5698002f738f1715402ec3e7e3439516a3bebed1d1dc012afe6f83"
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "capability": [
+      8,
+      9
+    ],
+    "total_memory": 17175150592,
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "metric_profile": "reference_v2_candidate_with_paper_fmi",
+  "output_policy": "clamp_then_uint8",
+  "precision": "fp32_eval_mode",
+  "gradient_weight": 10.0,
+  "lambda_r": 0.20870825796016754,
+  "sar_invalid_threshold": 0,
+  "rms_budgets": [
+    0.005,
+    0.01
+  ],
+  "adamw_steps": 3,
+  "adamw_start": "saved optimizer state reset per scene",
+  "adamw_clip": 1.0,
+  "adamw_group_settings": [
+    {
+      "lr": 2e-06,
+      "group_name": "encoder_early",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "amsgrad": false,
+      "foreach": null,
+      "maximize": false,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null
+    },
+    {
+      "lr": 1e-05,
+      "group_name": "encoder_tail",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "amsgrad": false,
+      "foreach": null,
+      "maximize": false,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null
+    },
+    {
+      "lr": 2e-05,
+      "group_name": "decoder",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "amsgrad": false,
+      "foreach": null,
+      "maximize": false,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null
+    },
+    {
+      "lr": 5e-05,
+      "group_name": "base_fusion",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "amsgrad": false,
+      "foreach": null,
+      "maximize": false,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null
+    },
+    {
+      "lr": 5e-05,
+      "group_name": "detail_fusion",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "amsgrad": false,
+      "foreach": null,
+      "maximize": false,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null
+    },
+    {
+      "lr": 5e-05,
+      "group_name": "lwpd",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "amsgrad": false,
+      "foreach": null,
+      "maximize": false,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null
+    }
+  ],
+  "oracle_lr": 0.005,
+  "oracle_steps": 100,
+  "oracle_score_steps": [
+    0,
+    10,
+    25,
+    50,
+    100
+  ]
+}

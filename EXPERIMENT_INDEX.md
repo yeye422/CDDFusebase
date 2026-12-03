@@ -1795,6 +1795,210 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-TARGET-V1-FF8BC894E6B7-MEAN-Oracle-0`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`。
 - `QXS-E2-TARGET-V1-FF8BC894E6B7-MEAN-Oracle-L`：`test_result/e2_target_coordination_v1/oracle_f_l_1000/registry_metrics.json`。
 
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001-adamw_001 | adamw_001 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3533, MI=4.5720, FMI=0.7393, PSNR=13.4460, Qabf=0.8238, Nabf=0.0311, AG=18.8112, SF=44.5661, SD=54.4014, CC=0.5600, SCD=1.5545, SSIM=0.5298, MS_SSIM=0.5706, VIF=0.4158 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_001-adamw_001`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002-adamw_002 | adamw_002 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3473, MI=4.5932, FMI=0.7333, PSNR=13.4821, Qabf=0.8243, Nabf=0.0251, AG=18.7298, SF=44.4009, SD=54.0724, CC=0.5598, SCD=1.5409, SSIM=0.5303, MS_SSIM=0.5710, VIF=0.4169 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_002-adamw_002`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003-adamw_003 | adamw_003 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3487, MI=4.6153, FMI=0.7126, PSNR=13.4765, Qabf=0.8245, Nabf=0.0240, AG=18.7090, SF=44.3567, SD=53.9887, CC=0.5591, SCD=1.5329, SSIM=0.5303, MS_SSIM=0.5707, VIF=0.4182 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-adamw-adamw_003-adamw_003`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005-local_full_band_replace_0.005 | local_full_band_replace_0.005 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3600, MI=4.4183, FMI=0.7028, PSNR=13.5487, Qabf=0.8233, Nabf=0.0153, AG=18.4551, SF=43.7025, SD=53.6671, CC=0.5621, SCD=1.5718, SSIM=0.5325, MS_SSIM=0.5731, VIF=0.4127 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.005-local_full_band_replace_0.005`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010-local_full_band_replace_0.010 | local_full_band_replace_0.010 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3596, MI=4.2860, FMI=0.6803, PSNR=13.6539, Qabf=0.8222, Nabf=0.0119, AG=18.1273, SF=42.9318, SD=52.9172, CC=0.5641, SCD=1.5444, SSIM=0.5346, MS_SSIM=0.5750, VIF=0.4080 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-local_full_band_replace_0.010-local_full_band_replace_0.010`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005-low_frequency_coordination_0.005 | low_frequency_coordination_0.005 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3574, MI=4.3224, FMI=0.7123, PSNR=13.5665, Qabf=0.8239, Nabf=0.0246, AG=18.7305, SF=44.4013, SD=53.8017, CC=0.5635, SCD=1.5719, SSIM=0.5306, MS_SSIM=0.5738, VIF=0.4106 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.005-low_frequency_coordination_0.005`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010-low_frequency_coordination_0.010 | low_frequency_coordination_0.010 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3578, MI=4.0789, FMI=0.7073, PSNR=13.6894, Qabf=0.8238, Nabf=0.0222, AG=18.6744, SF=44.3158, SD=53.1802, CC=0.5670, SCD=1.5520, SSIM=0.5312, MS_SSIM=0.5768, VIF=0.4025 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-low_frequency_coordination_0.010-low_frequency_coordination_0.010`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005-optical_conditional_gain_0.005 | optical_conditional_gain_0.005 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3791, MI=4.2713, FMI=0.7428, PSNR=13.4567, Qabf=0.8201, Nabf=0.0319, AG=18.8509, SF=44.6186, SD=54.4857, CC=0.5633, SCD=1.6156, SSIM=0.5339, MS_SSIM=0.5739, VIF=0.3976 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.005-optical_conditional_gain_0.005`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010-optical_conditional_gain_0.010 | optical_conditional_gain_0.010 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3942, MI=3.9517, FMI=0.7203, PSNR=13.4676, Qabf=0.8131, Nabf=0.0343, AG=18.9371, SF=44.7941, SD=54.5548, CC=0.5661, SCD=1.5872, SSIM=0.5365, MS_SSIM=0.5766, VIF=0.3732 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_conditional_gain_0.010-optical_conditional_gain_0.010`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005-optical_detail_add_0.005 | optical_detail_add_0.005 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3837, MI=4.2522, FMI=0.7451, PSNR=13.4497, Qabf=0.8213, Nabf=0.0345, AG=18.9376, SF=44.8691, SD=54.6282, CC=0.5632, SCD=1.6273, SSIM=0.5326, MS_SSIM=0.5735, VIF=0.3985 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.005-optical_detail_add_0.005`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010-optical_detail_add_0.010 | optical_detail_add_0.010 | diagnostic_fixed_subset | val@0 | 32 | EN=7.4038, MI=3.9074, FMI=0.7258, PSNR=13.4539, Qabf=0.8159, Nabf=0.0370, AG=19.1022, SF=45.2724, SD=54.8370, CC=0.5660, SCD=1.6042, SSIM=0.5343, MS_SSIM=0.5758, VIF=0.3743 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_add_0.010-optical_detail_add_0.010`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005-optical_detail_replace_0.005 | optical_detail_replace_0.005 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3673, MI=4.4732, FMI=0.7369, PSNR=13.5145, Qabf=0.8229, Nabf=0.0131, AG=18.2332, SF=43.1018, SD=53.6969, CC=0.5605, SCD=1.5140, SSIM=0.5332, MS_SSIM=0.5725, VIF=0.4112 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.005-optical_detail_replace_0.005`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010-optical_detail_replace_0.010 | optical_detail_replace_0.010 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3719, MI=4.2592, FMI=0.7062, PSNR=13.5833, Qabf=0.8204, Nabf=0.0111, AG=17.6891, SF=41.7466, SD=52.9834, CC=0.5608, SCD=1.4341, SSIM=0.5358, MS_SSIM=0.5742, VIF=0.3999 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-directions-optical_detail_replace_0.010-optical_detail_replace_0.010`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010-oracle_010 | oracle_010 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3931, MI=4.0825, FMI=0.7074, PSNR=13.4355, Qabf=0.8169, Nabf=0.0323, AG=19.1204, SF=44.9993, SD=54.4628, CC=0.5593, SCD=1.4387, SSIM=0.5227, MS_SSIM=0.5700, VIF=0.3857 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_010-oracle_010`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025-oracle_025 | oracle_025 | diagnostic_fixed_subset | val@0 | 32 | EN=7.4039, MI=3.8635, FMI=0.6652, PSNR=13.4319, Qabf=0.8108, Nabf=0.0336, AG=19.3148, SF=45.6085, SD=54.5311, CC=0.5588, SCD=1.3859, SSIM=0.5172, MS_SSIM=0.5700, VIF=0.3702 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_025-oracle_025`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050-oracle_050 | oracle_050 | diagnostic_fixed_subset | val@0 | 32 | EN=7.4144, MI=3.6409, FMI=0.6295, PSNR=13.4295, Qabf=0.8057, Nabf=0.0349, AG=19.5066, SF=46.4251, SD=54.6064, CC=0.5581, SCD=1.3484, SSIM=0.5110, MS_SSIM=0.5699, VIF=0.3536 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_050-oracle_050`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100-oracle_100 | oracle_100 | diagnostic_fixed_subset | val@0 | 32 | EN=7.4285, MI=3.3757, FMI=0.6063, PSNR=13.4299, Qabf=0.8009, Nabf=0.0362, AG=19.7520, SF=47.7104, SD=54.7339, CC=0.5573, SCD=1.3185, SSIM=0.5023, MS_SSIM=0.5698, VIF=0.3320 |
+
+来源：
+
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100-V2-H`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-V2H-SUPERVISION-EC5E692253CB-oracle-oracle_100-oracle_100`：`test_result/e2_v2h_supervision_v1/val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
 ## QXS-E2-V3-READOUTS-V1-SCENE4880
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
