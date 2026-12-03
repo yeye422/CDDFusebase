@@ -1083,6 +1083,246 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-E2-INFORMATION-PATH-FIXED4-20261113`：`test_result/e2_information_path_v1/fixed4_20261113/diagnosis.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
 
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3678, MI=4.5060, FMI=0.7124, PSNR=13.4477, Qabf=0.8244, Nabf=0.0280, AG=18.7890, SF=44.4725, SD=54.3841, CC=0.5593, SCD=1.4919, SSIM=0.5294, MS_SSIM=0.5694, VIF=0.4159 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A-LAGF-A | LAGF-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3786, MI=4.3689, FMI=0.7177, PSNR=13.4439, Qabf=0.8239, Nabf=0.0323, AG=18.8408, SF=44.5301, SD=54.5083, CC=0.5606, SCD=1.5355, SSIM=0.5292, MS_SSIM=0.5702, VIF=0.4119 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A-G0`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A-LAGF-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3678, MI=4.5060, FMI=0.7124, PSNR=13.4477, Qabf=0.8244, Nabf=0.0280, AG=18.7890, SF=44.4725, SD=54.3841, CC=0.5593, SCD=1.4919, SSIM=0.5294, MS_SSIM=0.5694, VIF=0.4159 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B-LAGF-B | LAGF-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3649, MI=4.4768, FMI=0.7253, PSNR=13.4465, Qabf=0.8240, Nabf=0.0277, AG=18.7780, SF=44.4629, SD=54.3371, CC=0.5593, SCD=1.4910, SSIM=0.5294, MS_SSIM=0.5696, VIF=0.4147 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B-G0`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B-LAGF-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A-L1-match-A | L1-match-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3722, MI=4.4981, FMI=0.7210, PSNR=13.4429, Qabf=0.8244, Nabf=0.0282, AG=18.7917, SF=44.4747, SD=54.3995, CC=0.5590, SCD=1.4710, SSIM=0.5293, MS_SSIM=0.5689, VIF=0.4157 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A-LAGF-A | LAGF-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3786, MI=4.3689, FMI=0.7177, PSNR=13.4439, Qabf=0.8239, Nabf=0.0323, AG=18.8408, SF=44.5301, SD=54.5083, CC=0.5606, SCD=1.5355, SSIM=0.5292, MS_SSIM=0.5702, VIF=0.4119 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A-L1-match-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A-LAGF-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B-L1-match-B | L1-match-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3705, MI=4.5010, FMI=0.7204, PSNR=13.4447, Qabf=0.8244, Nabf=0.0281, AG=18.7907, SF=44.4737, SD=54.3956, CC=0.5591, SCD=1.4795, SSIM=0.5293, MS_SSIM=0.5692, VIF=0.4158 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B-LAGF-B | LAGF-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3649, MI=4.4768, FMI=0.7253, PSNR=13.4465, Qabf=0.8240, Nabf=0.0277, AG=18.7780, SF=44.4629, SD=54.3371, CC=0.5593, SCD=1.4910, SSIM=0.5294, MS_SSIM=0.5696, VIF=0.4147 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B-L1-match-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B-LAGF-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B-LAGF-A | LAGF-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3786, MI=4.3689, FMI=0.7177, PSNR=13.4439, Qabf=0.8239, Nabf=0.0323, AG=18.8408, SF=44.5301, SD=54.5083, CC=0.5606, SCD=1.5355, SSIM=0.5292, MS_SSIM=0.5702, VIF=0.4119 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B-LAGF-B | LAGF-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3649, MI=4.4768, FMI=0.7253, PSNR=13.4465, Qabf=0.8240, Nabf=0.0277, AG=18.7780, SF=44.4629, SD=54.3371, CC=0.5593, SCD=1.4910, SSIM=0.5294, MS_SSIM=0.5696, VIF=0.4147 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B-LAGF-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B-LAGF-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3678, MI=4.5060, FMI=0.7124, PSNR=13.4477, Qabf=0.8244, Nabf=0.0280, AG=18.7890, SF=44.4725, SD=54.3841, CC=0.5593, SCD=1.4919, SSIM=0.5294, MS_SSIM=0.5694, VIF=0.4159 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0-G0`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A-L1-match-A | L1-match-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3722, MI=4.4981, FMI=0.7210, PSNR=13.4429, Qabf=0.8244, Nabf=0.0282, AG=18.7917, SF=44.4747, SD=54.3995, CC=0.5590, SCD=1.4710, SSIM=0.5293, MS_SSIM=0.5689, VIF=0.4157 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A-L1-match-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B-L1-match-B | L1-match-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3705, MI=4.5010, FMI=0.7204, PSNR=13.4447, Qabf=0.8244, Nabf=0.0281, AG=18.7907, SF=44.4737, SD=54.3956, CC=0.5591, SCD=1.4795, SSIM=0.5293, MS_SSIM=0.5692, VIF=0.4158 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B-L1-match-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A-LAGF-A | LAGF-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3786, MI=4.3689, FMI=0.7177, PSNR=13.4439, Qabf=0.8239, Nabf=0.0323, AG=18.8408, SF=44.5301, SD=54.5083, CC=0.5606, SCD=1.5355, SSIM=0.5292, MS_SSIM=0.5702, VIF=0.4119 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A-LAGF-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B-LAGF-B | LAGF-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3649, MI=4.4768, FMI=0.7253, PSNR=13.4465, Qabf=0.8240, Nabf=0.0277, AG=18.7780, SF=44.4629, SD=54.3371, CC=0.5593, SCD=1.4910, SSIM=0.5294, MS_SSIM=0.5696, VIF=0.4147 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B-LAGF-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3684, MI=4.2851, FMI=0.7021, PSNR=13.4607, Qabf=0.8244, Nabf=0.0280, AG=18.7965, SF=44.4578, SD=54.3115, CC=0.5597, SCD=1.4400, SSIM=0.5284, MS_SSIM=0.5688, VIF=0.4103 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A-LAGF-A | LAGF-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3914, MI=4.0841, FMI=0.7182, PSNR=13.4611, Qabf=0.8230, Nabf=0.0336, AG=18.8880, SF=44.5608, SD=54.5207, CC=0.5627, SCD=1.5219, SSIM=0.5278, MS_SSIM=0.5705, VIF=0.4024 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A-G0`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A-LAGF-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3684, MI=4.2851, FMI=0.7021, PSNR=13.4607, Qabf=0.8244, Nabf=0.0280, AG=18.7965, SF=44.4578, SD=54.3115, CC=0.5597, SCD=1.4400, SSIM=0.5284, MS_SSIM=0.5688, VIF=0.4103 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B-LAGF-B | LAGF-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3635, MI=4.2341, FMI=0.7020, PSNR=13.4582, Qabf=0.8236, Nabf=0.0274, AG=18.7788, SF=44.4427, SD=54.2298, CC=0.5596, SCD=1.4323, SSIM=0.5283, MS_SSIM=0.5692, VIF=0.4077 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B-G0`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B-LAGF-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A-L1-match-A | L1-match-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3776, MI=4.2439, FMI=0.7189, PSNR=13.4530, Qabf=0.8243, Nabf=0.0284, AG=18.8035, SF=44.4628, SD=54.3517, CC=0.5592, SCD=1.3995, SSIM=0.5281, MS_SSIM=0.5677, VIF=0.4087 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A-LAGF-A | LAGF-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3914, MI=4.0841, FMI=0.7182, PSNR=13.4611, Qabf=0.8230, Nabf=0.0336, AG=18.8880, SF=44.5608, SD=54.5207, CC=0.5627, SCD=1.5219, SSIM=0.5278, MS_SSIM=0.5705, VIF=0.4024 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A-L1-match-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A-LAGF-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B-L1-match-B | L1-match-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3741, MI=4.2632, FMI=0.7101, PSNR=13.4558, Qabf=0.8243, Nabf=0.0282, AG=18.8005, SF=44.4600, SD=54.3385, CC=0.5594, SCD=1.4143, SSIM=0.5282, MS_SSIM=0.5682, VIF=0.4094 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B-LAGF-B | LAGF-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3635, MI=4.2341, FMI=0.7020, PSNR=13.4582, Qabf=0.8236, Nabf=0.0274, AG=18.7788, SF=44.4427, SD=54.2298, CC=0.5596, SCD=1.4323, SSIM=0.5283, MS_SSIM=0.5692, VIF=0.4077 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B-L1-match-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B-LAGF-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B-LAGF-A | LAGF-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3914, MI=4.0841, FMI=0.7182, PSNR=13.4611, Qabf=0.8230, Nabf=0.0336, AG=18.8880, SF=44.5608, SD=54.5207, CC=0.5627, SCD=1.5219, SSIM=0.5278, MS_SSIM=0.5705, VIF=0.4024 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B-LAGF-B | LAGF-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3635, MI=4.2341, FMI=0.7020, PSNR=13.4582, Qabf=0.8236, Nabf=0.0274, AG=18.7788, SF=44.4427, SD=54.2298, CC=0.5596, SCD=1.4323, SSIM=0.5283, MS_SSIM=0.5692, VIF=0.4077 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B-LAGF-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B-LAGF-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3684, MI=4.2851, FMI=0.7021, PSNR=13.4607, Qabf=0.8244, Nabf=0.0280, AG=18.7965, SF=44.4578, SD=54.3115, CC=0.5597, SCD=1.4400, SSIM=0.5284, MS_SSIM=0.5688, VIF=0.4103 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0-G0`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A-L1-match-A | L1-match-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3776, MI=4.2439, FMI=0.7189, PSNR=13.4530, Qabf=0.8243, Nabf=0.0284, AG=18.8035, SF=44.4628, SD=54.3517, CC=0.5592, SCD=1.3995, SSIM=0.5281, MS_SSIM=0.5677, VIF=0.4087 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A-L1-match-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B-L1-match-B | L1-match-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3741, MI=4.2632, FMI=0.7101, PSNR=13.4558, Qabf=0.8243, Nabf=0.0282, AG=18.8005, SF=44.4600, SD=54.3385, CC=0.5594, SCD=1.4143, SSIM=0.5282, MS_SSIM=0.5682, VIF=0.4094 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B-L1-match-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A-LAGF-A | LAGF-A | diagnostic_fixed_subset | val@0 | 32 | EN=7.3914, MI=4.0841, FMI=0.7182, PSNR=13.4611, Qabf=0.8230, Nabf=0.0336, AG=18.8880, SF=44.5608, SD=54.5207, CC=0.5627, SCD=1.5219, SSIM=0.5278, MS_SSIM=0.5705, VIF=0.4024 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A-LAGF-A`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B-LAGF-B | LAGF-B | diagnostic_fixed_subset | val@0 | 32 | EN=7.3635, MI=4.2341, FMI=0.7020, PSNR=13.4582, Qabf=0.8236, Nabf=0.0274, AG=18.7788, SF=44.4427, SD=54.2298, CC=0.5596, SCD=1.4323, SSIM=0.5283, MS_SSIM=0.5692, VIF=0.4077 |
+
+来源：
+
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B-V2-H`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B-LAGF-B`：`test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
 ## QXS-E2-LOCAL-CORRECTION-BRIGHTNESS-CONTROL-V1-SCENE4880-B
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

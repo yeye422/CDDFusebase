@@ -52639,6 +52639,5846 @@
           ]
         }
       }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_G0/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_G0/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_G0",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0-G0",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_G0",
+      "method": "G0",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_G0/G0",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_G0/G0/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.367798678482016,
+        "MI": 4.506046893730755,
+        "FMI": 0.7123778522205143,
+        "PSNR": 13.44768503088369,
+        "Qabf": 0.8243691523663006,
+        "Nabf": 0.028028130730204333,
+        "AG": 18.78899470332817,
+        "SF": 44.472488847438555,
+        "SD": 54.38414414363186,
+        "CC": 0.5592885604892631,
+        "SCD": 1.4918767680038376,
+        "SSIM": 0.5293832437895564,
+        "MS_SSIM": 0.5693966030237035,
+        "VIF": 0.4159285278578189
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_G0",
+            "G0",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_LAGF-A/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_LAGF-A/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A-LAGF-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-A",
+      "method": "LAGF-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_LAGF-A/LAGF-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_LAGF-A/LAGF-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.378599952303701,
+        "MI": 4.36888955890429,
+        "FMI": 0.7177349725600666,
+        "PSNR": 13.443895281345398,
+        "Qabf": 0.8238584307167394,
+        "Nabf": 0.03226813996079132,
+        "AG": 18.840791450434267,
+        "SF": 44.53011646342723,
+        "SD": 54.50830116950473,
+        "CC": 0.5606480156677458,
+        "SCD": 1.535543678432103,
+        "SSIM": 0.5291768812779638,
+        "MS_SSIM": 0.5702319359352033,
+        "VIF": 0.41191903378099926
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_LAGF-B/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_LAGF-B/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B-LAGF-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_LAGF-B",
+      "method": "LAGF-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_LAGF-B/LAGF-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_LAGF-B/LAGF-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.364850476910328,
+        "MI": 4.476833021877253,
+        "FMI": 0.7253070068697932,
+        "PSNR": 13.446483133299429,
+        "Qabf": 0.8239927555185299,
+        "Nabf": 0.027656014152724367,
+        "AG": 18.778038525916966,
+        "SF": 44.462885640211184,
+        "SD": 54.33710698455488,
+        "CC": 0.559267445104,
+        "SCD": 1.4909858635822104,
+        "SSIM": 0.5294444857098772,
+        "MS_SSIM": 0.569641158357975,
+        "VIF": 0.41471929699649646
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_L1-match-A/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_L1-match-A/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A-L1-match-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-A",
+      "method": "L1-match-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_L1-match-A/L1-match-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_L1-match-A/L1-match-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.372201532001359,
+        "MI": 4.498122603250717,
+        "FMI": 0.7210436153011859,
+        "PSNR": 13.442925052188127,
+        "Qabf": 0.8244055909000992,
+        "Nabf": 0.028215744043095056,
+        "AG": 18.791681959431635,
+        "SF": 44.47466263670434,
+        "SD": 54.39946726872091,
+        "CC": 0.5589960148706314,
+        "SCD": 1.4710188491204166,
+        "SSIM": 0.5292538992554925,
+        "MS_SSIM": 0.5689365131918372,
+        "VIF": 0.4156722607497072
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_L1-match-B/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_L1-match-B/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B-L1-match-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-V2-H_vs_L1-match-B",
+      "method": "L1-match-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_L1-match-B/L1-match-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/V2-H_vs_L1-match-B/L1-match-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.370520910361105,
+        "MI": 4.501044847733115,
+        "FMI": 0.7203587787576125,
+        "PSNR": 13.444723769633462,
+        "Qabf": 0.8243900462513669,
+        "Nabf": 0.02814831204597147,
+        "AG": 18.790688944040465,
+        "SF": 44.47366983505227,
+        "SD": 54.39556682797485,
+        "CC": 0.5591163390812466,
+        "SCD": 1.479472415339515,
+        "SSIM": 0.5293075272873322,
+        "MS_SSIM": 0.5691529078204131,
+        "VIF": 0.4157764931139636
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A-G0",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A",
+      "method": "G0",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/G0_vs_LAGF-A/G0",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/G0_vs_LAGF-A/G0/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.367798678482016,
+        "MI": 4.506046893730755,
+        "FMI": 0.7123778522205143,
+        "PSNR": 13.44768503088369,
+        "Qabf": 0.8243691523663006,
+        "Nabf": 0.028028130730204333,
+        "AG": 18.78899470332817,
+        "SF": 44.472488847438555,
+        "SD": 54.38414414363186,
+        "CC": 0.5592885604892631,
+        "SCD": 1.4918767680038376,
+        "SSIM": 0.5293832437895564,
+        "MS_SSIM": 0.5693966030237035,
+        "VIF": 0.4159285278578189
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "G0",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A-LAGF-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-A",
+      "method": "LAGF-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/G0_vs_LAGF-A/LAGF-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/G0_vs_LAGF-A/LAGF-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.378599952303701,
+        "MI": 4.36888955890429,
+        "FMI": 0.7177349725600666,
+        "PSNR": 13.443895281345398,
+        "Qabf": 0.8238584307167394,
+        "Nabf": 0.03226813996079132,
+        "AG": 18.840791450434267,
+        "SF": 44.53011646342723,
+        "SD": 54.50830116950473,
+        "CC": 0.5606480156677458,
+        "SCD": 1.535543678432103,
+        "SSIM": 0.5291768812779638,
+        "MS_SSIM": 0.5702319359352033,
+        "VIF": 0.41191903378099926
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/G0_vs_LAGF-A",
+            "LAGF-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B-G0",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B",
+      "method": "G0",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/G0_vs_LAGF-B/G0",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/G0_vs_LAGF-B/G0/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.367798678482016,
+        "MI": 4.506046893730755,
+        "FMI": 0.7123778522205143,
+        "PSNR": 13.44768503088369,
+        "Qabf": 0.8243691523663006,
+        "Nabf": 0.028028130730204333,
+        "AG": 18.78899470332817,
+        "SF": 44.472488847438555,
+        "SD": 54.38414414363186,
+        "CC": 0.5592885604892631,
+        "SCD": 1.4918767680038376,
+        "SSIM": 0.5293832437895564,
+        "MS_SSIM": 0.5693966030237035,
+        "VIF": 0.4159285278578189
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "G0",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B-LAGF-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-G0_vs_LAGF-B",
+      "method": "LAGF-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/G0_vs_LAGF-B/LAGF-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/G0_vs_LAGF-B/LAGF-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.364850476910328,
+        "MI": 4.476833021877253,
+        "FMI": 0.7253070068697932,
+        "PSNR": 13.446483133299429,
+        "Qabf": 0.8239927555185299,
+        "Nabf": 0.027656014152724367,
+        "AG": 18.778038525916966,
+        "SF": 44.462885640211184,
+        "SD": 54.33710698455488,
+        "CC": 0.559267445104,
+        "SCD": 1.4909858635822104,
+        "SSIM": 0.5294444857098772,
+        "MS_SSIM": 0.569641158357975,
+        "VIF": 0.41471929699649646
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/G0_vs_LAGF-B",
+            "LAGF-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B-LAGF-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B",
+      "method": "LAGF-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/LAGF-A_vs_LAGF-B/LAGF-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/LAGF-A_vs_LAGF-B/LAGF-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.378599952303701,
+        "MI": 4.36888955890429,
+        "FMI": 0.7177349725600666,
+        "PSNR": 13.443895281345398,
+        "Qabf": 0.8238584307167394,
+        "Nabf": 0.03226813996079132,
+        "AG": 18.840791450434267,
+        "SF": 44.53011646342723,
+        "SD": 54.50830116950473,
+        "CC": 0.5606480156677458,
+        "SCD": 1.535543678432103,
+        "SSIM": 0.5291768812779638,
+        "MS_SSIM": 0.5702319359352033,
+        "VIF": 0.41191903378099926
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B-LAGF-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-LAGF-A_vs_LAGF-B",
+      "method": "LAGF-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/LAGF-A_vs_LAGF-B/LAGF-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/LAGF-A_vs_LAGF-B/LAGF-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.364850476910328,
+        "MI": 4.476833021877253,
+        "FMI": 0.7253070068697932,
+        "PSNR": 13.446483133299429,
+        "Qabf": 0.8239927555185299,
+        "Nabf": 0.027656014152724367,
+        "AG": 18.778038525916966,
+        "SF": 44.462885640211184,
+        "SD": 54.33710698455488,
+        "CC": 0.559267445104,
+        "SCD": 1.4909858635822104,
+        "SSIM": 0.5294444857098772,
+        "MS_SSIM": 0.569641158357975,
+        "VIF": 0.41471929699649646
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A-L1-match-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A",
+      "method": "L1-match-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/L1-match-A_vs_LAGF-A/L1-match-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/L1-match-A_vs_LAGF-A/L1-match-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.372201532001359,
+        "MI": 4.498122603250717,
+        "FMI": 0.7210436153011859,
+        "PSNR": 13.442925052188127,
+        "Qabf": 0.8244055909000992,
+        "Nabf": 0.028215744043095056,
+        "AG": 18.791681959431635,
+        "SF": 44.47466263670434,
+        "SD": 54.39946726872091,
+        "CC": 0.5589960148706314,
+        "SCD": 1.4710188491204166,
+        "SSIM": 0.5292538992554925,
+        "MS_SSIM": 0.5689365131918372,
+        "VIF": 0.4156722607497072
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A-LAGF-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-A_vs_LAGF-A",
+      "method": "LAGF-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/L1-match-A_vs_LAGF-A/LAGF-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/L1-match-A_vs_LAGF-A/LAGF-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.378599952303701,
+        "MI": 4.36888955890429,
+        "FMI": 0.7177349725600666,
+        "PSNR": 13.443895281345398,
+        "Qabf": 0.8238584307167394,
+        "Nabf": 0.03226813996079132,
+        "AG": 18.840791450434267,
+        "SF": 44.53011646342723,
+        "SD": 54.50830116950473,
+        "CC": 0.5606480156677458,
+        "SCD": 1.535543678432103,
+        "SSIM": 0.5291768812779638,
+        "MS_SSIM": 0.5702319359352033,
+        "VIF": 0.41191903378099926
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B-L1-match-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B",
+      "method": "L1-match-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/L1-match-B_vs_LAGF-B/L1-match-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/L1-match-B_vs_LAGF-B/L1-match-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.370520910361105,
+        "MI": 4.501044847733115,
+        "FMI": 0.7203587787576125,
+        "PSNR": 13.444723769633462,
+        "Qabf": 0.8243900462513669,
+        "Nabf": 0.02814831204597147,
+        "AG": 18.790688944040465,
+        "SF": 44.47366983505227,
+        "SD": 54.39556682797485,
+        "CC": 0.5591163390812466,
+        "SCD": 1.479472415339515,
+        "SSIM": 0.5293075272873322,
+        "MS_SSIM": 0.5691529078204131,
+        "VIF": 0.4157764931139636
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B-LAGF-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.005-L1-match-B_vs_LAGF-B",
+      "method": "LAGF-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/L1-match-B_vs_LAGF-B/LAGF-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.005/L1-match-B_vs_LAGF-B/LAGF-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.364850476910328,
+        "MI": 4.476833021877253,
+        "FMI": 0.7253070068697932,
+        "PSNR": 13.446483133299429,
+        "Qabf": 0.8239927555185299,
+        "Nabf": 0.027656014152724367,
+        "AG": 18.778038525916966,
+        "SF": 44.462885640211184,
+        "SD": 54.33710698455488,
+        "CC": 0.559267445104,
+        "SCD": 1.4909858635822104,
+        "SSIM": 0.5294444857098772,
+        "MS_SSIM": 0.569641158357975,
+        "VIF": 0.41471929699649646
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.005/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_G0/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_G0/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_G0",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0-G0",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_G0",
+      "method": "G0",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_G0/G0",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_G0/G0/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.368385070425369,
+        "MI": 4.2850817414311475,
+        "FMI": 0.7020778173869144,
+        "PSNR": 13.460717266538504,
+        "Qabf": 0.8243863493420961,
+        "Nabf": 0.027977205155675523,
+        "AG": 18.796484064417037,
+        "SF": 44.45780310776067,
+        "SD": 54.311500348681946,
+        "CC": 0.5597241592621751,
+        "SCD": 1.4400039837698897,
+        "SSIM": 0.5283625165935769,
+        "MS_SSIM": 0.568842802084012,
+        "VIF": 0.4103162644431117
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_G0",
+            "G0",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_LAGF-A/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_LAGF-A/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A-LAGF-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-A",
+      "method": "LAGF-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_LAGF-A/LAGF-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_LAGF-A/LAGF-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.391413391032387,
+        "MI": 4.084110074543055,
+        "FMI": 0.7181941011267666,
+        "PSNR": 13.461058081179395,
+        "Qabf": 0.823019363124452,
+        "Nabf": 0.033589280915433374,
+        "AG": 18.887995552345274,
+        "SF": 44.560781952584136,
+        "SD": 54.520658090188746,
+        "CC": 0.5627396781532823,
+        "SCD": 1.5218709264088086,
+        "SSIM": 0.5278297365470082,
+        "MS_SSIM": 0.57052271658872,
+        "VIF": 0.4024012415873699
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_LAGF-A",
+            "LAGF-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_LAGF-B/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_LAGF-B/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B-LAGF-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_LAGF-B",
+      "method": "LAGF-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_LAGF-B/LAGF-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_LAGF-B/LAGF-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.363533436139009,
+        "MI": 4.23410410836156,
+        "FMI": 0.7020390108277873,
+        "PSNR": 13.45822910493433,
+        "Qabf": 0.8236141097971725,
+        "Nabf": 0.02742040845802215,
+        "AG": 18.778757062648296,
+        "SF": 44.44273629602742,
+        "SD": 54.22975789908808,
+        "CC": 0.5596164615763249,
+        "SCD": 1.4322818478234651,
+        "SSIM": 0.5283281575017689,
+        "MS_SSIM": 0.5692036659090116,
+        "VIF": 0.40772557220834227
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_LAGF-B",
+            "LAGF-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_L1-match-A/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_L1-match-A/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A-L1-match-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-A",
+      "method": "L1-match-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_L1-match-A/L1-match-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_L1-match-A/L1-match-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.377596475293429,
+        "MI": 4.243927004485555,
+        "FMI": 0.7189316434581721,
+        "PSNR": 13.452979094830244,
+        "Qabf": 0.824334249634685,
+        "Nabf": 0.028447914097430194,
+        "AG": 18.80349422323792,
+        "SF": 44.4628446723661,
+        "SD": 54.351657091689134,
+        "CC": 0.5592005566533503,
+        "SCD": 1.3995365223989062,
+        "SSIM": 0.5280716299190271,
+        "MS_SSIM": 0.5677243694230468,
+        "VIF": 0.4086749667708518
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_L1-match-A",
+            "L1-match-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B-V2-H",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B",
+      "method": "V2-H",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_L1-match-B/V2-H",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_L1-match-B/V2-H/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357499821228125,
+        "MI": 4.573849255388514,
+        "FMI": 0.7574515703727767,
+        "PSNR": 13.441784582736588,
+        "Qabf": 0.823809666819837,
+        "Nabf": 0.028735134077687952,
+        "AG": 18.788029840495266,
+        "SF": 44.48789270837109,
+        "SD": 54.432932302432505,
+        "CC": 0.5600420232005118,
+        "SCD": 1.5589768126833388,
+        "SSIM": 0.5298564136936557,
+        "MS_SSIM": 0.5706421934490838,
+        "VIF": 0.4161729595222977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B-L1-match-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-V2-H_vs_L1-match-B",
+      "method": "L1-match-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_L1-match-B/L1-match-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/V2-H_vs_L1-match-B/L1-match-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.374108219550102,
+        "MI": 4.2632175876219325,
+        "FMI": 0.7101117157464714,
+        "PSNR": 13.4558201676085,
+        "Qabf": 0.8243474588896677,
+        "Nabf": 0.028246033751479438,
+        "AG": 18.800461165399113,
+        "SF": 44.46000721422767,
+        "SD": 54.33845562531649,
+        "CC": 0.5593800142868031,
+        "SCD": 1.4142947614119652,
+        "SSIM": 0.5281882676277347,
+        "MS_SSIM": 0.568217635060015,
+        "VIF": 0.40937052071556
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/V2-H_vs_L1-match-B",
+            "L1-match-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A-G0",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A",
+      "method": "G0",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/G0_vs_LAGF-A/G0",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/G0_vs_LAGF-A/G0/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.368385070425369,
+        "MI": 4.2850817414311475,
+        "FMI": 0.7020778173869144,
+        "PSNR": 13.460717266538504,
+        "Qabf": 0.8243863493420961,
+        "Nabf": 0.027977205155675523,
+        "AG": 18.796484064417037,
+        "SF": 44.45780310776067,
+        "SD": 54.311500348681946,
+        "CC": 0.5597241592621751,
+        "SCD": 1.4400039837698897,
+        "SSIM": 0.5283625165935769,
+        "MS_SSIM": 0.568842802084012,
+        "VIF": 0.4103162644431117
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "G0",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A-LAGF-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-A",
+      "method": "LAGF-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/G0_vs_LAGF-A/LAGF-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/G0_vs_LAGF-A/LAGF-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.391413391032387,
+        "MI": 4.084110074543055,
+        "FMI": 0.7181941011267666,
+        "PSNR": 13.461058081179395,
+        "Qabf": 0.823019363124452,
+        "Nabf": 0.033589280915433374,
+        "AG": 18.887995552345274,
+        "SF": 44.560781952584136,
+        "SD": 54.520658090188746,
+        "CC": 0.5627396781532823,
+        "SCD": 1.5218709264088086,
+        "SSIM": 0.5278297365470082,
+        "MS_SSIM": 0.57052271658872,
+        "VIF": 0.4024012415873699
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/G0_vs_LAGF-A",
+            "LAGF-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B-G0",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B",
+      "method": "G0",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/G0_vs_LAGF-B/G0",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/G0_vs_LAGF-B/G0/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.368385070425369,
+        "MI": 4.2850817414311475,
+        "FMI": 0.7020778173869144,
+        "PSNR": 13.460717266538504,
+        "Qabf": 0.8243863493420961,
+        "Nabf": 0.027977205155675523,
+        "AG": 18.796484064417037,
+        "SF": 44.45780310776067,
+        "SD": 54.311500348681946,
+        "CC": 0.5597241592621751,
+        "SCD": 1.4400039837698897,
+        "SSIM": 0.5283625165935769,
+        "MS_SSIM": 0.568842802084012,
+        "VIF": 0.4103162644431117
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "G0",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B-LAGF-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-G0_vs_LAGF-B",
+      "method": "LAGF-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/G0_vs_LAGF-B/LAGF-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/G0_vs_LAGF-B/LAGF-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.363533436139009,
+        "MI": 4.23410410836156,
+        "FMI": 0.7020390108277873,
+        "PSNR": 13.45822910493433,
+        "Qabf": 0.8236141097971725,
+        "Nabf": 0.02742040845802215,
+        "AG": 18.778757062648296,
+        "SF": 44.44273629602742,
+        "SD": 54.22975789908808,
+        "CC": 0.5596164615763249,
+        "SCD": 1.4322818478234651,
+        "SSIM": 0.5283281575017689,
+        "MS_SSIM": 0.5692036659090116,
+        "VIF": 0.40772557220834227
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/G0_vs_LAGF-B",
+            "LAGF-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B-LAGF-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B",
+      "method": "LAGF-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/LAGF-A_vs_LAGF-B/LAGF-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/LAGF-A_vs_LAGF-B/LAGF-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.391413391032387,
+        "MI": 4.084110074543055,
+        "FMI": 0.7181941011267666,
+        "PSNR": 13.461058081179395,
+        "Qabf": 0.823019363124452,
+        "Nabf": 0.033589280915433374,
+        "AG": 18.887995552345274,
+        "SF": 44.560781952584136,
+        "SD": 54.520658090188746,
+        "CC": 0.5627396781532823,
+        "SCD": 1.5218709264088086,
+        "SSIM": 0.5278297365470082,
+        "MS_SSIM": 0.57052271658872,
+        "VIF": 0.4024012415873699
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B-LAGF-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-LAGF-A_vs_LAGF-B",
+      "method": "LAGF-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/LAGF-A_vs_LAGF-B/LAGF-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/LAGF-A_vs_LAGF-B/LAGF-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.363533436139009,
+        "MI": 4.23410410836156,
+        "FMI": 0.7020390108277873,
+        "PSNR": 13.45822910493433,
+        "Qabf": 0.8236141097971725,
+        "Nabf": 0.02742040845802215,
+        "AG": 18.778757062648296,
+        "SF": 44.44273629602742,
+        "SD": 54.22975789908808,
+        "CC": 0.5596164615763249,
+        "SCD": 1.4322818478234651,
+        "SSIM": 0.5283281575017689,
+        "MS_SSIM": 0.5692036659090116,
+        "VIF": 0.40772557220834227
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/LAGF-A_vs_LAGF-B",
+            "LAGF-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A-L1-match-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A",
+      "method": "L1-match-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-A_vs_LAGF-A/L1-match-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-A_vs_LAGF-A/L1-match-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.377596475293429,
+        "MI": 4.243927004485555,
+        "FMI": 0.7189316434581721,
+        "PSNR": 13.452979094830244,
+        "Qabf": 0.824334249634685,
+        "Nabf": 0.028447914097430194,
+        "AG": 18.80349422323792,
+        "SF": 44.4628446723661,
+        "SD": 54.351657091689134,
+        "CC": 0.5592005566533503,
+        "SCD": 1.3995365223989062,
+        "SSIM": 0.5280716299190271,
+        "MS_SSIM": 0.5677243694230468,
+        "VIF": 0.4086749667708518
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "L1-match-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A-LAGF-A",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A",
+      "method": "LAGF-A",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-A_vs_LAGF-A/LAGF-A",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-A_vs_LAGF-A/LAGF-A/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.391413391032387,
+        "MI": 4.084110074543055,
+        "FMI": 0.7181941011267666,
+        "PSNR": 13.461058081179395,
+        "Qabf": 0.823019363124452,
+        "Nabf": 0.033589280915433374,
+        "AG": 18.887995552345274,
+        "SF": 44.560781952584136,
+        "SD": 54.520658090188746,
+        "CC": 0.5627396781532823,
+        "SCD": 1.5218709264088086,
+        "SSIM": 0.5278297365470082,
+        "MS_SSIM": 0.57052271658872,
+        "VIF": 0.4024012415873699
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/L1-match-A_vs_LAGF-A",
+            "LAGF-A",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B-L1-match-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B",
+      "method": "L1-match-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-B_vs_LAGF-B/L1-match-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-B_vs_LAGF-B/L1-match-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.374108219550102,
+        "MI": 4.2632175876219325,
+        "FMI": 0.7101117157464714,
+        "PSNR": 13.4558201676085,
+        "Qabf": 0.8243474588896677,
+        "Nabf": 0.028246033751479438,
+        "AG": 18.800461165399113,
+        "SF": 44.46000721422767,
+        "SD": 54.33845562531649,
+        "CC": 0.5593800142868031,
+        "SCD": 1.4142947614119652,
+        "SSIM": 0.5281882676277347,
+        "MS_SSIM": 0.568217635060015,
+        "VIF": 0.40937052071556
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "L1-match-B",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B-LAGF-B",
+      "comparable_group": "QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B",
+      "method": "LAGF-B",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-B_vs_LAGF-B/LAGF-B",
+      "metadata_path": "test_result/e2_lagf_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-B_vs_LAGF-B/LAGF-B/metrics.csv",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "split_manifest": "test_result/e2_v2h_supervision_v1/val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "4774af978f32b3651bf42ae2da3f7eab66b400cfe6b811f665eeccdb0cec6c40",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.363533436139009,
+        "MI": 4.23410410836156,
+        "FMI": 0.7020390108277873,
+        "PSNR": 13.45822910493433,
+        "Qabf": 0.8236141097971725,
+        "Nabf": 0.02742040845802215,
+        "AG": 18.778757062648296,
+        "SF": 44.44273629602742,
+        "SD": 54.22975789908808,
+        "CC": 0.5596164615763249,
+        "SCD": 1.4322818478234651,
+        "SSIM": 0.5283281575017689,
+        "MS_SSIM": 0.5692036659090116,
+        "VIF": 0.40772557220834227
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_lagf_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "EN"
+          ],
+          "MI": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "MI"
+          ],
+          "FMI": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "FMI"
+          ],
+          "PSNR": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "PSNR"
+          ],
+          "Qabf": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "Qabf"
+          ],
+          "Nabf": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "Nabf"
+          ],
+          "AG": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "AG"
+          ],
+          "SF": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "SF"
+          ],
+          "SD": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "SD"
+          ],
+          "CC": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "CC"
+          ],
+          "SCD": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "SCD"
+          ],
+          "SSIM": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "rms_0.010/L1-match-B_vs_LAGF-B",
+            "LAGF-B",
+            "VIF"
+          ]
+        }
+      }
     }
   ]
 }
