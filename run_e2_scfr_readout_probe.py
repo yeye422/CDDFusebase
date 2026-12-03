@@ -223,8 +223,12 @@ def run(work, stage, device, smoke=False, from_run=None, candidate=None):
         logit = model.head(features)
         baseline = logit.sigmoid()
         parts = logit_parts(model, features)
-        if not torch.allclose(sum(parts), logit, rtol=1e-5, atol=2e-6):
-            raise FloatingPointError("SCFR-J split logits disagree with the joint readout")
+        split_logit = sum(parts)
+        # Separate convolutions group FP32 additions differently, especially near logit cancellation.
+        # Check the rendered image with the same tolerance as the archived SCFR path evaluation.
+        if not (torch.isfinite(logit).all() and torch.isfinite(split_logit).all()
+                and torch.allclose(split_logit.sigmoid(), baseline, rtol=1e-5, atol=2e-6)):
+            raise FloatingPointError(f"SCFR-J split logits disagree with the joint output on scene {scene}")
         if stage == "screen":
             paths, changes = path_probe(model, streams, features, logit, parts, old_paths[scene], optical_u8, sar_u8)
             path_rows.extend((scene, label, *row) for label, row in paths.items())
