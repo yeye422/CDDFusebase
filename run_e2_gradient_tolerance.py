@@ -11,7 +11,7 @@ import torch
 import diagnose_e2_v2h_supervision as probe
 import run_e2_mcrl_pilot as v1
 import run_e2_mcrl_v2_pilot as v2
-from e2_drpr_evaluation import MANIFEST, get_model
+from e2_drpr_evaluation import E2, MANIFEST, get_model, ms_screen_comparison
 from e2_gradient_tolerance import GradientTolerance
 from e2_mcrl_v2_evaluation import data
 from e2_mcrl_v2_loss import MCRLV2Loss
@@ -183,9 +183,9 @@ def record_directions(initial, evaluate, displacements):
     return norms, rows
 
 
-def common_metadata(device):
+def common_metadata(device, sources=SOURCES):
     return dict(metric_profile=DEFAULT_PROFILE, output_policy=probe.POLICY, device=device_identity(device),
-                source_sha256={path: sha256_file(Path(path)) for path in SOURCES})
+                source_sha256={path: sha256_file(Path(path)) for path in sources})
 
 
 def export_panel(folder, ids, results, contrasts):
@@ -276,7 +276,11 @@ def screen(work, device, smoke):
     write_json(work / "registry_metrics.json", registry)
 
 
-def fit(work, output, device, source, candidate):
+def tolerance_criterion(spec):
+    return GradientTolerance(spec["kind"], spec["lower"], spec["upper"])
+
+
+def fit(work, output, device, source, candidate, *, criterion=tolerance_criterion, sources=SOURCES):
     meta = read_json(source / "run_metadata.json")
     cal_file = source / "calibration.json"
     if meta["smoke"] or meta["calibration_sha256"] != sha256_file(cal_file):
@@ -300,7 +304,7 @@ def fit(work, output, device, source, candidate):
     model, groups = v1.matched.make_training_model(state, device)
     model.train()
     optimizer = torch.optim.AdamW(groups, weight_decay=config["weight_decay"], betas=v1.BETAS)
-    original = GradientTolerance(candidate, spec["lower"], spec["upper"]).to(device)
+    original = criterion(spec).to(device)
     relation = MCRLV2Loss().to(device)
     parameters = tuple(parameter for group in groups for parameter in group["params"])
     accum = config["accumulation_steps"]
@@ -338,29 +342,29 @@ def fit(work, output, device, source, candidate):
     torch.save(dict(model=model.state_dict(), optimizer=optimizer.state_dict(), variant="lwpd_e2",
                     args=dict(variant="lwpd_e2"), arm=candidate, epoch=1, protocol=protocol), checkpoint)
     write_csv(work / "updates.csv", ("update", *probe.LOSSES, "preclip_norm_last_update"), rows)
-    write_json(work / "run_metadata.json", dict(common_metadata(device), protocol=protocol, arm=candidate,
+    write_json(work / "run_metadata.json", dict(common_metadata(device, sources), protocol=protocol, arm=candidate,
         checkpoint=(output / checkpoint.name).as_posix(), checkpoint_sha256=sha256_file(checkpoint),
         samples=len(ids), updates=config["updates"], metrics=dict(zip(probe.LOSSES, (totals / index).tolist()))))
 
 
-def archived_scores(archive, ids):
+def archived_scores(archive, ids, method=probe.BASE):
     metadata = read_json(probe.ARCHIVE)
     if (metadata["metric_profile"] != DEFAULT_PROFILE or metadata["output_policy"] != probe.POLICY
             or metadata["split_manifest_sha256"] != sha256_file(MANIFEST) or metadata["scene_ids"] != ids
             or any(metadata["evaluation_source_sha256"].get(path) != sha256_file(Path(path))
                    for path in ("utils/fusion_metrics.py", "utils/reference_metrics.py", "utils/Evaluator.py"))):
         raise ValueError("Historical V2-H metrics use a different evaluation protocol")
-    path = archive / probe.BASE / "metrics.csv"
+    path = archive / method / "metrics.csv"
     checksums = read_json(archive / "result_checksums.json")
-    if sha256_file(path) != checksums[f"{probe.BASE}/metrics.csv"]:
-        raise ValueError("Historical V2-H metrics checksum mismatch")
+    if sha256_file(path) != checksums[f"{method}/metrics.csv"]:
+        raise ValueError(f"Historical {method} metrics checksum mismatch")
     rows = [row for row in read_rows(path) if row["image"] not in ("mean", "std")]
     if [row["image"] for row in rows] != ids:
         raise ValueError("Historical V2-H metrics order differs from the locked split")
     return [(tuple(float(row[key]) if row[key] else None for key in METRICS), (), ()) for row in rows]
 
 
-def acceptance(paired, fixed_ms_coverage):
+def acceptance(paired, fixed_ms_coverage, *, absolute_targets=None):
     values = {row["metric"]: row for row in paired}
     def number(key, field):
         return float(values[key][field]) if values[key][field] else float("nan")
@@ -368,8 +372,10 @@ def acceptance(paired, fixed_ms_coverage):
     weak = {}
     for key, target in GAINS.items():
         delta, low = (number(key, field) for field in ("candidate_minus_control", "ci_low"))
+        gain = (delta >= target if absolute_targets is None else
+                number(key, "candidate_mean") >= absolute_targets[key])
         weak[key] = dict(target=target, delta=delta if np.isfinite(delta) else None,
-                         ci_low=low if np.isfinite(low) else None, gain=delta >= target and low > 0,
+                         ci_low=low if np.isfinite(low) else None, gain=gain and low > 0,
                          noninferior=low >= -target / 2)
     guards = {key: (number(key, "candidate_mean") <= bound if key == "Nabf" else
                     number(key, "candidate_mean") >= bound) for key, bound in GUARDS.items()}
@@ -381,10 +387,10 @@ def acceptance(paired, fixed_ms_coverage):
 
 
 @torch.inference_mode()
-def validate(work, source, device):
+def validate(work, source, device, *, kinds=KINDS, sources=SOURCES, absolute_targets=None, fixed_e2_ms=False):
     train = read_json(source / "run_metadata.json")
     candidate = train["arm"]
-    if train["checkpoint_sha256"] != sha256_file(Path(train["checkpoint"])) or candidate not in KINDS:
+    if train["checkpoint_sha256"] != sha256_file(Path(train["checkpoint"])) or candidate not in kinds:
         raise ValueError("Unexpected gradient-tolerance checkpoint")
     locked = read_json(probe.ARCHIVE)
     ids, pairs, manifest = data("val200")
@@ -402,19 +408,32 @@ def validate(work, source, device):
     dropped = [scene for scene, keep in zip(ids, np.isfinite(base_ms) & ~np.isfinite(candidate_ms)) if keep]
     registry = export_panel(work / "val200", ids, results, [(probe.BASE, candidate)])
     paired = read_rows(work / "val200" / "paired_comparison.csv")
-    write_json(work / "acceptance.json", dict(acceptance(paired, not dropped), missing_candidate_ms_scenes=dropped))
+    coverage = not dropped
+    if fixed_e2_ms:
+        e2_scores = archived_scores(probe.ARCHIVE.parent, ids, E2)
+        e2_ms = np.asarray([row[0][ms] for row in e2_scores], dtype=float)
+        fixed = ms_screen_comparison({E2: e2_ms, probe.BASE: base_ms, candidate: candidate_ms}, ids, probe.BASE, candidate)
+        write_json(work / "fixed_e2_ms_ssim_coverage.json", fixed)
+        stats = fixed["stats"]
+        ci_low, ci_high = stats["ci95"] or (None, None)
+        row = next(row for row in paired if row["metric"] == "MS_SSIM")
+        row.update(common_count=stats["count"], control_mean=stats["baseline"], candidate_mean=stats["candidate"],
+                   candidate_minus_control=stats["delta"], ci_low=ci_low, ci_high=ci_high)
+        dropped, coverage = fixed["candidate_newly_nonfinite_ids"], fixed["eligible"]
+    write_json(work / "acceptance.json", dict(acceptance(paired, coverage, absolute_targets=absolute_targets),
+                                             missing_candidate_ms_scenes=dropped, absolute_targets=absolute_targets))
     write_json(work / "registry_metrics.json", {"val200": registry})
-    write_json(work / "run_metadata.json", dict(common_metadata(device), scene_ids=ids, stage="val200",
+    write_json(work / "run_metadata.json", dict(common_metadata(device, sources), scene_ids=ids, stage="val200",
         checkpoints={probe.BASE: locked["checkpoints"][probe.BASE], candidate: train},
         baseline_raw_sha256=sha256_file(probe.ARCHIVE.parent / probe.BASE / "metrics.csv"),
         split_manifest=manifest.as_posix(), split_manifest_sha256=sha256_file(manifest)))
 
 
-def register(output, stage):
+def register(output, stage, *, experiment="GRADIENT-TOLERANCE"):
     meta = read_json(output / "run_metadata.json")
     tag = hashlib.sha256(output.as_posix().encode()).hexdigest()[:12].upper()
     metadata_path = (output / "run_metadata.json").as_posix()
-    prefix = f"QXS-E2-GRADIENT-TOLERANCE-{tag}"
+    prefix = f"QXS-E2-{experiment}-{tag}"
     if stage == "train":
         config = meta["protocol"]["config"]
         register_many_safely([dict(id=prefix, comparable_group=prefix, method=meta["arm"], dataset="QXS-SAROPT",
