@@ -1091,6 +1091,70 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-R6`：`test_result/e2_mcrl_v1/val200_E2-BalRel/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 - `QXS-E2-MCRL-V1-SEED42-VAL200_E2-BALREL-E2-BalRel`：`test_result/e2_mcrl_v1/val200_E2-BalRel/registry_metrics.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-BalRel/epoch_001.pth`。
 
+## QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-LWPD-E2-E16 | LWPD-E2-E16 | diagnostic_fixed_subset | val@0 | 200 | upper_fraction=0.1668, lower_fraction=0.0693, upper_mean_excess=0.0035, lower_mean_excess=0.0004, near_upper_fraction=0.2003, output_mean=0.3718, output_sd=0.2077, output_saturation=0.0004, valid_fraction=0.9997 |
+| QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-E2-FT | E2-FT | diagnostic_fixed_subset | val@0 | 200 | upper_fraction=0.2540, lower_fraction=0.0319, upper_mean_excess=0.0048, lower_mean_excess=0.0003, near_upper_fraction=0.1889, output_mean=0.3763, output_sd=0.2097, output_saturation=0.0005, valid_fraction=0.9997 |
+| QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-E2-FT-R2 | E2-FT-R2 | diagnostic_fixed_subset | val@0 | 200 | upper_fraction=0.2392, lower_fraction=0.0392, upper_mean_excess=0.0045, lower_mean_excess=0.0003, near_upper_fraction=0.2104, output_mean=0.3770, output_sd=0.2088, output_saturation=0.0005, valid_fraction=0.9997 |
+| QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-V1-Rel-R1 | V1-Rel-R1 | diagnostic_fixed_subset | val@0 | 200 | upper_fraction=0.1958, lower_fraction=0.0789, upper_mean_excess=0.0044, lower_mean_excess=0.0005, near_upper_fraction=0.2096, output_mean=0.3742, output_sd=0.2116, output_saturation=0.0007, valid_fraction=0.9997 |
+| QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-V1-Rel-R2 | V1-Rel-R2 | diagnostic_fixed_subset | val@0 | 200 | upper_fraction=0.1301, lower_fraction=0.1838, upper_mean_excess=0.0038, lower_mean_excess=0.0014, near_upper_fraction=0.1710, output_mean=0.3699, output_sd=0.2122, output_saturation=0.0007, valid_fraction=0.9997 |
+
+来源：
+
+- `QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-LWPD-E2-E16`：`test_result/e2_mcrl_v2/p0_diagnostics/summary.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-E2-FT`：`test_result/e2_mcrl_v2/p0_diagnostics/summary.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-E2-FT-R2`：`test_result/e2_mcrl_v2/p0_diagnostics/summary.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-FT/round_002/epoch_002.pth`。
+- `QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-V1-Rel-R1`：`test_result/e2_mcrl_v2/p0_diagnostics/summary.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-Rel/epoch_001.pth`。
+- `QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-V1-Rel-R2`：`test_result/e2_mcrl_v2/p0_diagnostics/summary.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-Rel/round_002/epoch_002.pth`。
+
+## QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-H
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-H | V2-H | training_complete | train@0 | 8000 | L_total=0.7722, L_I=0.1030, L_G=0.0662, L_rel_v1=0.1899, L_sat=0.0363, L_direct=0.2034, L_sat_regional=0.0467, L_sat_global=0.0260, L_direct_regional=0.2026, L_direct_global=0.2043, samples=8000.0000, updates=1000.0000, cumulative_updates=1000.0000 |
+
+来源：
+
+- `QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-H`：`models/e2_mcrl_v2/seed42/V2-H/run_metadata.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-HD
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-HD | V2-HD | training_complete | train@0 | 8000 | L_total=0.9313, L_I=0.1051, L_G=0.0667, L_rel_v1=0.1678, L_sat=0.0277, L_direct=0.1908, L_sat_regional=0.0358, L_sat_global=0.0196, L_direct_regional=0.1927, L_direct_global=0.1889, samples=8000.0000, updates=1000.0000, cumulative_updates=1000.0000 |
+
+来源：
+
+- `QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-HD`：`models/e2_mcrl_v2/seed42/V2-HD/run_metadata.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-HD/epoch_001.pth`。
+
+## QXS-E2-MCRL-V2-SEED42-VAL200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-MCRL-V2-SEED42-VAL200-LWPD-E2-E16 | LWPD-E2-E16 | development_validation | val@0 | 200 | 0.7463 | 0.8248 | 0.0183 | 0.5308 | 0.5814 | 0.4167 |
+| QXS-E2-MCRL-V2-SEED42-VAL200-E2-FT | E2-FT | development_validation | val@0 | 200 | 0.7432 | 0.8253 | 0.0309 | 0.5302 | 0.5802 | 0.4177 |
+| QXS-E2-MCRL-V2-SEED42-VAL200-E2-G50 | E2-G50 | development_validation | val@0 | 200 | 0.7292 | 0.8249 | 0.0320 | 0.5288 | 0.5797 | 0.4136 |
+| QXS-E2-MCRL-V2-SEED42-VAL200-E2-G20 | E2-G20 | development_validation | val@0 | 200 | 0.6531 | 0.8220 | 0.0271 | 0.5196 | 0.5824 | 0.3764 |
+| QXS-E2-MCRL-V2-SEED42-VAL200-R6 | R6 | development_validation | val@0 | 200 | 0.6520 | 0.8228 | 0.0072 | 0.5371 | 0.5947 | 0.3867 |
+| QXS-E2-MCRL-V2-SEED42-VAL200-V1-Rel-R1 | V1-Rel-R1 | development_validation | val@0 | 200 | 0.7511 | 0.8234 | 0.0242 | 0.5313 | 0.5865 | 0.4146 |
+| QXS-E2-MCRL-V2-SEED42-VAL200-V1-Rel-R2 | V1-Rel-R2 | development_validation | val@0 | 200 | 0.7556 | 0.8232 | 0.0287 | 0.5312 | 0.5868 | 0.4145 |
+| QXS-E2-MCRL-V2-SEED42-VAL200-V2-H | V2-H | development_validation | val@0 | 200 | 0.7548 | 0.8239 | 0.0287 | 0.5310 | 0.5838 | 0.4163 |
+| QXS-E2-MCRL-V2-SEED42-VAL200-V2-HD | V2-HD | development_validation | val@0 | 200 | 0.7355 | 0.8245 | 0.0242 | 0.5302 | 0.5892 | 0.4097 |
+
+来源：
+
+- `QXS-E2-MCRL-V2-SEED42-VAL200-LWPD-E2-E16`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-MCRL-V2-SEED42-VAL200-E2-FT`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth`。
+- `QXS-E2-MCRL-V2-SEED42-VAL200-E2-G50`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
+- `QXS-E2-MCRL-V2-SEED42-VAL200-E2-G20`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
+- `QXS-E2-MCRL-V2-SEED42-VAL200-R6`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-MCRL-V2-SEED42-VAL200-V1-Rel-R1`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-Rel/epoch_001.pth`。
+- `QXS-E2-MCRL-V2-SEED42-VAL200-V1-Rel-R2`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v1/seed42/E2-Rel/round_002/epoch_002.pth`。
+- `QXS-E2-MCRL-V2-SEED42-VAL200-V2-H`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-MCRL-V2-SEED42-VAL200-V2-HD`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-HD/epoch_001.pth`。
+
 ## QXS-E2-MRCF-V11-SEED42-SMOKE
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

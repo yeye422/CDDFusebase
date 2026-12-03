@@ -443,6 +443,18 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_mcrl_v1/epoch_002/val200/E2-Rel` | `QXS-E2-MCRL-V1-SEED42-EPOCH_002-VAL200-E2-Rel`：E2-Rel | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-EPOCH_002-VAL200 |
 | `test_result/e2_mcrl_v1/epoch_002/val200/E2-G50@E002` | `QXS-E2-MCRL-V1-SEED42-EPOCH_002-VAL200-E2-G50@E002`：E2-G50@E002 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-EPOCH_002-VAL200 |
 | `test_result/e2_mcrl_v1/epoch_002/val200/E2-BalRel` | `QXS-E2-MCRL-V1-SEED42-EPOCH_002-VAL200-E2-BalRel`：E2-BalRel | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V1-SEED42-EPOCH_002-VAL200 |
+| `test_result/e2_mcrl_v2/p0_diagnostics` | `QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-LWPD-E2-E16`：LWPD-E2-E16<br>`QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-E2-FT`：E2-FT<br>`QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-E2-FT-R2`：E2-FT-R2<br>`QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-V1-Rel-R1`：V1-Rel-R1<br>`QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-V1-Rel-R2`：V1-Rel-R2 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS |
+| `models/e2_mcrl_v2/seed42/V2-H` | `QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-H`：V2-H | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-H |
+| `models/e2_mcrl_v2/seed42/V2-HD` | `QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-HD`：V2-HD | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-HD |
+| `test_result/e2_mcrl_v2/val200/LWPD-E2-E16` | `QXS-E2-MCRL-V2-SEED42-VAL200-LWPD-E2-E16`：LWPD-E2-E16 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
+| `test_result/e2_mcrl_v2/val200/E2-FT` | `QXS-E2-MCRL-V2-SEED42-VAL200-E2-FT`：E2-FT | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
+| `test_result/e2_mcrl_v2/val200/E2-G50` | `QXS-E2-MCRL-V2-SEED42-VAL200-E2-G50`：E2-G50 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
+| `test_result/e2_mcrl_v2/val200/E2-G20` | `QXS-E2-MCRL-V2-SEED42-VAL200-E2-G20`：E2-G20 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
+| `test_result/e2_mcrl_v2/val200/R6` | `QXS-E2-MCRL-V2-SEED42-VAL200-R6`：R6 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
+| `test_result/e2_mcrl_v2/val200/V1-Rel-R1` | `QXS-E2-MCRL-V2-SEED42-VAL200-V1-Rel-R1`：V1-Rel-R1 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
+| `test_result/e2_mcrl_v2/val200/V1-Rel-R2` | `QXS-E2-MCRL-V2-SEED42-VAL200-V1-Rel-R2`：V1-Rel-R2 | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
+| `test_result/e2_mcrl_v2/val200/V2-H` | `QXS-E2-MCRL-V2-SEED42-VAL200-V2-H`：V2-H | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
+| `test_result/e2_mcrl_v2/val200/V2-HD` | `QXS-E2-MCRL-V2-SEED42-VAL200-V2-HD`：V2-HD | development_validation | QXS-SAROPT / val@0 | 200 | QXS-E2-MCRL-V2-SEED42-VAL200 |
 
 ## 当前 SPD 主线目录
 

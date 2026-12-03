@@ -1,0 +1,9 @@
+{
+  "hinge_activation.csv": "3706fdfee215924cee005241cd6d98b701ca291d8ea9d6a551b686841c4aab7e",
+  "joint_relation_statistics.csv": "0290f038f9e5e9fa3b674a7cb37219caf99fa49322ac1954e299c66343d35efa",
+  "projection_gain.csv": "fa88035ab420874beca6af4e1c4313869a420331373051d23dc5f26066b3f019",
+  "radiometric_envelope.csv": "00046e37699f54ca2c71bcb620285c82d1a7245048af8e86e0fc64b74b486336",
+  "residual_amplitude.csv": "55841edc64ceaa86deca8bf81051e865ba19834e0f2f3a4afb60716b21eb29dc",
+  "run_metadata.json": "92bac82f6d36f212c2d14ffe1e394da5ba7caa33e5025a5fedbe7481d2134394",
+  "summary.json": "1522d7b7d3b7231ba43d697faf7b5efcfe9fcc195e1dc862b340e0c0798c0ecc"
+}

@@ -37671,6 +37671,1508 @@
           ]
         }
       }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-LWPD-E2-E16",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS",
+      "dataset": "QXS-SAROPT",
+      "method": "LWPD-E2-E16",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v2/p0_diagnostics",
+      "metadata_path": "test_result/e2_mcrl_v2/p0_diagnostics/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/p0_diagnostics/radiometric_envelope.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metric_profile": "mcrl_v2_projection_diagnostics",
+      "output_policy": "fp32_raw",
+      "metrics": {
+        "upper_fraction": 0.16678154741413892,
+        "lower_fraction": 0.0692835547379218,
+        "upper_mean_excess": 0.0035041905796788344,
+        "lower_mean_excess": 0.0004354482895438849,
+        "near_upper_fraction": 0.2003258303552866,
+        "output_mean": 0.3717589867860079,
+        "output_sd": 0.20773396985748271,
+        "output_saturation": 0.0003997039794921875,
+        "valid_fraction": 0.9996926879882813
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/p0_diagnostics/summary.json",
+        "paths": {
+          "upper_fraction": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "upper_fraction"
+          ],
+          "lower_fraction": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "lower_fraction"
+          ],
+          "upper_mean_excess": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "upper_mean_excess"
+          ],
+          "lower_mean_excess": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "lower_mean_excess"
+          ],
+          "near_upper_fraction": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "near_upper_fraction"
+          ],
+          "output_mean": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "output_mean"
+          ],
+          "output_sd": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "output_sd"
+          ],
+          "output_saturation": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "output_saturation"
+          ],
+          "valid_fraction": [
+            "radiometric_envelope",
+            "LWPD-E2-E16",
+            "valid_fraction"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-E2-FT",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS",
+      "dataset": "QXS-SAROPT",
+      "method": "E2-FT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v2/p0_diagnostics",
+      "metadata_path": "test_result/e2_mcrl_v2/p0_diagnostics/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/p0_diagnostics/radiometric_envelope.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth",
+      "checkpoint_sha256": "7b9e25813766d90b2f1934c776eb06c7f3f6c80c7fb6b9ff1fc2f98ea82a591c",
+      "training_metadata": "models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/run_metadata.json",
+      "training_metadata_sha256": "b56780cacf018437ac401dba64ea956befa16a4fe1a9ed928a9f8d072efb70af",
+      "metric_profile": "mcrl_v2_projection_diagnostics",
+      "output_policy": "fp32_raw",
+      "metrics": {
+        "upper_fraction": 0.2539672620408237,
+        "lower_fraction": 0.03191978356800974,
+        "upper_mean_excess": 0.004795415612024953,
+        "lower_mean_excess": 0.000256608302666379,
+        "near_upper_fraction": 0.18893044095952063,
+        "output_mean": 0.37630171068012713,
+        "output_sd": 0.20971846806364586,
+        "output_saturation": 0.000498046875,
+        "valid_fraction": 0.9996926879882813
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/p0_diagnostics/summary.json",
+        "paths": {
+          "upper_fraction": [
+            "radiometric_envelope",
+            "E2-FT",
+            "upper_fraction"
+          ],
+          "lower_fraction": [
+            "radiometric_envelope",
+            "E2-FT",
+            "lower_fraction"
+          ],
+          "upper_mean_excess": [
+            "radiometric_envelope",
+            "E2-FT",
+            "upper_mean_excess"
+          ],
+          "lower_mean_excess": [
+            "radiometric_envelope",
+            "E2-FT",
+            "lower_mean_excess"
+          ],
+          "near_upper_fraction": [
+            "radiometric_envelope",
+            "E2-FT",
+            "near_upper_fraction"
+          ],
+          "output_mean": [
+            "radiometric_envelope",
+            "E2-FT",
+            "output_mean"
+          ],
+          "output_sd": [
+            "radiometric_envelope",
+            "E2-FT",
+            "output_sd"
+          ],
+          "output_saturation": [
+            "radiometric_envelope",
+            "E2-FT",
+            "output_saturation"
+          ],
+          "valid_fraction": [
+            "radiometric_envelope",
+            "E2-FT",
+            "valid_fraction"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-E2-FT-R2",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS",
+      "dataset": "QXS-SAROPT",
+      "method": "E2-FT-R2",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v2/p0_diagnostics",
+      "metadata_path": "test_result/e2_mcrl_v2/p0_diagnostics/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/p0_diagnostics/radiometric_envelope.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v1/seed42/E2-FT/round_002/epoch_002.pth",
+      "checkpoint_sha256": "671c39803b46eac3287d1cd7432dd47be8fcb35008b263baf6a12f5620bb4077",
+      "training_metadata": "models/e2_mcrl_v1/seed42/E2-FT/round_002/run_metadata.json",
+      "training_metadata_sha256": "ec01bf8469841feb96b21a7a735b73707a3accb3e14b6e233c405b45d8f41dd2",
+      "metric_profile": "mcrl_v2_projection_diagnostics",
+      "output_policy": "fp32_raw",
+      "metrics": {
+        "upper_fraction": 0.23919344436377288,
+        "lower_fraction": 0.03917308768839575,
+        "upper_mean_excess": 0.004452231300674612,
+        "lower_mean_excess": 0.00029601497314097003,
+        "near_upper_fraction": 0.21043644567485897,
+        "output_mean": 0.37704063579440117,
+        "output_sd": 0.20879840049241438,
+        "output_saturation": 0.0005187225341796875,
+        "valid_fraction": 0.9996926879882813
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/p0_diagnostics/summary.json",
+        "paths": {
+          "upper_fraction": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "upper_fraction"
+          ],
+          "lower_fraction": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "lower_fraction"
+          ],
+          "upper_mean_excess": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "upper_mean_excess"
+          ],
+          "lower_mean_excess": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "lower_mean_excess"
+          ],
+          "near_upper_fraction": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "near_upper_fraction"
+          ],
+          "output_mean": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "output_mean"
+          ],
+          "output_sd": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "output_sd"
+          ],
+          "output_saturation": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "output_saturation"
+          ],
+          "valid_fraction": [
+            "radiometric_envelope",
+            "E2-FT-R2",
+            "valid_fraction"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-V1-Rel-R1",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS",
+      "dataset": "QXS-SAROPT",
+      "method": "V1-Rel-R1",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v2/p0_diagnostics",
+      "metadata_path": "test_result/e2_mcrl_v2/p0_diagnostics/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/p0_diagnostics/radiometric_envelope.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v1/seed42/E2-Rel/epoch_001.pth",
+      "checkpoint_sha256": "ac452ea11ecaa7b0999ec51b928c8499956b53a13386f6b3d63c42db7730e05b",
+      "training_metadata": "models/e2_mcrl_v1/seed42/E2-Rel/run_metadata.json",
+      "training_metadata_sha256": "a0278b9ee0f46e398abc3f7499835323de557dc313fe8a4f750ad2f68ad20645",
+      "metric_profile": "mcrl_v2_projection_diagnostics",
+      "output_policy": "fp32_raw",
+      "metrics": {
+        "upper_fraction": 0.19582537231966854,
+        "lower_fraction": 0.07888705826713703,
+        "upper_mean_excess": 0.004423272734420607,
+        "lower_mean_excess": 0.0004898218214337646,
+        "near_upper_fraction": 0.20957939628046007,
+        "output_mean": 0.374223672747612,
+        "output_sd": 0.2115595806384276,
+        "output_saturation": 0.0006812286376953125,
+        "valid_fraction": 0.9996926879882813
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/p0_diagnostics/summary.json",
+        "paths": {
+          "upper_fraction": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "upper_fraction"
+          ],
+          "lower_fraction": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "lower_fraction"
+          ],
+          "upper_mean_excess": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "upper_mean_excess"
+          ],
+          "lower_mean_excess": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "lower_mean_excess"
+          ],
+          "near_upper_fraction": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "near_upper_fraction"
+          ],
+          "output_mean": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "output_mean"
+          ],
+          "output_sd": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "output_sd"
+          ],
+          "output_saturation": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "output_saturation"
+          ],
+          "valid_fraction": [
+            "radiometric_envelope",
+            "V1-Rel-R1",
+            "valid_fraction"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS-V1-Rel-R2",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-P0-DIAGNOSTICS",
+      "dataset": "QXS-SAROPT",
+      "method": "V1-Rel-R2",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v2/p0_diagnostics",
+      "metadata_path": "test_result/e2_mcrl_v2/p0_diagnostics/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/p0_diagnostics/radiometric_envelope.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v1/seed42/E2-Rel/round_002/epoch_002.pth",
+      "checkpoint_sha256": "0e0dbdcee5dc8a2c065902b4d03cc57e47211b908c2fd56dfc88724ab89039b8",
+      "training_metadata": "models/e2_mcrl_v1/seed42/E2-Rel/round_002/run_metadata.json",
+      "training_metadata_sha256": "dfd8002b99d3f0749b1fdbc1eaa5ec3449a304ecf4c71125b2718134a19879ff",
+      "metric_profile": "mcrl_v2_projection_diagnostics",
+      "output_policy": "fp32_raw",
+      "metrics": {
+        "upper_fraction": 0.13007647207006812,
+        "lower_fraction": 0.18375961876823566,
+        "upper_mean_excess": 0.0037673126553909243,
+        "lower_mean_excess": 0.0014333150300872434,
+        "near_upper_fraction": 0.17101625625044106,
+        "output_mean": 0.3699461005628109,
+        "output_sd": 0.21220861211304587,
+        "output_saturation": 0.000720977783203125,
+        "valid_fraction": 0.9996926879882813
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/p0_diagnostics/summary.json",
+        "paths": {
+          "upper_fraction": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "upper_fraction"
+          ],
+          "lower_fraction": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "lower_fraction"
+          ],
+          "upper_mean_excess": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "upper_mean_excess"
+          ],
+          "lower_mean_excess": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "lower_mean_excess"
+          ],
+          "near_upper_fraction": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "near_upper_fraction"
+          ],
+          "output_mean": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "output_mean"
+          ],
+          "output_sd": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "output_sd"
+          ],
+          "output_saturation": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "output_saturation"
+          ],
+          "valid_fraction": [
+            "radiometric_envelope",
+            "V1-Rel-R2",
+            "valid_fraction"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-H",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-H",
+      "dataset": "QXS-SAROPT",
+      "method": "V2-H",
+      "split": "train",
+      "offset": 0,
+      "sample_count": 8000,
+      "task": "training",
+      "status": "training_complete",
+      "result_dir": "models/e2_mcrl_v2/seed42/V2-H",
+      "metadata_path": "models/e2_mcrl_v2/seed42/V2-H/run_metadata.json",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "parent_checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "parent_checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "training_loss",
+      "output_policy": "float_loss",
+      "metrics": {
+        "L_total": 0.7721822770424187,
+        "L_I": 0.10297794748307205,
+        "L_G": 0.0661620859829709,
+        "L_rel_v1": 0.18994142424687743,
+        "L_sat": 0.03633526203463771,
+        "L_direct": 0.20342259968724102,
+        "L_sat_regional": 0.04667726135596604,
+        "L_sat_global": 0.025993262745911124,
+        "L_direct_regional": 0.20258311019465328,
+        "L_direct_global": 0.2042620890288963,
+        "samples": 8000,
+        "updates": 1000,
+        "cumulative_updates": 1000
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "models/e2_mcrl_v2/seed42/V2-H/run_metadata.json",
+        "paths": {
+          "L_total": [
+            "metrics",
+            "L_total"
+          ],
+          "L_I": [
+            "metrics",
+            "L_I"
+          ],
+          "L_G": [
+            "metrics",
+            "L_G"
+          ],
+          "L_rel_v1": [
+            "metrics",
+            "L_rel_v1"
+          ],
+          "L_sat": [
+            "metrics",
+            "L_sat"
+          ],
+          "L_direct": [
+            "metrics",
+            "L_direct"
+          ],
+          "L_sat_regional": [
+            "metrics",
+            "L_sat_regional"
+          ],
+          "L_sat_global": [
+            "metrics",
+            "L_sat_global"
+          ],
+          "L_direct_regional": [
+            "metrics",
+            "L_direct_regional"
+          ],
+          "L_direct_global": [
+            "metrics",
+            "L_direct_global"
+          ],
+          "samples": [
+            "metrics",
+            "samples"
+          ],
+          "updates": [
+            "metrics",
+            "updates"
+          ],
+          "cumulative_updates": [
+            "metrics",
+            "cumulative_updates"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-HD",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-TRAIN-E001-V2-HD",
+      "dataset": "QXS-SAROPT",
+      "method": "V2-HD",
+      "split": "train",
+      "offset": 0,
+      "sample_count": 8000,
+      "task": "training",
+      "status": "training_complete",
+      "result_dir": "models/e2_mcrl_v2/seed42/V2-HD",
+      "metadata_path": "models/e2_mcrl_v2/seed42/V2-HD/run_metadata.json",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-HD/epoch_001.pth",
+      "checkpoint_sha256": "19863dc5d62c5e63e66319dee3c632cbeb04099c749d4874ae3d6106a9d79bff",
+      "parent_checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "parent_checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+      "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+      "metric_profile": "training_loss",
+      "output_policy": "float_loss",
+      "metrics": {
+        "L_total": 0.9313122439533472,
+        "L_I": 0.10514923790935427,
+        "L_G": 0.06666938158217818,
+        "L_rel_v1": 0.16778988627530633,
+        "L_sat": 0.027694198841637898,
+        "L_direct": 0.19076739785424435,
+        "L_sat_regional": 0.035776671059970795,
+        "L_sat_global": 0.01961172662153902,
+        "L_direct_regional": 0.19267689595138654,
+        "L_direct_global": 0.18885789972671319,
+        "samples": 8000,
+        "updates": 1000,
+        "cumulative_updates": 1000
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "models/e2_mcrl_v2/seed42/V2-HD/run_metadata.json",
+        "paths": {
+          "L_total": [
+            "metrics",
+            "L_total"
+          ],
+          "L_I": [
+            "metrics",
+            "L_I"
+          ],
+          "L_G": [
+            "metrics",
+            "L_G"
+          ],
+          "L_rel_v1": [
+            "metrics",
+            "L_rel_v1"
+          ],
+          "L_sat": [
+            "metrics",
+            "L_sat"
+          ],
+          "L_direct": [
+            "metrics",
+            "L_direct"
+          ],
+          "L_sat_regional": [
+            "metrics",
+            "L_sat_regional"
+          ],
+          "L_sat_global": [
+            "metrics",
+            "L_sat_global"
+          ],
+          "L_direct_regional": [
+            "metrics",
+            "L_direct_regional"
+          ],
+          "L_direct_global": [
+            "metrics",
+            "L_direct_global"
+          ],
+          "samples": [
+            "metrics",
+            "samples"
+          ],
+          "updates": [
+            "metrics",
+            "updates"
+          ],
+          "cumulative_updates": [
+            "metrics",
+            "cumulative_updates"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-LWPD-E2-E16",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "LWPD-E2-E16",
+      "result_dir": "test_result/e2_mcrl_v2/val200/LWPD-E2-E16",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/LWPD-E2-E16/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.304183763401508,
+        "MI": 4.757695659799106,
+        "FMI": 0.7462646944333323,
+        "PSNR": 13.860803319410316,
+        "Qabf": 0.8248225755122195,
+        "Nabf": 0.018259788823352097,
+        "AG": 18.634869594166336,
+        "SF": 44.329654881931944,
+        "SD": 52.9734254172285,
+        "CC": 0.5511106646724764,
+        "SCD": 1.2236513503848478,
+        "SSIM": 0.5308114341613482,
+        "MS_SSIM": 0.5813962989720215,
+        "VIF": 0.4166810876040903
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "LWPD-E2-E16",
+            "EN"
+          ],
+          "MI": [
+            "LWPD-E2-E16",
+            "MI"
+          ],
+          "FMI": [
+            "LWPD-E2-E16",
+            "FMI"
+          ],
+          "PSNR": [
+            "LWPD-E2-E16",
+            "PSNR"
+          ],
+          "Qabf": [
+            "LWPD-E2-E16",
+            "Qabf"
+          ],
+          "Nabf": [
+            "LWPD-E2-E16",
+            "Nabf"
+          ],
+          "AG": [
+            "LWPD-E2-E16",
+            "AG"
+          ],
+          "SF": [
+            "LWPD-E2-E16",
+            "SF"
+          ],
+          "SD": [
+            "LWPD-E2-E16",
+            "SD"
+          ],
+          "CC": [
+            "LWPD-E2-E16",
+            "CC"
+          ],
+          "SCD": [
+            "LWPD-E2-E16",
+            "SCD"
+          ],
+          "SSIM": [
+            "LWPD-E2-E16",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "LWPD-E2-E16",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "LWPD-E2-E16",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-E2-FT",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "E2-FT",
+      "result_dir": "test_result/e2_mcrl_v2/val200/E2-FT",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/E2-FT/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/epoch_001.pth",
+      "checkpoint_sha256": "7b9e25813766d90b2f1934c776eb06c7f3f6c80c7fb6b9ff1fc2f98ea82a591c",
+      "training_metadata": "models/lwpd_e2_gradient_weight_v1/seed42/E2-FT/run_metadata.json",
+      "training_metadata_sha256": "b56780cacf018437ac401dba64ea956befa16a4fe1a9ed928a9f8d072efb70af",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.310755743544687,
+        "MI": 4.8131628847988654,
+        "FMI": 0.743172252429775,
+        "PSNR": 13.798015173355697,
+        "Qabf": 0.825270114057381,
+        "Nabf": 0.030888699652956784,
+        "AG": 18.78577028015125,
+        "SF": 44.60650526768948,
+        "SD": 53.479965459314855,
+        "CC": 0.550380275606488,
+        "SCD": 1.2149186742350409,
+        "SSIM": 0.5301521522704411,
+        "MS_SSIM": 0.5802311584360362,
+        "VIF": 0.4177036566955692
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "E2-FT",
+            "EN"
+          ],
+          "MI": [
+            "E2-FT",
+            "MI"
+          ],
+          "FMI": [
+            "E2-FT",
+            "FMI"
+          ],
+          "PSNR": [
+            "E2-FT",
+            "PSNR"
+          ],
+          "Qabf": [
+            "E2-FT",
+            "Qabf"
+          ],
+          "Nabf": [
+            "E2-FT",
+            "Nabf"
+          ],
+          "AG": [
+            "E2-FT",
+            "AG"
+          ],
+          "SF": [
+            "E2-FT",
+            "SF"
+          ],
+          "SD": [
+            "E2-FT",
+            "SD"
+          ],
+          "CC": [
+            "E2-FT",
+            "CC"
+          ],
+          "SCD": [
+            "E2-FT",
+            "SCD"
+          ],
+          "SSIM": [
+            "E2-FT",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "E2-FT",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "E2-FT",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-E2-G50",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "E2-G50",
+      "result_dir": "test_result/e2_mcrl_v2/val200/E2-G50",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/E2-G50/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth",
+      "checkpoint_sha256": "0474ec1b32e86c840dfc40f6b00eb346b512149438cee5a3f02075076a17fb1f",
+      "training_metadata": "models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/run_metadata.json",
+      "training_metadata_sha256": "64ad984dcc54419f22ed85752791becdf8fdeab0adfb742fe58a28f27868e69b",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.302527745261659,
+        "MI": 4.610212425086542,
+        "FMI": 0.7291840799539301,
+        "PSNR": 13.767512313952388,
+        "Qabf": 0.8248868765449032,
+        "Nabf": 0.03200195855911537,
+        "AG": 18.799132839106868,
+        "SF": 44.745976311718685,
+        "SD": 53.26044291112007,
+        "CC": 0.5505819548221345,
+        "SCD": 1.2382724980079527,
+        "SSIM": 0.5287760255639212,
+        "MS_SSIM": 0.5796603620271551,
+        "VIF": 0.413593174564579
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "E2-G50",
+            "EN"
+          ],
+          "MI": [
+            "E2-G50",
+            "MI"
+          ],
+          "FMI": [
+            "E2-G50",
+            "FMI"
+          ],
+          "PSNR": [
+            "E2-G50",
+            "PSNR"
+          ],
+          "Qabf": [
+            "E2-G50",
+            "Qabf"
+          ],
+          "Nabf": [
+            "E2-G50",
+            "Nabf"
+          ],
+          "AG": [
+            "E2-G50",
+            "AG"
+          ],
+          "SF": [
+            "E2-G50",
+            "SF"
+          ],
+          "SD": [
+            "E2-G50",
+            "SD"
+          ],
+          "CC": [
+            "E2-G50",
+            "CC"
+          ],
+          "SCD": [
+            "E2-G50",
+            "SCD"
+          ],
+          "SSIM": [
+            "E2-G50",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "E2-G50",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "E2-G50",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-E2-G20",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "E2-G20",
+      "result_dir": "test_result/e2_mcrl_v2/val200/E2-G20",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/E2-G20/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth",
+      "checkpoint_sha256": "90d1ee90c795f73151f26e6b4134783c78be14ba417fc27a135f5bfb66cf4a54",
+      "training_metadata": "models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/run_metadata.json",
+      "training_metadata_sha256": "104c1702211e35179980cd2c327056f51f8b789a4b5d26ebbb23f4d77448fa01",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.27387823923626,
+        "MI": 3.8277437175238034,
+        "FMI": 0.6530553353459091,
+        "PSNR": 13.853484722557363,
+        "Qabf": 0.8219561108898844,
+        "Nabf": 0.027071931099678998,
+        "AG": 18.625651877920443,
+        "SF": 44.500479167811356,
+        "SD": 51.3659022531807,
+        "CC": 0.5631336753234958,
+        "SCD": 1.325140941147544,
+        "SSIM": 0.5196177055502407,
+        "MS_SSIM": 0.582367894876467,
+        "VIF": 0.37638208770339304
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "E2-G20",
+            "EN"
+          ],
+          "MI": [
+            "E2-G20",
+            "MI"
+          ],
+          "FMI": [
+            "E2-G20",
+            "FMI"
+          ],
+          "PSNR": [
+            "E2-G20",
+            "PSNR"
+          ],
+          "Qabf": [
+            "E2-G20",
+            "Qabf"
+          ],
+          "Nabf": [
+            "E2-G20",
+            "Nabf"
+          ],
+          "AG": [
+            "E2-G20",
+            "AG"
+          ],
+          "SF": [
+            "E2-G20",
+            "SF"
+          ],
+          "SD": [
+            "E2-G20",
+            "SD"
+          ],
+          "CC": [
+            "E2-G20",
+            "CC"
+          ],
+          "SCD": [
+            "E2-G20",
+            "SCD"
+          ],
+          "SSIM": [
+            "E2-G20",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "E2-G20",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "E2-G20",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-R6",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "R6",
+      "result_dir": "test_result/e2_mcrl_v2/val200/R6",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/R6/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+      "checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.252126355171388,
+        "MI": 3.9349052324747773,
+        "FMI": 0.6520224431394999,
+        "PSNR": 14.445744405720223,
+        "Qabf": 0.8227815872947677,
+        "Nabf": 0.00720776377740159,
+        "AG": 17.019524621947472,
+        "SF": 40.4826397585198,
+        "SD": 48.948120637669646,
+        "CC": 0.5685857853959253,
+        "SCD": 1.380876341895759,
+        "SSIM": 0.5370699776637017,
+        "MS_SSIM": 0.5947017163397812,
+        "VIF": 0.3867357560736979
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "R6",
+            "EN"
+          ],
+          "MI": [
+            "R6",
+            "MI"
+          ],
+          "FMI": [
+            "R6",
+            "FMI"
+          ],
+          "PSNR": [
+            "R6",
+            "PSNR"
+          ],
+          "Qabf": [
+            "R6",
+            "Qabf"
+          ],
+          "Nabf": [
+            "R6",
+            "Nabf"
+          ],
+          "AG": [
+            "R6",
+            "AG"
+          ],
+          "SF": [
+            "R6",
+            "SF"
+          ],
+          "SD": [
+            "R6",
+            "SD"
+          ],
+          "CC": [
+            "R6",
+            "CC"
+          ],
+          "SCD": [
+            "R6",
+            "SCD"
+          ],
+          "SSIM": [
+            "R6",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "R6",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "R6",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-V1-Rel-R1",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "V1-Rel-R1",
+      "result_dir": "test_result/e2_mcrl_v2/val200/V1-Rel-R1",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/V1-Rel-R1/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v1/seed42/E2-Rel/epoch_001.pth",
+      "checkpoint_sha256": "ac452ea11ecaa7b0999ec51b928c8499956b53a13386f6b3d63c42db7730e05b",
+      "training_metadata": "models/e2_mcrl_v1/seed42/E2-Rel/run_metadata.json",
+      "training_metadata_sha256": "a0278b9ee0f46e398abc3f7499835323de557dc313fe8a4f750ad2f68ad20645",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.324045283559965,
+        "MI": 4.490549767748057,
+        "FMI": 0.7510993190384856,
+        "PSNR": 13.786437757747658,
+        "Qabf": 0.8234128498943502,
+        "Nabf": 0.02421096754450556,
+        "AG": 18.68884558857751,
+        "SF": 44.41411776741754,
+        "SD": 53.950037250347826,
+        "CC": 0.5600728968269292,
+        "SCD": 1.6022005076000583,
+        "SSIM": 0.5312726582966362,
+        "MS_SSIM": 0.5864524279578623,
+        "VIF": 0.41461986842520887
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "V1-Rel-R1",
+            "EN"
+          ],
+          "MI": [
+            "V1-Rel-R1",
+            "MI"
+          ],
+          "FMI": [
+            "V1-Rel-R1",
+            "FMI"
+          ],
+          "PSNR": [
+            "V1-Rel-R1",
+            "PSNR"
+          ],
+          "Qabf": [
+            "V1-Rel-R1",
+            "Qabf"
+          ],
+          "Nabf": [
+            "V1-Rel-R1",
+            "Nabf"
+          ],
+          "AG": [
+            "V1-Rel-R1",
+            "AG"
+          ],
+          "SF": [
+            "V1-Rel-R1",
+            "SF"
+          ],
+          "SD": [
+            "V1-Rel-R1",
+            "SD"
+          ],
+          "CC": [
+            "V1-Rel-R1",
+            "CC"
+          ],
+          "SCD": [
+            "V1-Rel-R1",
+            "SCD"
+          ],
+          "SSIM": [
+            "V1-Rel-R1",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "V1-Rel-R1",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "V1-Rel-R1",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-V1-Rel-R2",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "V1-Rel-R2",
+      "result_dir": "test_result/e2_mcrl_v2/val200/V1-Rel-R2",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/V1-Rel-R2/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v1/seed42/E2-Rel/round_002/epoch_002.pth",
+      "checkpoint_sha256": "0e0dbdcee5dc8a2c065902b4d03cc57e47211b908c2fd56dfc88724ab89039b8",
+      "training_metadata": "models/e2_mcrl_v1/seed42/E2-Rel/round_002/run_metadata.json",
+      "training_metadata_sha256": "dfd8002b99d3f0749b1fdbc1eaa5ec3449a304ecf4c71125b2718134a19879ff",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.3358214558926145,
+        "MI": 4.457172444055278,
+        "FMI": 0.7555870921552219,
+        "PSNR": 13.77080251769929,
+        "Qabf": 0.8231857034413785,
+        "Nabf": 0.028670256750220044,
+        "AG": 18.754615935083333,
+        "SF": 44.6225022449631,
+        "SD": 54.11498979337074,
+        "CC": 0.5608692696113233,
+        "SCD": 1.6394377904194437,
+        "SSIM": 0.5311809745526134,
+        "MS_SSIM": 0.5868132781685776,
+        "VIF": 0.41448633874366725
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "V1-Rel-R2",
+            "EN"
+          ],
+          "MI": [
+            "V1-Rel-R2",
+            "MI"
+          ],
+          "FMI": [
+            "V1-Rel-R2",
+            "FMI"
+          ],
+          "PSNR": [
+            "V1-Rel-R2",
+            "PSNR"
+          ],
+          "Qabf": [
+            "V1-Rel-R2",
+            "Qabf"
+          ],
+          "Nabf": [
+            "V1-Rel-R2",
+            "Nabf"
+          ],
+          "AG": [
+            "V1-Rel-R2",
+            "AG"
+          ],
+          "SF": [
+            "V1-Rel-R2",
+            "SF"
+          ],
+          "SD": [
+            "V1-Rel-R2",
+            "SD"
+          ],
+          "CC": [
+            "V1-Rel-R2",
+            "CC"
+          ],
+          "SCD": [
+            "V1-Rel-R2",
+            "SCD"
+          ],
+          "SSIM": [
+            "V1-Rel-R2",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "V1-Rel-R2",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "V1-Rel-R2",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-V2-H",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "V2-H",
+      "result_dir": "test_result/e2_mcrl_v2/val200/V2-H",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/V2-H/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "training_metadata": "models/e2_mcrl_v2/seed42/V2-H/run_metadata.json",
+      "training_metadata_sha256": "5396c4ebe41beaa042490382d1ed1a26441c1a0e2cb33f20794f2ab1dc2723ba",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.322795523294237,
+        "MI": 4.579566753917494,
+        "FMI": 0.7548396188399715,
+        "PSNR": 13.751789551793985,
+        "Qabf": 0.8238668613787773,
+        "Nabf": 0.02865786338293925,
+        "AG": 18.76608567312112,
+        "SF": 44.630456138471125,
+        "SD": 53.983854666540786,
+        "CC": 0.5567942503264739,
+        "SCD": 1.538832752187846,
+        "SSIM": 0.5309988906172388,
+        "MS_SSIM": 0.5838206284079327,
+        "VIF": 0.4163156358499265
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "V2-H",
+            "EN"
+          ],
+          "MI": [
+            "V2-H",
+            "MI"
+          ],
+          "FMI": [
+            "V2-H",
+            "FMI"
+          ],
+          "PSNR": [
+            "V2-H",
+            "PSNR"
+          ],
+          "Qabf": [
+            "V2-H",
+            "Qabf"
+          ],
+          "Nabf": [
+            "V2-H",
+            "Nabf"
+          ],
+          "AG": [
+            "V2-H",
+            "AG"
+          ],
+          "SF": [
+            "V2-H",
+            "SF"
+          ],
+          "SD": [
+            "V2-H",
+            "SD"
+          ],
+          "CC": [
+            "V2-H",
+            "CC"
+          ],
+          "SCD": [
+            "V2-H",
+            "SCD"
+          ],
+          "SSIM": [
+            "V2-H",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "V2-H",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "V2-H",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V2-SEED42-VAL200-V2-HD",
+      "comparable_group": "QXS-E2-MCRL-V2-SEED42-VAL200",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "development_validation",
+      "method": "V2-HD",
+      "result_dir": "test_result/e2_mcrl_v2/val200/V2-HD",
+      "metadata_path": "test_result/e2_mcrl_v2/val200/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v2/val200/V2-HD/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-HD/epoch_001.pth",
+      "checkpoint_sha256": "19863dc5d62c5e63e66319dee3c632cbeb04099c749d4874ae3d6106a9d79bff",
+      "training_metadata": "models/e2_mcrl_v2/seed42/V2-HD/run_metadata.json",
+      "training_metadata_sha256": "f5868af9ee064c14f0e9dbe6ebd7355f8feaf7fce147866d4dafbb0d06c5c306",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.32222560190088,
+        "MI": 4.28062960750598,
+        "FMI": 0.735455022474504,
+        "PSNR": 13.857233912765661,
+        "Qabf": 0.8244778299388824,
+        "Nabf": 0.02420369413284884,
+        "AG": 18.709754321197103,
+        "SF": 44.502986784322914,
+        "SD": 53.47622545257977,
+        "CC": 0.5647700835583978,
+        "SCD": 1.6068557158357597,
+        "SSIM": 0.5302291366530375,
+        "MS_SSIM": 0.5891963240608583,
+        "VIF": 0.4097099194546111
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v2/val200/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "V2-HD",
+            "EN"
+          ],
+          "MI": [
+            "V2-HD",
+            "MI"
+          ],
+          "FMI": [
+            "V2-HD",
+            "FMI"
+          ],
+          "PSNR": [
+            "V2-HD",
+            "PSNR"
+          ],
+          "Qabf": [
+            "V2-HD",
+            "Qabf"
+          ],
+          "Nabf": [
+            "V2-HD",
+            "Nabf"
+          ],
+          "AG": [
+            "V2-HD",
+            "AG"
+          ],
+          "SF": [
+            "V2-HD",
+            "SF"
+          ],
+          "SD": [
+            "V2-HD",
+            "SD"
+          ],
+          "CC": [
+            "V2-HD",
+            "CC"
+          ],
+          "SCD": [
+            "V2-HD",
+            "SCD"
+          ],
+          "SSIM": [
+            "V2-HD",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "V2-HD",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "V2-HD",
+            "VIF"
+          ]
+        }
+      }
     }
   ]
 }
