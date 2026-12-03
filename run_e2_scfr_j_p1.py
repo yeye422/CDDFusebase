@@ -16,6 +16,7 @@ from e2_mcrl_v2_loss import MCRLV2Loss
 from e2_scfr import SCFR
 from e2_scfr_diagnostics import SIDES, logit_parts
 from e2_scfr_evaluation import metric_series, pair_table
+from rjrf_evaluation import paired_stats
 from run_dcfd_frozen import quantize, source_pair
 from run_e2_aspr_pilot import METRICS, summarize, write_csv
 from run_e2_drpr_pilot import register_many_safely
@@ -33,10 +34,10 @@ VALIDATION = Path("test_result/e2_scfr_j_p1_v1/val200_20261204")
 P0 = Path("test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json")
 HEAD_KEYS = ("side_head", "e2.decoder.output.2.weight")
 SAMPLES, UPDATES, ACCUM = 800, 100, 4
-SAMPLE_SEED = 43
 LR = {HEAD_KEYS[0]: 1e-4, HEAD_KEYS[1]: 2e-5}
 STRUCTURE = dict(CC=.57209, SSIM=.53522, MS_SSIM=.59113, PSNR=13.93092)
 FIDELITY = dict(MI=4.52, FMI=.73, VIF=.410, Qabf=.820, Nabf=.020, SCD=1.50)
+OPTICAL = ("MI_O", "VIF_O")
 LOSSES = p0.LOSS_FIELDS
 SOURCES = (Path(__file__).name, *p0.SOURCES, "run_e2_mcrl_pilot.py", "utils/dataset_os.py")
 
@@ -86,8 +87,12 @@ def training_subset(record):
     pool = splits["train"]
     if len(pool) != 8000 or (config["batch_size"], config["accumulation_steps"]) != (2, ACCUM):
         raise ValueError("Expected original train8000 and effective batch size 8")
-    indices = torch.randperm(len(pool), generator=torch.Generator().manual_seed(SAMPLE_SEED))[:SAMPLES].tolist()
-    return [pool[i] for i in indices], manifest, config
+    indices = torch.randperm(len(pool), generator=torch.Generator().manual_seed(config["seed"])).tolist()
+    ordered = [pool[i] for i in indices]
+    order_hash = hashlib.sha256("\n".join(pair[0].stem for pair in ordered).encode()).hexdigest()
+    if order_hash != config["train_order_sha256"]:
+        raise ValueError("Reconstructed training order differs from SCFR-J's archived order")
+    return ordered[:SAMPLES], manifest, config
 
 
 def head_state(model):
@@ -114,7 +119,9 @@ def write_training(work, output, record, state, device):
     split = dict(train=[pair[0].stem for pair in pairs], val=[], test=[])
     split_file = work / "split_manifest.json"
     write_json(split_file, dict(parent_manifest=manifest.as_posix(), parent_manifest_sha256=sha256_file(manifest),
-                                sample_seed=SAMPLE_SEED, splits=split, splits_sha256=digest_splits(split)))
+                                selection="prefix_of_original_scfr_j_training_order",
+                                parent_train_order_sha256=config["train_order_sha256"],
+                                splits=split, splits_sha256=digest_splits(split)))
     v1.matched.trainer.set_seed(config["seed"])
     seed_model = SCFR().to(device).eval().requires_grad_(False)
     seed_model.load_state_dict(state, strict=True)
@@ -199,7 +206,7 @@ def restore_head(model, record, arm, parent):
     model.load_state_dict(state, strict=True)
 
 
-def assess(series, ids):
+def assess(series, ids, losses):
     comparisons = pair_table(series, [(BASE, arm) for arm in ARMS] + [("Head-Side", "Head-All")])
     output = {}
     for arm in ARMS:
@@ -211,9 +218,22 @@ def assess(series, ids):
                               paired[key]["ci95"][0] > 0) for key, bound in STRUCTURE.items()}
         guard = {key: paired[key]["candidate"] is not None and (paired[key]["candidate"] <= bound if key == "Nabf" else
                  paired[key]["candidate"] >= bound) for key, bound in FIDELITY.items()}
-        output[arm] = dict(stage_target_reference_only=True, structural=structure, fidelity=guard, fixed_e2_ms_ssim=ms,
-                           two_structure_targets=ms["eligible"] and sum(x["reaches_target"] for x in structure.values()) >= 2,
-                           paired_scfr_j=paired)
+        optical = {key: paired[key]["delta"] is not None and paired[key]["delta"] >= 0. for key in OPTICAL}
+        structural = (sum(x["reaches_target"] for x in structure.values()) >= 2 and
+                      any(structure[key]["reaches_target"] for key in ("CC", "MS_SSIM")))
+        mask = np.isfinite(losses[BASE]) & np.isfinite(losses[arm])
+        loss_stats = paired_stats(losses, mask, BASE, arm)
+        declining = []
+        for key in (*STRUCTURE, *FIDELITY, *OPTICAL):
+            ci = paired[key]["ci95"]
+            if ci is not None and (ci[0] > 0 if key == "Nabf" else ci[1] < 0):
+                declining.append(key)
+        loss_ci = loss_stats["ci95"]
+        output[arm] = dict(passed=ms["eligible"] and structural and all(guard.values()) and all(optical.values()),
+                           structural=structure, structure_gate=structural, fidelity=guard, optical_retained=optical,
+                           fixed_e2_ms_ssim=ms, paired_scfr_j=paired, paired_output_loss=loss_stats,
+                           significant_quality_declines=declining,
+                           loss_down_quality_decline=bool(loss_ci is not None and loss_ci[1] < 0 and declining))
     return output, {f"{a}_vs_{b}": paired for (a, b), paired in comparisons.items()}
 
 
@@ -226,6 +246,13 @@ def evaluate(work, trained, record, state, device):
     baseline.load_state_dict(state, strict=True)
     records = {arm: read_json(trained / arm / "run_metadata.json") for arm in ARMS}
     train_manifest = trained / "split_manifest.json"
+    expected_pairs, _, config = training_subset(record)
+    expected_split = dict(train=[pair[0].stem for pair in expected_pairs], val=[], test=[])
+    saved_split = read_json(train_manifest)
+    if (saved_split.get("selection") != "prefix_of_original_scfr_j_training_order" or
+            saved_split.get("parent_train_order_sha256") != config["train_order_sha256"] or
+            saved_split.get("splits") != expected_split or saved_split.get("splits_sha256") != digest_splits(expected_split)):
+        raise ValueError("P1 requires the first 800 pairs in SCFR-J's original order")
     if any(row["samples"] != SAMPLES or row["updates"] != UPDATES or
            row["split_manifest_sha256"] != sha256_file(train_manifest) for row in records.values()):
         raise ValueError("P1 readouts do not share the fixed 800-scene training subset")
@@ -237,6 +264,7 @@ def evaluate(work, trained, record, state, device):
     ids = list(pool)
     results = {BASE: [archived[scene] for scene in ids], **{arm: [] for arm in ARMS}}
     diagnostic_rows = []
+    losses = {arm: [] for arm in results}
     for index, scene in enumerate(ids, 1):
         _, sar_u8, ycc, (optical, sar) = source_pair(pool[scene], device)
         valid = torch.as_tensor(sar_u8 > threshold, device=device)[None, None]
@@ -246,6 +274,7 @@ def evaluate(work, trained, record, state, device):
         for arm, model in ((BASE, baseline), *models.items()):
             fused = normal if arm == BASE else model.head(features).sigmoid()
             values = baseline_values if arm == BASE else loss_values(objective(original, relation, fused, optical, sar, valid))
+            losses[arm].append(values[-1])
             logits = logit_parts(model, features)
             diagnostic_rows.append((scene, arm, rms(fused - normal), *(rms(part) for part in logits), *values,
                                     *(a - b for a, b in zip(values, baseline_values))))
@@ -261,8 +290,16 @@ def evaluate(work, trained, record, state, device):
     e2_source = p0.ARCHIVED / reference.E2 / "metrics.csv"
     series["MS_SSIM"][reference.E2] = np.asarray([p0.metrics_from(row, ("MS_SSIM",))[0] for row in
                                                  p0.ordered_rows(e2_source, ids)], dtype=float)
-    findings, comparisons = assess(series, ids)
+    findings, comparisons = assess(series, ids, {arm: np.asarray(values) for arm, values in losses.items()})
+    if findings["Head-Side"]["passed"]:
+        decision = "continue_shared_source_readout"
+    elif findings["Head-All"]["passed"]:
+        decision = "study_joint_readout"
+    else:
+        decision = "stop_scfr_residual_reconstruction"
     write_json(work / "acceptance.json", findings)
+    write_json(work / "decision.json", dict(route=decision, arms={arm: dict(passed=row["passed"],
+        loss_down_quality_decline=row["loss_down_quality_decline"]) for arm, row in findings.items()}))
     write_json(work / "matched_pairs.json", comparisons)
     write_json(work / "registry_metrics.json", summaries)
     write_csv(work / "readout_diagnostics.csv", ("image", "arm", "rms_from_baseline", *(f"logit_rms_{side}" for side in SIDES),
