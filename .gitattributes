@@ -7,3 +7,7 @@
 /test_result/e2_mcrl_v2/**/*.json -text
 /models/e2_mcrl_v2/**/*.csv -text
 /models/e2_mcrl_v2/**/*.json -text
+/test_result/e2_mcrl_v31/**/*.csv -text
+/test_result/e2_mcrl_v31/**/*.json -text
+/models/e2_mcrl_v31/**/*.csv -text
+/models/e2_mcrl_v31/**/*.json -text
