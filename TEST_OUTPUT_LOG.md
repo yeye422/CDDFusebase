@@ -585,6 +585,12 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-A_vs_LAGF-A/LAGF-A` | `QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A-LAGF-A`：LAGF-A | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-A_vs_LAGF-A |
 | `test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-B_vs_LAGF-B/L1-match-B` | `QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B-L1-match-B`：L1-match-B | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B |
 | `test_result/e2_lagf_v1/screen_val32_20261203/rms_0.010/L1-match-B_vs_LAGF-B/LAGF-B` | `QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B-LAGF-B`：LAGF-B | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-LAGF-0B6DC483772C-rms_0.010-L1-match-B_vs_LAGF-B |
+| `models/e2_scfr_v1/seed42/SCFR-A` | `QXS-E2-SCFR-V1-TRAIN-SCFR-A`：SCFR-A | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-SCFR-V1-TRAIN-SCFR-A |
+| `models/e2_scfr_v1/seed42/SCFR-J` | `QXS-E2-SCFR-V1-TRAIN-SCFR-J`：SCFR-J | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-SCFR-V1-TRAIN-SCFR-J |
+| `test_result/e2_scfr_v1/val200/LWPD-E2-E16` | `QXS-E2-SCFR-V1-VAL200-C4371C792A83-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-V1-VAL200-C4371C792A83 |
+| `test_result/e2_scfr_v1/val200/V2-H` | `QXS-E2-SCFR-V1-VAL200-C4371C792A83-V2-H`：V2-H | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-V1-VAL200-C4371C792A83 |
+| `test_result/e2_scfr_v1/val200/SCFR-A` | `QXS-E2-SCFR-V1-VAL200-C4371C792A83-SCFR-A`：SCFR-A | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-V1-VAL200-C4371C792A83 |
+| `test_result/e2_scfr_v1/val200/SCFR-J` | `QXS-E2-SCFR-V1-VAL200-C4371C792A83-SCFR-J`：SCFR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-V1-VAL200-C4371C792A83 |
 
 ## 当前 SPD 主线目录
 

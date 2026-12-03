@@ -1,0 +1,105 @@
+{
+  "matched_training": {
+    "parent_checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+    "parent_checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+    "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+    "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+    "source_sha256": {
+      "run_e2_gradient_weight_pilot.py": "3ddb919bee12d868ea5de05086f9616524c2cebf93d406605b8c12bb56090d2b",
+      "run_e2_baseline_diagnostics.py": "662fb6bd059bcfac40056f639b4578b5f09ba398fc8f7b7dc0d887c7ec5c6160",
+      "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+      "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+      "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+      "train_lwpd.py": "36ad2fb147bdc2880f8ed8df71556d75abb36ada9fca9176adde00c4e119609c",
+      "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+      "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8"
+    },
+    "seed": 42,
+    "device": {
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "capability": [
+        8,
+        9
+      ],
+      "total_memory": 17175150592,
+      "torch": "2.5.1+cu121",
+      "cuda": "12.1"
+    },
+    "precision": "bf16_forward_fp32_loss",
+    "optimizer": "fresh_adamw",
+    "weight_decay": 0.0001,
+    "clip_grad": 1.0,
+    "learning_rates": {
+      "encoder_early": 2e-06,
+      "encoder_tail": 1e-05,
+      "decoder": 2e-05,
+      "base_fusion": 5e-05,
+      "detail_fusion": 5e-05,
+      "lwpd": 5e-05
+    },
+    "gradient_weights": {
+      "E2-FT": 10.0,
+      "E2-G50": 5.0,
+      "E2-G20": 2.0
+    },
+    "objective": "intensity_plus_weighted_max_gradient",
+    "epochs": 1,
+    "samples": 8000,
+    "batch_size": 2,
+    "accumulation_steps": 4,
+    "updates": 1000,
+    "dataset_config": {
+      "patch_size": 256,
+      "invalid_threshold": 0,
+      "min_valid_fraction": 0.9
+    },
+    "train_order_sha256": "90ff90ce42233fb38f7a7cd8af817834eb9ee81e0e54049c0ebb336857c4e3b6"
+  },
+  "architecture": "scfr_lwpd_e2_v1",
+  "arm": "SCFR-J",
+  "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+  "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+  "init_sha256": "c9b86a7d1c3d6c20a7bd7a4a0794c0ed0665ff34205e5ac85be877c6132adf1c",
+  "source_sha256": {
+    "run_e2_scfr_pilot.py": "17b5559a358789cf0948363de3e13f2cb0019708fffe7bde0579178c1f798766",
+    "e2_scfr.py": "8f9605ec235d61d3964b9bc77d7e8f699c416b9e665602b619c95d7c52f8a872",
+    "e2_scfr_projection.py": "747b0ffe92f203fc9eeb660cbd10d52562950fa13aba6ae9cbb2f0109dc633c4",
+    "e2_scfr_loss.py": "fa97303836fa5f144bf48765459c6c4e3dd366e84a9b7dadef375291a56dcf4a",
+    "e2_scfr_diagnostics.py": "21bf570f99d66fabb9bce99bfd8a5a355a4c7f38d1cab5101700d4f7773f7fa1",
+    "e2_scfr_evaluation.py": "6fe62d07ede5ee1cd15c094203fd8468c75323d0ccc96c0dab44f3f7ab9c2848",
+    "e2_mcrl_loss.py": "50fd548130b129ed0c674b9794cf5c93443955c4f07d2d6c4cb71eb23e711710",
+    "e2_mcrl_v2_loss.py": "e42a9ffdc0a3f503b0c239ca602f1c2b3e61d26a45d73fab10ef63a6868094f5",
+    "e2_mcrl_v31_loss.py": "eb19d56a4bb2c6bde92f4cac3af73cdadf8a8065680fb0b6886fb1aee7f74013",
+    "run_e2_mcrl_pilot.py": "fe41b5d11e9b15e4b1ec0fda92d4c25d0aea29f2075447288225f7b98d0c7e35",
+    "run_e2_mcrl_v2_pilot.py": "988468a22306a411e02498d2a5372a1766b39ef9b13e7d23abff2b82d555792d",
+    "run_e2_gradient_weight_pilot.py": "3ddb919bee12d868ea5de05086f9616524c2cebf93d406605b8c12bb56090d2b",
+    "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+    "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+    "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+    "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+    "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8"
+  },
+  "calibration_sha256": "16767b13c94e9646b30edec956e5c23181b1149dd174c1bc7bd4f1556d8df135",
+  "gradient_weight": 10.0,
+  "lambda_r": 0.20870825796016754,
+  "recovery_sha256": "8f5c5d4cdb88fd44d85afb80b014926cc874e6051dda55db67aff48d66b5007d",
+  "auxiliary_weights": [
+    10.224221062802002,
+    10.000371577906837
+  ],
+  "metrics": {
+    "total": 1.3276050090789795,
+    "intensity": 0.10381799191236496,
+    "gradient": 0.066681407392025,
+    "relation": 0.03733021393418312,
+    "recover_O": 0.025371713563799858,
+    "recover_S": 0.028976446017622948
+  },
+  "updates": 1000,
+  "samples": 8000,
+  "new_lr": 0.0001,
+  "adamw_betas": [
+    0.9,
+    0.999
+  ]
+}

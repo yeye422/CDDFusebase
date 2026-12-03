@@ -1999,6 +1999,42 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-SAR-DIRECTIONAL-V1-SEED42-VAL1000-REFERENCE-FMI-mean`：`test_result/e2_scratch_sar_directional_v1/val1000/seed42/mean/metrics.csv`；checkpoint `models/e2_scratch_sar_directional_v1/seed42/epoch_016.pth`。
 - `QXS-E2-SAR-DIRECTIONAL-V1-SEED42-VAL1000-REFERENCE-FMI-off`：`test_result/e2_scratch_sar_directional_v1/val1000/seed42/off/metrics.csv`；checkpoint `models/e2_scratch_sar_directional_v1/seed42/epoch_016.pth`。
 
+## QXS-E2-SCFR-V1-TRAIN-SCFR-A
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-SCFR-V1-TRAIN-SCFR-A | SCFR-A | training_complete | train@0 | 8000 | total=0.7741, intensity=0.1030, gradient=0.0663, relation=0.0363 |
+
+来源：
+
+- `QXS-E2-SCFR-V1-TRAIN-SCFR-A`：`models/e2_scfr_v1/seed42/SCFR-A/run_metadata.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-A/epoch_001.pth`。
+
+## QXS-E2-SCFR-V1-TRAIN-SCFR-J
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-SCFR-V1-TRAIN-SCFR-J | SCFR-J | training_complete | train@0 | 8000 | total=1.3276, intensity=0.1038, gradient=0.0667, relation=0.0373, recover_O=0.0254, recover_S=0.0290 |
+
+来源：
+
+- `QXS-E2-SCFR-V1-TRAIN-SCFR-J`：`models/e2_scfr_v1/seed42/SCFR-J/run_metadata.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+
+## QXS-E2-SCFR-V1-VAL200-C4371C792A83
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-SCFR-V1-VAL200-C4371C792A83-LWPD-E2-E16 | LWPD-E2-E16 | validation_complete | val@0 | 200 | EN=7.3042, MI=4.7577, FMI=0.7463, PSNR=13.8608, Qabf=0.8248, Nabf=0.0183, AG=18.6349, SF=44.3297, SD=52.9734, CC=0.5511, SCD=1.2237, SSIM=0.5308, MS_SSIM=0.5800, VIF=0.4167 |
+| QXS-E2-SCFR-V1-VAL200-C4371C792A83-V2-H | V2-H | validation_complete | val@0 | 200 | EN=7.3228, MI=4.5796, FMI=0.7548, PSNR=13.7518, Qabf=0.8239, Nabf=0.0287, AG=18.7661, SF=44.6305, SD=53.9839, CC=0.5568, SCD=1.5388, SSIM=0.5310, MS_SSIM=0.5824, VIF=0.4163 |
+| QXS-E2-SCFR-V1-VAL200-C4371C792A83-SCFR-A | SCFR-A | validation_complete | val@0 | 200 | EN=7.3304, MI=4.5903, FMI=0.7520, PSNR=13.7500, Qabf=0.8241, Nabf=0.0268, AG=18.7215, SF=44.4549, SD=53.8788, CC=0.5563, SCD=1.5403, SSIM=0.5317, MS_SSIM=0.5820, VIF=0.4184 |
+| QXS-E2-SCFR-V1-VAL200-C4371C792A83-SCFR-J | SCFR-J | validation_complete | val@0 | 200 | EN=7.3142, MI=4.5784, FMI=0.7470, PSNR=13.7809, Qabf=0.8240, Nabf=0.0180, AG=18.5631, SF=44.1940, SD=53.4224, CC=0.5571, SCD=1.5135, SSIM=0.5327, MS_SSIM=0.5836, VIF=0.4172 |
+
+来源：
+
+- `QXS-E2-SCFR-V1-VAL200-C4371C792A83-LWPD-E2-E16`：`test_result/e2_scfr_v1/val200/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SCFR-V1-VAL200-C4371C792A83-V2-H`：`test_result/e2_scfr_v1/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-SCFR-V1-VAL200-C4371C792A83-SCFR-A`：`test_result/e2_scfr_v1/val200/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-A/epoch_001.pth`。
+- `QXS-E2-SCFR-V1-VAL200-C4371C792A83-SCFR-J`：`test_result/e2_scfr_v1/val200/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+
 ## QXS-E2-SCRATCH-BASE-ANCHOR-PAC-V1-TRAIN8000
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

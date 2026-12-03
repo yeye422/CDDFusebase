@@ -1,0 +1,808 @@
+{
+  "matched_training": {
+    "parent_checkpoint": "models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth",
+    "parent_checkpoint_sha256": "c2af2a8182b85276405f2a0892bb4a07e28fa4649429105444e573d985928444",
+    "split_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+    "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+    "source_sha256": {
+      "run_e2_gradient_weight_pilot.py": "3ddb919bee12d868ea5de05086f9616524c2cebf93d406605b8c12bb56090d2b",
+      "run_e2_baseline_diagnostics.py": "662fb6bd059bcfac40056f639b4578b5f09ba398fc8f7b7dc0d887c7ec5c6160",
+      "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+      "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+      "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+      "train_lwpd.py": "36ad2fb147bdc2880f8ed8df71556d75abb36ada9fca9176adde00c4e119609c",
+      "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+      "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8"
+    },
+    "seed": 42,
+    "device": {
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "capability": [
+        8,
+        9
+      ],
+      "total_memory": 17175150592,
+      "torch": "2.5.1+cu121",
+      "cuda": "12.1"
+    },
+    "precision": "bf16_forward_fp32_loss",
+    "optimizer": "fresh_adamw",
+    "weight_decay": 0.0001,
+    "clip_grad": 1.0,
+    "learning_rates": {
+      "encoder_early": 2e-06,
+      "encoder_tail": 1e-05,
+      "decoder": 2e-05,
+      "base_fusion": 5e-05,
+      "detail_fusion": 5e-05,
+      "lwpd": 5e-05
+    },
+    "gradient_weights": {
+      "E2-FT": 10.0,
+      "E2-G50": 5.0,
+      "E2-G20": 2.0
+    },
+    "objective": "intensity_plus_weighted_max_gradient",
+    "epochs": 1,
+    "samples": 8000,
+    "batch_size": 2,
+    "accumulation_steps": 4,
+    "updates": 1000,
+    "dataset_config": {
+      "patch_size": 256,
+      "invalid_threshold": 0,
+      "min_valid_fraction": 0.9
+    },
+    "train_order_sha256": "90ff90ce42233fb38f7a7cd8af817834eb9ee81e0e54049c0ebb336857c4e3b6"
+  },
+  "architecture": "scfr_lwpd_e2_v1",
+  "source_sha256": {
+    "run_e2_scfr_pilot.py": "17b5559a358789cf0948363de3e13f2cb0019708fffe7bde0579178c1f798766",
+    "e2_scfr.py": "8f9605ec235d61d3964b9bc77d7e8f699c416b9e665602b619c95d7c52f8a872",
+    "e2_scfr_projection.py": "747b0ffe92f203fc9eeb660cbd10d52562950fa13aba6ae9cbb2f0109dc633c4",
+    "e2_scfr_loss.py": "fa97303836fa5f144bf48765459c6c4e3dd366e84a9b7dadef375291a56dcf4a",
+    "e2_scfr_diagnostics.py": "21bf570f99d66fabb9bce99bfd8a5a355a4c7f38d1cab5101700d4f7773f7fa1",
+    "e2_scfr_evaluation.py": "6fe62d07ede5ee1cd15c094203fd8468c75323d0ccc96c0dab44f3f7ab9c2848",
+    "e2_mcrl_loss.py": "50fd548130b129ed0c674b9794cf5c93443955c4f07d2d6c4cb71eb23e711710",
+    "e2_mcrl_v2_loss.py": "e42a9ffdc0a3f503b0c239ca602f1c2b3e61d26a45d73fab10ef63a6868094f5",
+    "e2_mcrl_v31_loss.py": "eb19d56a4bb2c6bde92f4cac3af73cdadf8a8065680fb0b6886fb1aee7f74013",
+    "run_e2_mcrl_pilot.py": "fe41b5d11e9b15e4b1ec0fda92d4c25d0aea29f2075447288225f7b98d0c7e35",
+    "run_e2_mcrl_v2_pilot.py": "988468a22306a411e02498d2a5372a1766b39ef9b13e7d23abff2b82d555792d",
+    "run_e2_gradient_weight_pilot.py": "3ddb919bee12d868ea5de05086f9616524c2cebf93d406605b8c12bb56090d2b",
+    "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+    "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+    "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+    "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+    "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8"
+  },
+  "init": "models/e2_scfr_v1/seed42/calibration/initial.pth",
+  "init_sha256": "c9b86a7d1c3d6c20a7bd7a4a0794c0ed0665ff34205e5ac85be877c6132adf1c",
+  "device": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "capability": [
+      8,
+      9
+    ],
+    "total_memory": 17175150592,
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "effective_batches": [
+    {
+      "scene_ids": [
+        "13922",
+        "4406",
+        "9864",
+        "14935",
+        "16886",
+        "4000",
+        "11205",
+        "2266"
+      ],
+      "microbatch_sha256": [
+        "feee97d7d16e49723476af4fbdadebeee495e6a4653a58d863e051d64e4ea715",
+        "4a88ba1081ef968119df5a1f9d241527152bec2013fa5a075f7bc19e3de31b21",
+        "43b86caa04b50411b9f7199713026cb5a1d8ec5566214c0eb2264679c85d763a",
+        "5dee91f9b69d3614e244dbcc376464003d8aaeecdd14805411684a755bd3adad"
+      ],
+      "valid_fraction": [
+        0.9999847412109375,
+        1.0,
+        0.9999847412109375,
+        0.9999847412109375,
+        0.999969482421875,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rates": {
+        "regional_sat_O_rate": 0.671875,
+        "regional_sat_S_rate": 0.1328125,
+        "regional_direct_O_rate": 0.640625,
+        "regional_direct_S_rate": 0.3203125,
+        "regional_sat_O_weighted": 0.6729814410209656,
+        "regional_sat_S_weighted": 0.13507704809308052,
+        "regional_direct_O_weighted": 0.6409901827573776,
+        "regional_direct_S_weighted": 0.3182317540049553,
+        "global_sat_O_rate": 0.625,
+        "global_sat_S_rate": 0.125,
+        "global_direct_O_rate": 0.625,
+        "global_direct_S_rate": 0.375,
+        "global_sat_O_weighted": 0.625,
+        "global_sat_S_weighted": 0.125,
+        "global_direct_O_weighted": 0.625,
+        "global_direct_S_weighted": 0.375
+      },
+      "locations": {
+        "F": [
+          {
+            "I": 0.0013796157436445355,
+            "G": 0.008690540678799152,
+            "rel": 0.14290101826190948,
+            "sat": 0.14126721024513245,
+            "direct": 0.004841471090912819
+          },
+          {
+            "cos_sat_direct": 0.7382143034065706,
+            "cos_direct_I": -0.023871918648079485,
+            "cos_direct_G": 0.004839606294962497
+          }
+        ],
+        "core": [
+          {
+            "I": 5.042629241943359,
+            "G": 3.1400296688079834,
+            "rel": 39.42826461791992,
+            "sat": 37.19169998168945,
+            "direct": 3.8985047340393066
+          },
+          {
+            "cos_sat_direct": 0.24983504023063968,
+            "cos_direct_I": -0.29132673498488576,
+            "cos_direct_G": 0.08633773873317559
+          }
+        ],
+        "base_fusion": [
+          {
+            "I": 1.5639140605926514,
+            "G": 0.9982150197029114,
+            "rel": 24.046953201293945,
+            "sat": 23.14980125427246,
+            "direct": 1.5370018482208252
+          },
+          {
+            "cos_sat_direct": 0.43224992288464326,
+            "cos_direct_I": -0.2915323065161949,
+            "cos_direct_G": 0.06025719582794952
+          }
+        ],
+        "detail_fusion": [
+          {
+            "I": 1.8124568462371826,
+            "G": 1.1050355434417725,
+            "rel": 7.177857398986816,
+            "sat": 6.1440815925598145,
+            "direct": 1.5189412832260132
+          },
+          {
+            "cos_sat_direct": 0.27824696053122583,
+            "cos_direct_I": -0.33089558162020366,
+            "cos_direct_G": 0.10951056276909765
+          }
+        ],
+        "decoder": [
+          {
+            "I": 4.438162326812744,
+            "G": 2.7644619941711426,
+            "rel": 30.41069984436035,
+            "sat": 28.452756881713867,
+            "direct": 3.2448086738586426
+          },
+          {
+            "cos_sat_direct": 0.19764512153305075,
+            "cos_direct_I": -0.285770731446007,
+            "cos_direct_G": 0.08702582882896985
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        "14353",
+        "4321",
+        "14820",
+        "10595",
+        "4923",
+        "13594",
+        "19975",
+        "19993"
+      ],
+      "microbatch_sha256": [
+        "7c93ba9ddd03870fba91f04b86f68e69cf125f7ee1c85733278e1a649fa155f7",
+        "b319a992ffc4391fbbc1519cba84982c896d88efd0fcf807c874bcaeec948257",
+        "652b97a496eaf53ec5d69e32380757c1367aa684ebc76e118e94b66e649a6106",
+        "eff58ee97ee7efb6151160a2b358a6a0802b4114725f4610c5a7d94095da3915"
+      ],
+      "valid_fraction": [
+        0.999969482421875,
+        1.0,
+        0.999969482421875,
+        1.0,
+        1.0,
+        0.99945068359375,
+        0.9998931884765625,
+        0.9998931884765625
+      ],
+      "rates": {
+        "regional_sat_O_rate": 0.5078125,
+        "regional_sat_S_rate": 0.25,
+        "regional_direct_O_rate": 0.4765625,
+        "regional_direct_S_rate": 0.453125,
+        "regional_sat_O_weighted": 0.47701290249824524,
+        "regional_sat_S_weighted": 0.2846772260963917,
+        "regional_direct_O_weighted": 0.4025582391768694,
+        "regional_direct_S_weighted": 0.4995223432779312,
+        "global_sat_O_rate": 0.625,
+        "global_sat_S_rate": 0.5,
+        "global_direct_O_rate": 0.375,
+        "global_direct_S_rate": 0.5,
+        "global_sat_O_weighted": 0.625,
+        "global_sat_S_weighted": 0.5,
+        "global_direct_O_weighted": 0.375,
+        "global_direct_S_weighted": 0.5
+      },
+      "locations": {
+        "F": [
+          {
+            "I": 0.0013779428554698825,
+            "G": 0.008315669372677803,
+            "rel": 0.048775266855955124,
+            "sat": 0.04659285768866539,
+            "direct": 0.0040403250604867935
+          },
+          {
+            "cos_sat_direct": 0.5506151756086567,
+            "cos_direct_I": -0.07410552654104183,
+            "cos_direct_G": 0.018680985409716088
+          }
+        ],
+        "core": [
+          {
+            "I": 7.369661331176758,
+            "G": 1.5339395999908447,
+            "rel": 13.55183219909668,
+            "sat": 12.043912887573242,
+            "direct": 3.923621416091919
+          },
+          {
+            "cos_sat_direct": 0.24798425836307333,
+            "cos_direct_I": -0.46252109046680373,
+            "cos_direct_G": -0.15318348604795343
+          }
+        ],
+        "base_fusion": [
+          {
+            "I": 2.570369005203247,
+            "G": 0.5121385455131531,
+            "rel": 7.841148853302002,
+            "sat": 6.901085376739502,
+            "direct": 1.5050252676010132
+          },
+          {
+            "cos_sat_direct": 0.38340673205605935,
+            "cos_direct_I": -0.44683738092621345,
+            "cos_direct_G": -0.21313741568590674
+          }
+        ],
+        "detail_fusion": [
+          {
+            "I": 2.8695428371429443,
+            "G": 0.5976925492286682,
+            "rel": 3.166349172592163,
+            "sat": 2.7294623851776123,
+            "direct": 1.5468273162841797
+          },
+          {
+            "cos_sat_direct": 0.31708277452681544,
+            "cos_direct_I": -0.4717578512803969,
+            "cos_direct_G": -0.14542006827054335
+          }
+        ],
+        "decoder": [
+          {
+            "I": 6.282581806182861,
+            "G": 1.3166048526763916,
+            "rel": 10.589749336242676,
+            "sat": 9.48582649230957,
+            "direct": 3.276740789413452
+          },
+          {
+            "cos_sat_direct": 0.20583153108288121,
+            "cos_direct_I": -0.46397567705377984,
+            "cos_direct_G": -0.14445936091999872
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        "18015",
+        "7482",
+        "16442",
+        "19815",
+        "18334",
+        "8850",
+        "6147",
+        "15243"
+      ],
+      "microbatch_sha256": [
+        "255ea5fe2c06a2d471d4438e63ea0e4ad8a38c422b1635ee826fb1e0354ad07a",
+        "8dc1cc739aafe31314d688b199e399378730a69c53a8cffe32b7a59895ffb36b",
+        "0b1829d6dd182eddd83faa869dc9cf21bdaa202131cdbc2c081fc1c8180516b8",
+        "0d088a12b5e8a1aa816f1ebf677b908f88601b296abd96aa93afe7b4345ecaea"
+      ],
+      "valid_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        0.9999542236328125,
+        0.999969482421875,
+        1.0,
+        1.0,
+        0.9997711181640625
+      ],
+      "rates": {
+        "regional_sat_O_rate": 0.5703125,
+        "regional_sat_S_rate": 0.3359375,
+        "regional_direct_O_rate": 0.5390625,
+        "regional_direct_S_rate": 0.4140625,
+        "regional_sat_O_weighted": 0.5446266308426857,
+        "regional_sat_S_weighted": 0.3406699188053608,
+        "regional_direct_O_weighted": 0.4871116802096367,
+        "regional_direct_S_weighted": 0.421458950266242,
+        "global_sat_O_rate": 0.375,
+        "global_sat_S_rate": 0.5,
+        "global_direct_O_rate": 0.375,
+        "global_direct_S_rate": 0.5,
+        "global_sat_O_weighted": 0.375,
+        "global_sat_S_weighted": 0.5,
+        "global_direct_O_weighted": 0.375,
+        "global_direct_S_weighted": 0.5
+      },
+      "locations": {
+        "F": [
+          {
+            "I": 0.001378652872517705,
+            "G": 0.008423302322626114,
+            "rel": 0.05978040397167206,
+            "sat": 0.058838967233896255,
+            "direct": 0.00376396207138896
+          },
+          {
+            "cos_sat_direct": 0.6369196776913535,
+            "cos_direct_I": -0.09202653597088488,
+            "cos_direct_G": 0.005051282885046853
+          }
+        ],
+        "core": [
+          {
+            "I": 6.15142297744751,
+            "G": 1.7902514934539795,
+            "rel": 21.246768951416016,
+            "sat": 18.879514694213867,
+            "direct": 4.576046943664551
+          },
+          {
+            "cos_sat_direct": 0.23094235771465632,
+            "cos_direct_I": -0.35089110761832726,
+            "cos_direct_G": -0.0219830498982935
+          }
+        ],
+        "base_fusion": [
+          {
+            "I": 2.04325532913208,
+            "G": 0.5698438882827759,
+            "rel": 11.366436004638672,
+            "sat": 10.270561218261719,
+            "direct": 1.6185578107833862
+          },
+          {
+            "cos_sat_direct": 0.2836819160507811,
+            "cos_direct_I": -0.343073696702989,
+            "cos_direct_G": -0.13227135587371844
+          }
+        ],
+        "detail_fusion": [
+          {
+            "I": 2.3544204235076904,
+            "G": 0.6616279482841492,
+            "rel": 5.464596748352051,
+            "sat": 4.61496639251709,
+            "direct": 1.8146142959594727
+          },
+          {
+            "cos_sat_direct": 0.1406965404224503,
+            "cos_direct_I": -0.4115582409477933,
+            "cos_direct_G": -0.03296816483534589
+          }
+        ],
+        "decoder": [
+          {
+            "I": 5.3030009269714355,
+            "G": 1.5628585815429688,
+            "rel": 17.098758697509766,
+            "sat": 15.154330253601074,
+            "direct": 3.876551628112793
+          },
+          {
+            "cos_sat_direct": 0.23929740874489913,
+            "cos_direct_I": -0.33975125869920625,
+            "cos_direct_G": -0.0030556064963484226
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        "358",
+        "4408",
+        "7913",
+        "10250",
+        "7875",
+        "11051",
+        "3594",
+        "9010"
+      ],
+      "microbatch_sha256": [
+        "fe6cbc8f21c51502f9f005c533f8f86d9e86178abc4dcbc96abd1fa891879fee",
+        "68ee3ac9a7a4af36775c53c8572ea82f7a93efea922345872e67596caa848c07",
+        "697f4695ba4804e064d5ad9586016c65df10b9a027df9b8804942d395d5a71d7",
+        "79516808a408f99169b0a2be76a164308e08afadfb5c2230a996378bd932ae43"
+      ],
+      "valid_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rates": {
+        "regional_sat_O_rate": 0.96875,
+        "regional_sat_S_rate": 0.15625,
+        "regional_direct_O_rate": 0.96875,
+        "regional_direct_S_rate": 0.0,
+        "regional_sat_O_weighted": 0.9702078551054001,
+        "regional_sat_S_weighted": 0.1565271969884634,
+        "regional_direct_O_weighted": 0.9672967791557312,
+        "regional_direct_S_weighted": 0.0,
+        "global_sat_O_rate": 1.0,
+        "global_sat_S_rate": 0.5,
+        "global_direct_O_rate": 0.875,
+        "global_direct_S_rate": 0.0,
+        "global_sat_O_weighted": 1.0,
+        "global_sat_S_weighted": 0.5,
+        "global_direct_O_weighted": 0.875,
+        "global_direct_S_weighted": 0.0
+      },
+      "locations": {
+        "F": [
+          {
+            "I": 0.001380697824060917,
+            "G": 0.009121939539909363,
+            "rel": 0.14321990311145782,
+            "sat": 0.14185135066509247,
+            "direct": 0.0038059924263507128
+          },
+          {
+            "cos_sat_direct": 0.9326707285980332,
+            "cos_direct_I": 0.12316190010703235,
+            "cos_direct_G": -0.010625523556929315
+          }
+        ],
+        "core": [
+          {
+            "I": 5.930362224578857,
+            "G": 4.193903923034668,
+            "rel": 53.61946487426758,
+            "sat": 52.929710388183594,
+            "direct": 1.1401755809783936
+          },
+          {
+            "cos_sat_direct": 0.6646954674905917,
+            "cos_direct_I": 0.004987185802954428,
+            "cos_direct_G": -0.11954027481182626
+          }
+        ],
+        "base_fusion": [
+          {
+            "I": 1.4295666217803955,
+            "G": 1.3393841981887817,
+            "rel": 34.06010818481445,
+            "sat": 33.66499328613281,
+            "direct": 0.8325198292732239
+          },
+          {
+            "cos_sat_direct": 0.901846157332409,
+            "cos_direct_I": 0.24045514907254725,
+            "cos_direct_G": -0.014707443448942332
+          }
+        ],
+        "detail_fusion": [
+          {
+            "I": 1.995865821838379,
+            "G": 1.4363722801208496,
+            "rel": 7.4986348152160645,
+            "sat": 7.3947672843933105,
+            "direct": 0.26367995142936707
+          },
+          {
+            "cos_sat_direct": 0.09757128193776632,
+            "cos_direct_I": 0.012636019783107365,
+            "cos_direct_G": -0.6289160472091386
+          }
+        ],
+        "decoder": [
+          {
+            "I": 5.398338317871094,
+            "G": 3.7056326866149902,
+            "rel": 40.72746276855469,
+            "sat": 40.16889190673828,
+            "direct": 0.7330648899078369
+          },
+          {
+            "cos_sat_direct": 0.49743696081937516,
+            "cos_direct_I": -0.06547445946358747,
+            "cos_direct_G": -0.11670263109217335
+          }
+        ]
+      }
+    }
+  ],
+  "response": {
+    "shrink": 1.0,
+    "balance": [
+      1.2317293987053917,
+      0.8118666332483818
+    ],
+    "max_output_rms": 0.0015086476923897862,
+    "scenes": [
+      {
+        "scene": "13922",
+        "output_rms": 0.0012616377789527178,
+        "optical_logit_rms": 0.0034930978436022997,
+        "sar_logit_rms": 0.00408258056268096
+      },
+      {
+        "scene": "4406",
+        "output_rms": 0.0013640618417412043,
+        "optical_logit_rms": 0.003854721551761031,
+        "sar_logit_rms": 0.003309530671685934
+      },
+      {
+        "scene": "9864",
+        "output_rms": 0.0012984606437385082,
+        "optical_logit_rms": 0.0038434367161244154,
+        "sar_logit_rms": 0.003434976562857628
+      },
+      {
+        "scene": "14935",
+        "output_rms": 0.0012629255652427673,
+        "optical_logit_rms": 0.0034567639231681824,
+        "sar_logit_rms": 0.004131134133785963
+      },
+      {
+        "scene": "16886",
+        "output_rms": 0.0013609769521281123,
+        "optical_logit_rms": 0.003059862880036235,
+        "sar_logit_rms": 0.004194837063550949
+      },
+      {
+        "scene": "4000",
+        "output_rms": 0.00143142300657928,
+        "optical_logit_rms": 0.0037221789825707674,
+        "sar_logit_rms": 0.0028791429940611124
+      },
+      {
+        "scene": "11205",
+        "output_rms": 0.0014088506577536464,
+        "optical_logit_rms": 0.0036846131552010775,
+        "sar_logit_rms": 0.002944330917671323
+      },
+      {
+        "scene": "2266",
+        "output_rms": 0.0014445674605667591,
+        "optical_logit_rms": 0.003982328809797764,
+        "sar_logit_rms": 0.0033313052263110876
+      },
+      {
+        "scene": "14353",
+        "output_rms": 0.0012865427415817976,
+        "optical_logit_rms": 0.0032045964617282152,
+        "sar_logit_rms": 0.004126196727156639
+      },
+      {
+        "scene": "4321",
+        "output_rms": 0.0012580584734678268,
+        "optical_logit_rms": 0.0037877121940255165,
+        "sar_logit_rms": 0.0034559580963104963
+      },
+      {
+        "scene": "14820",
+        "output_rms": 0.00119384890422225,
+        "optical_logit_rms": 0.003457074984908104,
+        "sar_logit_rms": 0.004001293331384659
+      },
+      {
+        "scene": "10595",
+        "output_rms": 0.0013028365792706609,
+        "optical_logit_rms": 0.003813383635133505,
+        "sar_logit_rms": 0.0033650847617536783
+      },
+      {
+        "scene": "4923",
+        "output_rms": 0.001184029271826148,
+        "optical_logit_rms": 0.003627357305958867,
+        "sar_logit_rms": 0.0036783767864108086
+      },
+      {
+        "scene": "13594",
+        "output_rms": 0.0012741789687424898,
+        "optical_logit_rms": 0.004002135246992111,
+        "sar_logit_rms": 0.0039461152628064156
+      },
+      {
+        "scene": "19975",
+        "output_rms": 0.0012607532553374767,
+        "optical_logit_rms": 0.0034663856495171785,
+        "sar_logit_rms": 0.004125580191612244
+      },
+      {
+        "scene": "19993",
+        "output_rms": 0.0012617965694516897,
+        "optical_logit_rms": 0.0033359790686517954,
+        "sar_logit_rms": 0.0042462837882339954
+      },
+      {
+        "scene": "18015",
+        "output_rms": 0.0011027951259166002,
+        "optical_logit_rms": 0.003116333158686757,
+        "sar_logit_rms": 0.003976644482463598
+      },
+      {
+        "scene": "7482",
+        "output_rms": 0.001105629955418408,
+        "optical_logit_rms": 0.0037489638198167086,
+        "sar_logit_rms": 0.0039377775974571705
+      },
+      {
+        "scene": "16442",
+        "output_rms": 0.0011672595283016562,
+        "optical_logit_rms": 0.0035981489345431328,
+        "sar_logit_rms": 0.0040316167287528515
+      },
+      {
+        "scene": "19815",
+        "output_rms": 0.0013313785893842578,
+        "optical_logit_rms": 0.003196989418938756,
+        "sar_logit_rms": 0.004052015487104654
+      },
+      {
+        "scene": "18334",
+        "output_rms": 0.0012386556481942534,
+        "optical_logit_rms": 0.003446705639362335,
+        "sar_logit_rms": 0.004118720535188913
+      },
+      {
+        "scene": "8850",
+        "output_rms": 0.000965086801443249,
+        "optical_logit_rms": 0.0035949114244431257,
+        "sar_logit_rms": 0.003514554351568222
+      },
+      {
+        "scene": "6147",
+        "output_rms": 0.0012813820503652096,
+        "optical_logit_rms": 0.0037292761262506247,
+        "sar_logit_rms": 0.003285225946456194
+      },
+      {
+        "scene": "15243",
+        "output_rms": 0.001043797004967928,
+        "optical_logit_rms": 0.003605700796470046,
+        "sar_logit_rms": 0.0038614028599113226
+      },
+      {
+        "scene": "358",
+        "output_rms": 0.0013101749354973435,
+        "optical_logit_rms": 0.003821586025878787,
+        "sar_logit_rms": 0.0033240877091884613
+      },
+      {
+        "scene": "4408",
+        "output_rms": 0.0013621944235637784,
+        "optical_logit_rms": 0.0038597024977207184,
+        "sar_logit_rms": 0.0032837975304573774
+      },
+      {
+        "scene": "7913",
+        "output_rms": 0.0012609332334250212,
+        "optical_logit_rms": 0.003747254377231002,
+        "sar_logit_rms": 0.003452591598033905
+      },
+      {
+        "scene": "10250",
+        "output_rms": 0.0015086476923897862,
+        "optical_logit_rms": 0.003987164702266455,
+        "sar_logit_rms": 0.003222877159714699
+      },
+      {
+        "scene": "7875",
+        "output_rms": 0.0013288753107190132,
+        "optical_logit_rms": 0.003832870628684759,
+        "sar_logit_rms": 0.002958429278805852
+      },
+      {
+        "scene": "11051",
+        "output_rms": 0.0011861082166433334,
+        "optical_logit_rms": 0.003717423416674137,
+        "sar_logit_rms": 0.0030600503087043762
+      },
+      {
+        "scene": "3594",
+        "output_rms": 0.0013038645265623927,
+        "optical_logit_rms": 0.003809294430539012,
+        "sar_logit_rms": 0.003340852679684758
+      },
+      {
+        "scene": "9010",
+        "output_rms": 0.0013119000941514969,
+        "optical_logit_rms": 0.003918301779776812,
+        "sar_logit_rms": 0.003361425129696727
+      }
+    ],
+    "source_logit_rms": [
+      0.0036500170325647584,
+      0.003650017332122152
+    ]
+  },
+  "weights": [
+    10.224221062802002,
+    10.000371577906837
+  ],
+  "gradient_calibration": [
+    {
+      "out_norm": 9.157294273376465,
+      "optical_norm": 0.17421604692935944,
+      "sar_norm": 0.18385787308216095,
+      "cos_out_optical": -0.0016947665717452765,
+      "cos_out_sar": 0.007347399368882179
+    },
+    {
+      "out_norm": 4.715144157409668,
+      "optical_norm": 0.2182130068540573,
+      "sar_norm": 0.16384387016296387,
+      "cos_out_optical": -0.002205832861363888,
+      "cos_out_sar": -0.0020224573090672493
+    },
+    {
+      "out_norm": 5.413504123687744,
+      "optical_norm": 0.18519796431064606,
+      "sar_norm": 0.1792753040790558,
+      "cos_out_optical": -0.0015956307761371136,
+      "cos_out_sar": 0.0038359181489795446
+    },
+    {
+      "out_norm": 12.902751922607422,
+      "optical_norm": 0.20978258550167084,
+      "sar_norm": 0.23465415835380554,
+      "cos_out_optical": -0.001205705339089036,
+      "cos_out_sar": 0.01788347400724888
+    }
+  ],
+  "lambda_r": 0.20870825796016754,
+  "train_only_parameters": 132,
+  "inference_parameters": 1018152,
+  "e2_parameters": 1001832
+}

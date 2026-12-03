@@ -1,0 +1,23 @@
+{
+  "V2-H": {
+    "mean_ms": 68.16123046875,
+    "height": 256,
+    "width": 256,
+    "peak_forward_extra_mib": 352.0,
+    "parameters": 1001832
+  },
+  "SCFR-A": {
+    "mean_ms": 71.93976440429688,
+    "height": 256,
+    "width": 256,
+    "peak_forward_extra_mib": 384.0,
+    "parameters": 1018152
+  },
+  "SCFR-J": {
+    "mean_ms": 71.47130737304687,
+    "height": 256,
+    "width": 256,
+    "peak_forward_extra_mib": 384.0,
+    "parameters": 1018152
+  }
+}
