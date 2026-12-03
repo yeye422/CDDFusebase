@@ -725,6 +725,318 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `E2-GENERAL-LOSS-V1-S-SEED42-TRAIN8000`：`models/e2_general_loss_v1/s_seed42/history.csv`；checkpoint `models/e2_general_loss_v1/s_seed42/epoch_016.pth`。
 
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G1-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3744, MI=4.4860, FMI=0.7431, PSNR=13.4395, Qabf=0.8239, Nabf=0.0280, AG=18.8787, SF=44.5867, SD=54.4198, CC=0.5597, SCD=1.5089, SSIM=0.5287, MS_SSIM=0.5702, VIF=0.4118 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G1-G1 | G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3738, MI=4.4414, FMI=0.7394, PSNR=13.4405, Qabf=0.8239, Nabf=0.0284, AG=18.8770, SF=44.5849, SD=54.4162, CC=0.5597, SCD=1.5061, SSIM=0.5287, MS_SSIM=0.5703, VIF=0.4101 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G1-G0`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G1-G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G2-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3744, MI=4.4860, FMI=0.7431, PSNR=13.4395, Qabf=0.8239, Nabf=0.0280, AG=18.8787, SF=44.5867, SD=54.4198, CC=0.5597, SCD=1.5089, SSIM=0.5287, MS_SSIM=0.5702, VIF=0.4118 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G2-G2 | G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3749, MI=4.4068, FMI=0.7328, PSNR=13.4431, Qabf=0.8238, Nabf=0.0290, AG=18.8779, SF=44.5714, SD=54.4070, CC=0.5599, SCD=1.5079, SSIM=0.5287, MS_SSIM=0.5705, VIF=0.4085 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G2-G0`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G2-G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G3
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G3-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3744, MI=4.4860, FMI=0.7431, PSNR=13.4395, Qabf=0.8239, Nabf=0.0280, AG=18.8787, SF=44.5867, SD=54.4198, CC=0.5597, SCD=1.5089, SSIM=0.5287, MS_SSIM=0.5702, VIF=0.4118 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G3-G3 | G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3741, MI=4.4098, FMI=0.7342, PSNR=13.4490, Qabf=0.8239, Nabf=0.0238, AG=18.8156, SF=44.4749, SD=54.3482, CC=0.5599, SCD=1.5095, SSIM=0.5290, MS_SSIM=0.5706, VIF=0.4084 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G3-G0`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G3-G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G1_vs_G1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G1_vs_G1-L1_match_G1 | L1_match_G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3742, MI=4.4853, FMI=0.7429, PSNR=13.4397, Qabf=0.8239, Nabf=0.0280, AG=18.8784, SF=44.5860, SD=54.4195, CC=0.5597, SCD=1.5095, SSIM=0.5287, MS_SSIM=0.5702, VIF=0.4118 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G1_vs_G1-G1 | G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3738, MI=4.4414, FMI=0.7394, PSNR=13.4405, Qabf=0.8239, Nabf=0.0284, AG=18.8770, SF=44.5849, SD=54.4162, CC=0.5597, SCD=1.5061, SSIM=0.5287, MS_SSIM=0.5703, VIF=0.4101 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G1_vs_G1-L1_match_G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G1_vs_G1-G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G2_vs_G2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G2_vs_G2-L1_match_G2 | L1_match_G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3740, MI=4.4847, FMI=0.7426, PSNR=13.4399, Qabf=0.8239, Nabf=0.0279, AG=18.8779, SF=44.5850, SD=54.4189, CC=0.5597, SCD=1.5102, SSIM=0.5287, MS_SSIM=0.5702, VIF=0.4118 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G2_vs_G2-G2 | G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3749, MI=4.4068, FMI=0.7328, PSNR=13.4431, Qabf=0.8238, Nabf=0.0290, AG=18.8779, SF=44.5714, SD=54.4070, CC=0.5599, SCD=1.5079, SSIM=0.5287, MS_SSIM=0.5705, VIF=0.4085 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G2_vs_G2-L1_match_G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G2_vs_G2-G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G3_vs_G3
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G3_vs_G3-L1_match_G3 | L1_match_G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3740, MI=4.4848, FMI=0.7431, PSNR=13.4399, Qabf=0.8239, Nabf=0.0280, AG=18.8779, SF=44.5854, SD=54.4192, CC=0.5597, SCD=1.5106, SSIM=0.5287, MS_SSIM=0.5703, VIF=0.4118 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G3_vs_G3-G3 | G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3741, MI=4.4098, FMI=0.7342, PSNR=13.4490, Qabf=0.8239, Nabf=0.0238, AG=18.8156, SF=44.4749, SD=54.3482, CC=0.5599, SCD=1.5095, SSIM=0.5290, MS_SSIM=0.5706, VIF=0.4084 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G3_vs_G3-L1_match_G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-L1_match_G3_vs_G3-G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G0
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G0-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G0-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3744, MI=4.4860, FMI=0.7431, PSNR=13.4395, Qabf=0.8239, Nabf=0.0280, AG=18.8787, SF=44.5867, SD=54.4198, CC=0.5597, SCD=1.5089, SSIM=0.5287, MS_SSIM=0.5702, VIF=0.4118 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G0-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G0-G0`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G1-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G1-G1 | G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3738, MI=4.4414, FMI=0.7394, PSNR=13.4405, Qabf=0.8239, Nabf=0.0284, AG=18.8770, SF=44.5849, SD=54.4162, CC=0.5597, SCD=1.5061, SSIM=0.5287, MS_SSIM=0.5703, VIF=0.4101 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G1-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G1-G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G2-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G2-G2 | G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3749, MI=4.4068, FMI=0.7328, PSNR=13.4431, Qabf=0.8238, Nabf=0.0290, AG=18.8779, SF=44.5714, SD=54.4070, CC=0.5599, SCD=1.5079, SSIM=0.5287, MS_SSIM=0.5705, VIF=0.4085 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G2-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G2-G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G3
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G3-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G3-G3 | G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3741, MI=4.4098, FMI=0.7342, PSNR=13.4490, Qabf=0.8239, Nabf=0.0238, AG=18.8156, SF=44.4749, SD=54.3482, CC=0.5599, SCD=1.5095, SSIM=0.5290, MS_SSIM=0.5706, VIF=0.4084 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G3-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_G3-G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G1-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G1-L1_match_G1 | L1_match_G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3742, MI=4.4853, FMI=0.7429, PSNR=13.4397, Qabf=0.8239, Nabf=0.0280, AG=18.8784, SF=44.5860, SD=54.4195, CC=0.5597, SCD=1.5095, SSIM=0.5287, MS_SSIM=0.5702, VIF=0.4118 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G1-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G1-L1_match_G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G2-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G2-L1_match_G2 | L1_match_G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3740, MI=4.4847, FMI=0.7426, PSNR=13.4399, Qabf=0.8239, Nabf=0.0279, AG=18.8779, SF=44.5850, SD=54.4189, CC=0.5597, SCD=1.5102, SSIM=0.5287, MS_SSIM=0.5702, VIF=0.4118 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G2-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G2-L1_match_G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G3
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G3-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G3-L1_match_G3 | L1_match_G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3740, MI=4.4848, FMI=0.7431, PSNR=13.4399, Qabf=0.8239, Nabf=0.0280, AG=18.8779, SF=44.5854, SD=54.4192, CC=0.5597, SCD=1.5106, SSIM=0.5287, MS_SSIM=0.5703, VIF=0.4118 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G3-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-V2-H_vs_L1_match_G3-L1_match_G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G1-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3872, MI=4.1714, FMI=0.7016, PSNR=13.4393, Qabf=0.8209, Nabf=0.0295, AG=19.0170, SF=44.8107, SD=54.4264, CC=0.5599, SCD=1.4154, SSIM=0.5256, MS_SSIM=0.5704, VIF=0.3921 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G1-G1 | G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3867, MI=4.1187, FMI=0.6980, PSNR=13.4408, Qabf=0.8210, Nabf=0.0293, AG=19.0130, SF=44.8143, SD=54.4264, CC=0.5601, SCD=1.4208, SSIM=0.5255, MS_SSIM=0.5706, VIF=0.3900 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G1-G0`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G1-G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G2-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3872, MI=4.1714, FMI=0.7016, PSNR=13.4393, Qabf=0.8209, Nabf=0.0295, AG=19.0170, SF=44.8107, SD=54.4264, CC=0.5599, SCD=1.4154, SSIM=0.5256, MS_SSIM=0.5704, VIF=0.3921 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G2-G2 | G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3873, MI=4.0807, FMI=0.6922, PSNR=13.4450, Qabf=0.8210, Nabf=0.0298, AG=19.0119, SF=44.7991, SD=54.4151, CC=0.5603, SCD=1.4277, SSIM=0.5256, MS_SSIM=0.5708, VIF=0.3881 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G2-G0`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G2-G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G3
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G3-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3872, MI=4.1714, FMI=0.7016, PSNR=13.4393, Qabf=0.8209, Nabf=0.0295, AG=19.0170, SF=44.8107, SD=54.4264, CC=0.5599, SCD=1.4154, SSIM=0.5256, MS_SSIM=0.5704, VIF=0.3921 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G3-G3 | G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3863, MI=4.0835, FMI=0.6921, PSNR=13.4527, Qabf=0.8211, Nabf=0.0243, AG=18.9341, SF=44.6790, SD=54.3390, CC=0.5604, SCD=1.4286, SSIM=0.5260, MS_SSIM=0.5710, VIF=0.3881 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G3-G0`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-G0_vs_G3-G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G1_vs_G1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G1_vs_G1-L1_match_G1 | L1_match_G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3867, MI=4.1699, FMI=0.7018, PSNR=13.4398, Qabf=0.8209, Nabf=0.0294, AG=19.0163, SF=44.8100, SD=54.4255, CC=0.5599, SCD=1.4168, SSIM=0.5256, MS_SSIM=0.5704, VIF=0.3922 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G1_vs_G1-G1 | G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3867, MI=4.1187, FMI=0.6980, PSNR=13.4408, Qabf=0.8210, Nabf=0.0293, AG=19.0130, SF=44.8143, SD=54.4264, CC=0.5601, SCD=1.4208, SSIM=0.5255, MS_SSIM=0.5706, VIF=0.3900 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G1_vs_G1-L1_match_G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G1_vs_G1-G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G2_vs_G2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G2_vs_G2-L1_match_G2 | L1_match_G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3863, MI=4.1704, FMI=0.7014, PSNR=13.4403, Qabf=0.8209, Nabf=0.0294, AG=19.0154, SF=44.8086, SD=54.4236, CC=0.5600, SCD=1.4176, SSIM=0.5256, MS_SSIM=0.5705, VIF=0.3922 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G2_vs_G2-G2 | G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3873, MI=4.0807, FMI=0.6922, PSNR=13.4450, Qabf=0.8210, Nabf=0.0298, AG=19.0119, SF=44.7991, SD=54.4151, CC=0.5603, SCD=1.4277, SSIM=0.5256, MS_SSIM=0.5708, VIF=0.3881 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G2_vs_G2-L1_match_G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G2_vs_G2-G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G3_vs_G3
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G3_vs_G3-L1_match_G3 | L1_match_G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3861, MI=4.1698, FMI=0.7018, PSNR=13.4405, Qabf=0.8209, Nabf=0.0294, AG=19.0152, SF=44.8079, SD=54.4233, CC=0.5600, SCD=1.4184, SSIM=0.5256, MS_SSIM=0.5705, VIF=0.3922 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G3_vs_G3-G3 | G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3863, MI=4.0835, FMI=0.6921, PSNR=13.4527, Qabf=0.8211, Nabf=0.0243, AG=18.9341, SF=44.6790, SD=54.3390, CC=0.5604, SCD=1.4286, SSIM=0.5260, MS_SSIM=0.5710, VIF=0.3881 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G3_vs_G3-L1_match_G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-L1_match_G3_vs_G3-G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G0
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G0-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G0-G0 | G0 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3872, MI=4.1714, FMI=0.7016, PSNR=13.4393, Qabf=0.8209, Nabf=0.0295, AG=19.0170, SF=44.8107, SD=54.4264, CC=0.5599, SCD=1.4154, SSIM=0.5256, MS_SSIM=0.5704, VIF=0.3921 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G0-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G0-G0`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G1-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G1-G1 | G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3867, MI=4.1187, FMI=0.6980, PSNR=13.4408, Qabf=0.8210, Nabf=0.0293, AG=19.0130, SF=44.8143, SD=54.4264, CC=0.5601, SCD=1.4208, SSIM=0.5255, MS_SSIM=0.5706, VIF=0.3900 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G1-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G1-G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G2-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G2-G2 | G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3873, MI=4.0807, FMI=0.6922, PSNR=13.4450, Qabf=0.8210, Nabf=0.0298, AG=19.0119, SF=44.7991, SD=54.4151, CC=0.5603, SCD=1.4277, SSIM=0.5256, MS_SSIM=0.5708, VIF=0.3881 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G2-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G2-G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G3
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G3-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G3-G3 | G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3863, MI=4.0835, FMI=0.6921, PSNR=13.4527, Qabf=0.8211, Nabf=0.0243, AG=18.9341, SF=44.6790, SD=54.3390, CC=0.5604, SCD=1.4286, SSIM=0.5260, MS_SSIM=0.5710, VIF=0.3881 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G3-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_G3-G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G1-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G1-L1_match_G1 | L1_match_G1 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3867, MI=4.1699, FMI=0.7018, PSNR=13.4398, Qabf=0.8209, Nabf=0.0294, AG=19.0163, SF=44.8100, SD=54.4255, CC=0.5599, SCD=1.4168, SSIM=0.5256, MS_SSIM=0.5704, VIF=0.3922 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G1-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G1-L1_match_G1`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G2
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G2-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G2-L1_match_G2 | L1_match_G2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3863, MI=4.1704, FMI=0.7014, PSNR=13.4403, Qabf=0.8209, Nabf=0.0294, AG=19.0154, SF=44.8086, SD=54.4236, CC=0.5600, SCD=1.4176, SSIM=0.5256, MS_SSIM=0.5705, VIF=0.3922 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G2-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G2-L1_match_G2`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
+## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G3
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G3-V2-H | V2-H | diagnostic_fixed_subset | val@0 | 32 | EN=7.3575, MI=4.5738, FMI=0.7575, PSNR=13.4418, Qabf=0.8238, Nabf=0.0287, AG=18.7880, SF=44.4879, SD=54.4329, CC=0.5600, SCD=1.5590, SSIM=0.5299, MS_SSIM=0.5706, VIF=0.4162 |
+| QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G3-L1_match_G3 | L1_match_G3 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3861, MI=4.1698, FMI=0.7018, PSNR=13.4405, Qabf=0.8209, Nabf=0.0294, AG=19.0152, SF=44.8079, SD=54.4233, CC=0.5600, SCD=1.4184, SSIM=0.5256, MS_SSIM=0.5705, VIF=0.3922 |
+
+来源：
+
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G3-V2-H`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.010-V2-H_vs_L1_match_G3-L1_match_G3`：`test_result/e2_gradient_tolerance_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
 ## QXS-E2-ICCR-SCREEN-V1-VAL200-OFFSET200
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
