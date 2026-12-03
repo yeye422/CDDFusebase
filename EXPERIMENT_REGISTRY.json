@@ -39173,6 +39173,406 @@
           ]
         }
       }
+    },
+    {
+      "id": "QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Base",
+      "comparable_group": "QXS-E2-MCRL-V31-SEED42-P0-PROBE",
+      "dataset": "QXS-SAROPT",
+      "method": "P0-Base",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v31/p0_probe/P0-Base",
+      "metadata_path": "test_result/e2_mcrl_v31/p0_probe/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v31/p0_probe/P0-Base/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "training_metadata": "models/e2_mcrl_v2/seed42/V2-H/run_metadata.json",
+      "training_metadata_sha256": "5396c4ebe41beaa042490382d1ed1a26441c1a0e2cb33f20794f2ab1dc2723ba",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.322795523294237,
+        "MI": 4.579566753917494,
+        "FMI": 0.7548396188399715,
+        "PSNR": 13.751789551793985,
+        "Qabf": 0.8238668613787773,
+        "Nabf": 0.02865786338293925,
+        "AG": 18.76608567312112,
+        "SF": 44.630456138471125,
+        "SD": 53.983854666540786,
+        "CC": 0.5567942503264739,
+        "SCD": 1.538832752187846,
+        "SSIM": 0.5309988906172388,
+        "MS_SSIM": 0.5815071792169173,
+        "VIF": 0.4163156358499265
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v31/p0_probe/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "P0-Base",
+            "EN"
+          ],
+          "MI": [
+            "P0-Base",
+            "MI"
+          ],
+          "FMI": [
+            "P0-Base",
+            "FMI"
+          ],
+          "PSNR": [
+            "P0-Base",
+            "PSNR"
+          ],
+          "Qabf": [
+            "P0-Base",
+            "Qabf"
+          ],
+          "Nabf": [
+            "P0-Base",
+            "Nabf"
+          ],
+          "AG": [
+            "P0-Base",
+            "AG"
+          ],
+          "SF": [
+            "P0-Base",
+            "SF"
+          ],
+          "SD": [
+            "P0-Base",
+            "SD"
+          ],
+          "CC": [
+            "P0-Base",
+            "CC"
+          ],
+          "SCD": [
+            "P0-Base",
+            "SCD"
+          ],
+          "SSIM": [
+            "P0-Base",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "P0-Base",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "P0-Base",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Amp",
+      "comparable_group": "QXS-E2-MCRL-V31-SEED42-P0-PROBE",
+      "dataset": "QXS-SAROPT",
+      "method": "P0-Amp",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v31/p0_probe/P0-Amp",
+      "metadata_path": "test_result/e2_mcrl_v31/p0_probe/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v31/p0_probe/P0-Amp/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "training_metadata": "models/e2_mcrl_v2/seed42/V2-H/run_metadata.json",
+      "training_metadata_sha256": "5396c4ebe41beaa042490382d1ed1a26441c1a0e2cb33f20794f2ab1dc2723ba",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.389309138721096,
+        "MI": 3.21130791145618,
+        "FMI": 0.7241782608753872,
+        "PSNR": 13.894457342494732,
+        "Qabf": 0.8177106898757035,
+        "Nabf": 0.03050533994446501,
+        "AG": 18.7680502281346,
+        "SF": 44.55598610477108,
+        "SD": 54.290617265458586,
+        "CC": 0.5905492413269107,
+        "SCD": 1.7834499532987536,
+        "SSIM": 0.5314424192815345,
+        "MS_SSIM": 0.5986928508774171,
+        "VIF": 0.34864534150252396
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v31/p0_probe/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "P0-Amp",
+            "EN"
+          ],
+          "MI": [
+            "P0-Amp",
+            "MI"
+          ],
+          "FMI": [
+            "P0-Amp",
+            "FMI"
+          ],
+          "PSNR": [
+            "P0-Amp",
+            "PSNR"
+          ],
+          "Qabf": [
+            "P0-Amp",
+            "Qabf"
+          ],
+          "Nabf": [
+            "P0-Amp",
+            "Nabf"
+          ],
+          "AG": [
+            "P0-Amp",
+            "AG"
+          ],
+          "SF": [
+            "P0-Amp",
+            "SF"
+          ],
+          "SD": [
+            "P0-Amp",
+            "SD"
+          ],
+          "CC": [
+            "P0-Amp",
+            "CC"
+          ],
+          "SCD": [
+            "P0-Amp",
+            "SCD"
+          ],
+          "SSIM": [
+            "P0-Amp",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "P0-Amp",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "P0-Amp",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Rad",
+      "comparable_group": "QXS-E2-MCRL-V31-SEED42-P0-PROBE",
+      "dataset": "QXS-SAROPT",
+      "method": "P0-Rad",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v31/p0_probe/P0-Rad",
+      "metadata_path": "test_result/e2_mcrl_v31/p0_probe/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v31/p0_probe/P0-Rad/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "training_metadata": "models/e2_mcrl_v2/seed42/V2-H/run_metadata.json",
+      "training_metadata_sha256": "5396c4ebe41beaa042490382d1ed1a26441c1a0e2cb33f20794f2ab1dc2723ba",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.303344567922954,
+        "MI": 3.932106109365337,
+        "FMI": 0.6271905642689022,
+        "PSNR": 13.88706012765449,
+        "Qabf": 0.7984623984087682,
+        "Nabf": 0.023332870518615628,
+        "AG": 17.96003977526159,
+        "SF": 43.921552064754906,
+        "SD": 53.11621640383182,
+        "CC": 0.5591922626722208,
+        "SCD": 1.3416076739028266,
+        "SSIM": 0.5240758951721645,
+        "MS_SSIM": 0.5858072119564318,
+        "VIF": 0.30495360230870594
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v31/p0_probe/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "P0-Rad",
+            "EN"
+          ],
+          "MI": [
+            "P0-Rad",
+            "MI"
+          ],
+          "FMI": [
+            "P0-Rad",
+            "FMI"
+          ],
+          "PSNR": [
+            "P0-Rad",
+            "PSNR"
+          ],
+          "Qabf": [
+            "P0-Rad",
+            "Qabf"
+          ],
+          "Nabf": [
+            "P0-Rad",
+            "Nabf"
+          ],
+          "AG": [
+            "P0-Rad",
+            "AG"
+          ],
+          "SF": [
+            "P0-Rad",
+            "SF"
+          ],
+          "SD": [
+            "P0-Rad",
+            "SD"
+          ],
+          "CC": [
+            "P0-Rad",
+            "CC"
+          ],
+          "SCD": [
+            "P0-Rad",
+            "SCD"
+          ],
+          "SSIM": [
+            "P0-Rad",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "P0-Rad",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "P0-Rad",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-AR",
+      "comparable_group": "QXS-E2-MCRL-V31-SEED42-P0-PROBE",
+      "dataset": "QXS-SAROPT",
+      "method": "P0-AR",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 200,
+      "task": "fusion",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/e2_mcrl_v31/p0_probe/P0-AR",
+      "metadata_path": "test_result/e2_mcrl_v31/p0_probe/run_metadata.json",
+      "raw_metrics": "test_result/e2_mcrl_v31/p0_probe/P0-AR/metrics.csv",
+      "split_manifest": "configs/e2_drpr_v21_val200_seed20261202.json",
+      "split_manifest_sha256": "de4a6bd2cca7ec4cdfd208510e8cb29582cc67b190d6be6888b0634fd5f69562",
+      "checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+      "checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+      "training_metadata": "models/e2_mcrl_v2/seed42/V2-H/run_metadata.json",
+      "training_metadata_sha256": "5396c4ebe41beaa042490382d1ed1a26441c1a0e2cb33f20794f2ab1dc2723ba",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.37010412675285,
+        "MI": 3.2877255197555972,
+        "FMI": 0.6535283957045838,
+        "PSNR": 13.961862584035769,
+        "Qabf": 0.8067858070147844,
+        "Nabf": 0.02397080347210979,
+        "AG": 18.173008669111358,
+        "SF": 43.98897424776669,
+        "SD": 53.605080969455884,
+        "CC": 0.5831517778133276,
+        "SCD": 1.6877746070698265,
+        "SSIM": 0.5306058040578285,
+        "MS_SSIM": 0.598710827048782,
+        "VIF": 0.3142857700236065
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_mcrl_v31/p0_probe/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "P0-AR",
+            "EN"
+          ],
+          "MI": [
+            "P0-AR",
+            "MI"
+          ],
+          "FMI": [
+            "P0-AR",
+            "FMI"
+          ],
+          "PSNR": [
+            "P0-AR",
+            "PSNR"
+          ],
+          "Qabf": [
+            "P0-AR",
+            "Qabf"
+          ],
+          "Nabf": [
+            "P0-AR",
+            "Nabf"
+          ],
+          "AG": [
+            "P0-AR",
+            "AG"
+          ],
+          "SF": [
+            "P0-AR",
+            "SF"
+          ],
+          "SD": [
+            "P0-AR",
+            "SD"
+          ],
+          "CC": [
+            "P0-AR",
+            "CC"
+          ],
+          "SCD": [
+            "P0-AR",
+            "SCD"
+          ],
+          "SSIM": [
+            "P0-AR",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "P0-AR",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "P0-AR",
+            "VIF"
+          ]
+        }
+      }
     }
   ]
 }

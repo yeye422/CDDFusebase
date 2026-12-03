@@ -1155,6 +1155,22 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-MCRL-V2-SEED42-VAL200-V2-H`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
 - `QXS-E2-MCRL-V2-SEED42-VAL200-V2-HD`：`test_result/e2_mcrl_v2/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-HD/epoch_001.pth`。
 
+## QXS-E2-MCRL-V31-SEED42-P0-PROBE
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Base | P0-Base | diagnostic_fixed_subset | val@0 | 200 | 0.7548 | 0.8239 | 0.0287 | 0.5310 | 0.5815 | 0.4163 |
+| QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Amp | P0-Amp | diagnostic_fixed_subset | val@0 | 200 | 0.7242 | 0.8177 | 0.0305 | 0.5314 | 0.5987 | 0.3486 |
+| QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Rad | P0-Rad | diagnostic_fixed_subset | val@0 | 200 | 0.6272 | 0.7985 | 0.0233 | 0.5241 | 0.5858 | 0.3050 |
+| QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-AR | P0-AR | diagnostic_fixed_subset | val@0 | 200 | 0.6535 | 0.8068 | 0.0240 | 0.5306 | 0.5987 | 0.3143 |
+
+来源：
+
+- `QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Base`：`test_result/e2_mcrl_v31/p0_probe/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Amp`：`test_result/e2_mcrl_v31/p0_probe/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-Rad`：`test_result/e2_mcrl_v31/p0_probe/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-E2-MCRL-V31-SEED42-P0-PROBE-P0-AR`：`test_result/e2_mcrl_v31/p0_probe/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+
 ## QXS-E2-MRCF-V11-SEED42-SMOKE
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
