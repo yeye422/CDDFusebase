@@ -1,0 +1,13 @@
+{
+  "route": "stop_scfr_residual_reconstruction",
+  "arms": {
+    "Head-All": {
+      "passed": false,
+      "loss_down_quality_decline": true
+    },
+    "Head-Side": {
+      "passed": false,
+      "loss_down_quality_decline": true
+    }
+  }
+}

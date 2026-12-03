@@ -1,0 +1,92 @@
+{
+  "arm": "Head-Side",
+  "checkpoint": "models/e2_scfr_j_p1_v1/seed42/Head-Side/head.pth",
+  "checkpoint_sha256": "5b4c87b5e96b03a807bd194071c719c5f12769f7ab7af590ea9bf330c8a5e364",
+  "parent_checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+  "parent_checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+  "split_manifest": "models/e2_scfr_j_p1_v1/seed42/split_manifest.json",
+  "split_manifest_sha256": "83ffd448f6cf8ee6ac6599a354a92266ea49570693ba6cb97406fda0d01535a5",
+  "updates": 100,
+  "samples": 800,
+  "trainable_keys": [
+    "side_head"
+  ],
+  "trainable_parameters": 576,
+  "learning_rates": {
+    "side_head": 0.0001
+  },
+  "weight_decay": 0.0001,
+  "adamw_betas": [
+    0.9,
+    0.999
+  ],
+  "accumulation_steps": 4,
+  "batch_size": 2,
+  "augmentation_seed": 42,
+  "dataset_config": {
+    "patch_size": 256,
+    "invalid_threshold": 0,
+    "min_valid_fraction": 0.9
+  },
+  "clip_grad": 1.0,
+  "lambda_r": 0.20870825796016754,
+  "gradient_weight": 10.0,
+  "precision": "bf16_forward_fp32_loss",
+  "device": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "capability": [
+      8,
+      9
+    ],
+    "total_memory": 17175150592,
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "head_change": {
+    "O": {
+      "scale": 1.0808654045676238,
+      "orthogonal_change_from_initial": 0.3116990233982295,
+      "relative_change": 0.32201784864087196
+    },
+    "C": {
+      "scale": 1.0,
+      "orthogonal_change_from_initial": 0.0,
+      "relative_change": 0.0
+    },
+    "S": {
+      "scale": 1.1375399195922853,
+      "orthogonal_change_from_initial": 0.5543521661505244,
+      "relative_change": 0.571159831918554
+    }
+  },
+  "metrics": {
+    "intensity": 0.09869036749005318,
+    "weighted_gradient": 0.6902464362978935,
+    "weighted_relation": 0.006827606965089217,
+    "total": 0.7957644098997116
+  },
+  "p0_metadata_sha256": "0460580457e4c2a5d1c0ceb45abfb15b8f4403155381f8f57a24b255dc77f390",
+  "source_sha256": {
+    "run_e2_scfr_j_p1.py": "333a48af6a19d2fe9e54922586cb5e6d703bf4afbce2077544fd9277492c2099",
+    "run_e2_scfr_readout_probe.py": "90704d3aac4d6e26ac0d743335d15d7a71403b79fc116e46dc67a129940760d9",
+    "e2_scfr.py": "8f9605ec235d61d3964b9bc77d7e8f699c416b9e665602b619c95d7c52f8a872",
+    "e2_scfr_diagnostics.py": "21bf570f99d66fabb9bce99bfd8a5a355a4c7f38d1cab5101700d4f7773f7fa1",
+    "e2_scfr_evaluation.py": "6fe62d07ede5ee1cd15c094203fd8468c75323d0ccc96c0dab44f3f7ab9c2848",
+    "e2_scfr_projection.py": "747b0ffe92f203fc9eeb660cbd10d52562950fa13aba6ae9cbb2f0109dc633c4",
+    "run_dcfd_frozen.py": "6f9289c7b22e2a6bc0a9b7cee8d52ec7f402bc0564fe0242ad6737bee6954313",
+    "run_dpca_sourcewise.py": "026b06b1ef6b0323c3889e473e0632ff8fe651a49d99671d45947dabbae3433b",
+    "run_e2_iccr_screen.py": "e8657b62ae5900f0e9eaa15b7326b121f4d93fdf9f8bea2851d9ee15b3624009",
+    "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+    "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+    "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+    "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+    "e2_mcrl_v2_loss.py": "e42a9ffdc0a3f503b0c239ca602f1c2b3e61d26a45d73fab10ef63a6868094f5",
+    "e2_mcrl_loss.py": "50fd548130b129ed0c674b9794cf5c93443955c4f07d2d6c4cb71eb23e711710",
+    "utils/loss.py": "ece14f163541982a1f3e92a7964c5ad57670e1b0e99e1e0cb299c7e3135c9ebc",
+    "utils/fusion_metrics.py": "a9bd272a90a69c8162f00eb2e79cdb8e8046459b2e0dc5c17eeacf3e9be7fb74",
+    "utils/reference_metrics.py": "0503957123ddfbbafdf52b6991a0abad4eaff86e91e4fa6fc6cd98401b429a6c",
+    "utils/Evaluator.py": "061cf9d05b5698002f738f1715402ec3e7e3439516a3bebed1d1dc012afe6f83",
+    "run_e2_mcrl_pilot.py": "fe41b5d11e9b15e4b1ec0fda92d4c25d0aea29f2075447288225f7b98d0c7e35",
+    "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8"
+  }
+}

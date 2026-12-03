@@ -601,6 +601,11 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/O4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-O4`：SCFR-J O4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-matched |
 | `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/S4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-S4`：SCFR-J S4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-matched |
 | `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/OS4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-OS4`：SCFR-J OS4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-matched |
+| `models/e2_scfr_j_p1_v1/seed42/Head-All` | `QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-All`：Head-All | training_complete | QXS-SAROPT / train@0 | 800 | QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-All |
+| `models/e2_scfr_j_p1_v1/seed42/Head-Side` | `QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-Side`：Head-Side | training_complete | QXS-SAROPT / train@0 | 800 | QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-Side |
+| `test_result/e2_scfr_j_p1_v1/val200_20261204/SCFR-J` | `QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-SCFR-J`：SCFR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402 |
+| `test_result/e2_scfr_j_p1_v1/val200_20261204/Head-All` | `QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-Head-All`：Head-All | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402 |
+| `test_result/e2_scfr_j_p1_v1/val200_20261204/Head-Side` | `QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-Head-Side`：Head-Side | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402 |
 
 ## 当前 SPD 主线目录
 

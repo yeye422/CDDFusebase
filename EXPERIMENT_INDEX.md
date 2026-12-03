@@ -2035,6 +2035,40 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-S4`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
 - `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-OS4`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
 
+## QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-SCFR-J | SCFR-J | validation_complete | val@0 | 200 | EN=7.3142, MI=4.5784, FMI=0.7470, PSNR=13.7809, Qabf=0.8240, Nabf=0.0180, AG=18.5631, SF=44.1940, SD=53.4224, CC=0.5571, SCD=1.5135, SSIM=0.5327, MS_SSIM=0.5823, VIF=0.4172 |
+| QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-Head-All | Head-All | validation_complete | val@0 | 200 | EN=7.3207, MI=4.6091, FMI=0.7515, PSNR=13.7493, Qabf=0.8240, Nabf=0.0255, AG=18.6886, SF=44.4312, SD=53.7349, CC=0.5566, SCD=1.5211, SSIM=0.5324, MS_SSIM=0.5816, VIF=0.4182 |
+| QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-Head-Side | Head-Side | validation_complete | val@0 | 200 | EN=7.3206, MI=4.5769, FMI=0.7485, PSNR=13.7628, Qabf=0.8240, Nabf=0.0250, AG=18.6818, SF=44.3890, SD=53.6308, CC=0.5572, SCD=1.5313, SSIM=0.5324, MS_SSIM=0.5821, VIF=0.4176 |
+
+来源：
+
+- `QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-SCFR-J`：`test_result/e2_scfr_j_p1_v1/val200_20261204/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-Head-All`：`test_result/e2_scfr_j_p1_v1/val200_20261204/registry_metrics.json`；checkpoint `models/e2_scfr_j_p1_v1/seed42/Head-All/head.pth`。
+- `QXS-E2-SCFR-J-P1-evaluate-80E7F8F2D402-Head-Side`：`test_result/e2_scfr_j_p1_v1/val200_20261204/registry_metrics.json`；checkpoint `models/e2_scfr_j_p1_v1/seed42/Head-Side/head.pth`。
+
+## QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-All
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-All | Head-All | training_complete | train@0 | 800 | intensity=0.0987, weighted_gradient=0.6889, weighted_relation=0.0070, total=0.7946 |
+
+来源：
+
+- `QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-All`：`models/e2_scfr_j_p1_v1/seed42/Head-All/run_metadata.json`；checkpoint `models/e2_scfr_j_p1_v1/seed42/Head-All/head.pth`。
+
+## QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-Side
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-Side | Head-Side | training_complete | train@0 | 800 | intensity=0.0987, weighted_gradient=0.6902, weighted_relation=0.0068, total=0.7958 |
+
+来源：
+
+- `QXS-E2-SCFR-J-P1-train-83EE368FE4AF-Head-Side`：`models/e2_scfr_j_p1_v1/seed42/Head-Side/run_metadata.json`；checkpoint `models/e2_scfr_j_p1_v1/seed42/Head-Side/head.pth`。
+
 ## QXS-E2-SCFR-V1-TRAIN-SCFR-A
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
