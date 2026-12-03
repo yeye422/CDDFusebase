@@ -1,6 +1,6 @@
 # 测试输出目录记录
 
-更新时间：2026-12-03  
+更新时间：2026-12-04  
 来源：`EXPERIMENT_REGISTRY.json`（自动生成，请勿手工修改表格）
 
 ## 维护规则
@@ -591,6 +591,16 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_scfr_v1/val200/V2-H` | `QXS-E2-SCFR-V1-VAL200-C4371C792A83-V2-H`：V2-H | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-V1-VAL200-C4371C792A83 |
 | `test_result/e2_scfr_v1/val200/SCFR-A` | `QXS-E2-SCFR-V1-VAL200-C4371C792A83-SCFR-A`：SCFR-A | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-V1-VAL200-C4371C792A83 |
 | `test_result/e2_scfr_v1/val200/SCFR-J` | `QXS-E2-SCFR-V1-VAL200-C4371C792A83-SCFR-J`：SCFR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-SCFR-V1-VAL200-C4371C792A83 |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/Normal` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-Normal`：SCFR-J Normal | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O2` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O2`：SCFR-J O2 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O4`：SCFR-J O4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O8` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O8`：SCFR-J O8 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/S4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-S4`：SCFR-J S4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/OS4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-OS4`：SCFR-J OS4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/Normal` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-Normal`：SCFR-J Normal | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-matched |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/O4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-O4`：SCFR-J O4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-matched |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/S4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-S4`：SCFR-J S4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-matched |
+| `test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/OS4` | `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-OS4`：SCFR-J OS4 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-SCFR-J-P0-screen-1AA643548153-matched |
 
 ## 当前 SPD 主线目录
 

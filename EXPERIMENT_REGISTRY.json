@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "rules": {
     "comparability": "Only rows with the same comparable_group may be placed in one quantitative comparison table.",
     "required_for_new_evaluation": [
@@ -59783,6 +59783,1466 @@
           ],
           "VIF": [
             "SCFR-J",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-Normal",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed",
+      "method": "SCFR-J Normal",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/Normal",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/Normal/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.350395985154449,
+        "MI": 4.576470703508635,
+        "FMI": 0.7441568868216901,
+        "PSNR": 13.464176421800524,
+        "Qabf": 0.8240447937500954,
+        "Nabf": 0.017895779742443055,
+        "AG": 18.58105073680257,
+        "SF": 44.044825430827956,
+        "SD": 53.84925254478627,
+        "CC": 0.5601072842047485,
+        "SCD": 1.5296433400884737,
+        "SSIM": 0.5312783041513582,
+        "MS_SSIM": 0.571858750149136,
+        "VIF": 0.4174527568868605
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "fixed",
+            "Normal",
+            "EN"
+          ],
+          "MI": [
+            "fixed",
+            "Normal",
+            "MI"
+          ],
+          "FMI": [
+            "fixed",
+            "Normal",
+            "FMI"
+          ],
+          "PSNR": [
+            "fixed",
+            "Normal",
+            "PSNR"
+          ],
+          "Qabf": [
+            "fixed",
+            "Normal",
+            "Qabf"
+          ],
+          "Nabf": [
+            "fixed",
+            "Normal",
+            "Nabf"
+          ],
+          "AG": [
+            "fixed",
+            "Normal",
+            "AG"
+          ],
+          "SF": [
+            "fixed",
+            "Normal",
+            "SF"
+          ],
+          "SD": [
+            "fixed",
+            "Normal",
+            "SD"
+          ],
+          "CC": [
+            "fixed",
+            "Normal",
+            "CC"
+          ],
+          "SCD": [
+            "fixed",
+            "Normal",
+            "SCD"
+          ],
+          "SSIM": [
+            "fixed",
+            "Normal",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "fixed",
+            "Normal",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "fixed",
+            "Normal",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O2",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed",
+      "method": "SCFR-J O2",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O2",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O2/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.352572653416263,
+        "MI": 4.5465392707716425,
+        "FMI": 0.7431271762353842,
+        "PSNR": 13.463798444489015,
+        "Qabf": 0.8239774292227445,
+        "Nabf": 0.019576898985029047,
+        "AG": 18.604340693844506,
+        "SF": 44.08844434924471,
+        "SD": 53.8975522495757,
+        "CC": 0.5604753639277875,
+        "SCD": 1.5456654501388836,
+        "SSIM": 0.531393686088412,
+        "MS_SSIM": 0.5720439727791011,
+        "VIF": 0.41702995088420736
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "fixed",
+            "O2",
+            "EN"
+          ],
+          "MI": [
+            "fixed",
+            "O2",
+            "MI"
+          ],
+          "FMI": [
+            "fixed",
+            "O2",
+            "FMI"
+          ],
+          "PSNR": [
+            "fixed",
+            "O2",
+            "PSNR"
+          ],
+          "Qabf": [
+            "fixed",
+            "O2",
+            "Qabf"
+          ],
+          "Nabf": [
+            "fixed",
+            "O2",
+            "Nabf"
+          ],
+          "AG": [
+            "fixed",
+            "O2",
+            "AG"
+          ],
+          "SF": [
+            "fixed",
+            "O2",
+            "SF"
+          ],
+          "SD": [
+            "fixed",
+            "O2",
+            "SD"
+          ],
+          "CC": [
+            "fixed",
+            "O2",
+            "CC"
+          ],
+          "SCD": [
+            "fixed",
+            "O2",
+            "SCD"
+          ],
+          "SSIM": [
+            "fixed",
+            "O2",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "fixed",
+            "O2",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "fixed",
+            "O2",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O4",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed",
+      "method": "SCFR-J O4",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O4",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O4/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.356986555715375,
+        "MI": 4.477401784641551,
+        "FMI": 0.726754253222947,
+        "PSNR": 13.462741079202598,
+        "Qabf": 0.8236593429111686,
+        "Nabf": 0.022817250260285808,
+        "AG": 18.651663822029303,
+        "SF": 44.17826835173809,
+        "SD": 53.995922604885294,
+        "CC": 0.5611852850173122,
+        "SCD": 1.5722640012071805,
+        "SSIM": 0.5315744610303337,
+        "MS_SSIM": 0.572374691491638,
+        "VIF": 0.4154285695895841
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "fixed",
+            "O4",
+            "EN"
+          ],
+          "MI": [
+            "fixed",
+            "O4",
+            "MI"
+          ],
+          "FMI": [
+            "fixed",
+            "O4",
+            "FMI"
+          ],
+          "PSNR": [
+            "fixed",
+            "O4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "fixed",
+            "O4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "fixed",
+            "O4",
+            "Nabf"
+          ],
+          "AG": [
+            "fixed",
+            "O4",
+            "AG"
+          ],
+          "SF": [
+            "fixed",
+            "O4",
+            "SF"
+          ],
+          "SD": [
+            "fixed",
+            "O4",
+            "SD"
+          ],
+          "CC": [
+            "fixed",
+            "O4",
+            "CC"
+          ],
+          "SCD": [
+            "fixed",
+            "O4",
+            "SCD"
+          ],
+          "SSIM": [
+            "fixed",
+            "O4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "fixed",
+            "O4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "fixed",
+            "O4",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O8",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed",
+      "method": "SCFR-J O8",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O8",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/O8/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.365826468633864,
+        "MI": 4.321652692527788,
+        "FMI": 0.7122384519218679,
+        "PSNR": 13.459997161791074,
+        "Qabf": 0.8224243597928089,
+        "Nabf": 0.02729115049128661,
+        "AG": 18.748850813438267,
+        "SF": 44.36336381975062,
+        "SD": 54.19542354977676,
+        "CC": 0.5625498490950478,
+        "SCD": 1.6070813006328502,
+        "SSIM": 0.531751745905704,
+        "MS_SSIM": 0.5729390705320717,
+        "VIF": 0.4098597798825151
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "fixed",
+            "O8",
+            "EN"
+          ],
+          "MI": [
+            "fixed",
+            "O8",
+            "MI"
+          ],
+          "FMI": [
+            "fixed",
+            "O8",
+            "FMI"
+          ],
+          "PSNR": [
+            "fixed",
+            "O8",
+            "PSNR"
+          ],
+          "Qabf": [
+            "fixed",
+            "O8",
+            "Qabf"
+          ],
+          "Nabf": [
+            "fixed",
+            "O8",
+            "Nabf"
+          ],
+          "AG": [
+            "fixed",
+            "O8",
+            "AG"
+          ],
+          "SF": [
+            "fixed",
+            "O8",
+            "SF"
+          ],
+          "SD": [
+            "fixed",
+            "O8",
+            "SD"
+          ],
+          "CC": [
+            "fixed",
+            "O8",
+            "CC"
+          ],
+          "SCD": [
+            "fixed",
+            "O8",
+            "SCD"
+          ],
+          "SSIM": [
+            "fixed",
+            "O8",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "fixed",
+            "O8",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "fixed",
+            "O8",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-S4",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed",
+      "method": "SCFR-J S4",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/S4",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/S4/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.363970128420734,
+        "MI": 4.51692708668981,
+        "FMI": 0.7455219979155108,
+        "PSNR": 13.426701301407546,
+        "Qabf": 0.823426937387987,
+        "Nabf": 0.032875002832097044,
+        "AG": 18.786274407794515,
+        "SF": 44.2992675858478,
+        "SD": 54.54483466696365,
+        "CC": 0.5611450026964875,
+        "SCD": 1.5309336217947078,
+        "SSIM": 0.5308870318208182,
+        "MS_SSIM": 0.5719053212888503,
+        "VIF": 0.41135161588236946
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "fixed",
+            "S4",
+            "EN"
+          ],
+          "MI": [
+            "fixed",
+            "S4",
+            "MI"
+          ],
+          "FMI": [
+            "fixed",
+            "S4",
+            "FMI"
+          ],
+          "PSNR": [
+            "fixed",
+            "S4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "fixed",
+            "S4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "fixed",
+            "S4",
+            "Nabf"
+          ],
+          "AG": [
+            "fixed",
+            "S4",
+            "AG"
+          ],
+          "SF": [
+            "fixed",
+            "S4",
+            "SF"
+          ],
+          "SD": [
+            "fixed",
+            "S4",
+            "SD"
+          ],
+          "CC": [
+            "fixed",
+            "S4",
+            "CC"
+          ],
+          "SCD": [
+            "fixed",
+            "S4",
+            "SCD"
+          ],
+          "SSIM": [
+            "fixed",
+            "S4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "fixed",
+            "S4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "fixed",
+            "S4",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-OS4",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed",
+      "method": "SCFR-J OS4",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/OS4",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/fixed/OS4/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.370322520308022,
+        "MI": 4.431334324930706,
+        "FMI": 0.7180416729323825,
+        "PSNR": 13.424490800088732,
+        "Qabf": 0.8230686045034998,
+        "Nabf": 0.03656053707530739,
+        "AG": 18.856261765094004,
+        "SF": 44.431399786721194,
+        "SD": 54.69037716426348,
+        "CC": 0.5621854506734665,
+        "SCD": 1.5685760039198873,
+        "SSIM": 0.5311665328468417,
+        "MS_SSIM": 0.5724134058132825,
+        "VIF": 0.40930454520776977
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "fixed",
+            "OS4",
+            "EN"
+          ],
+          "MI": [
+            "fixed",
+            "OS4",
+            "MI"
+          ],
+          "FMI": [
+            "fixed",
+            "OS4",
+            "FMI"
+          ],
+          "PSNR": [
+            "fixed",
+            "OS4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "fixed",
+            "OS4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "fixed",
+            "OS4",
+            "Nabf"
+          ],
+          "AG": [
+            "fixed",
+            "OS4",
+            "AG"
+          ],
+          "SF": [
+            "fixed",
+            "OS4",
+            "SF"
+          ],
+          "SD": [
+            "fixed",
+            "OS4",
+            "SD"
+          ],
+          "CC": [
+            "fixed",
+            "OS4",
+            "CC"
+          ],
+          "SCD": [
+            "fixed",
+            "OS4",
+            "SCD"
+          ],
+          "SSIM": [
+            "fixed",
+            "OS4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "fixed",
+            "OS4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "fixed",
+            "OS4",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-Normal",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-matched",
+      "method": "SCFR-J Normal",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/Normal",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/Normal/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.350395985154449,
+        "MI": 4.576470703508635,
+        "FMI": 0.7441568868216901,
+        "PSNR": 13.464176421800524,
+        "Qabf": 0.8240447937500954,
+        "Nabf": 0.017895779742443055,
+        "AG": 18.58105073680257,
+        "SF": 44.044825430827956,
+        "SD": 53.84925254478627,
+        "CC": 0.5601072842047485,
+        "SCD": 1.5296433400884737,
+        "SSIM": 0.5312783041513582,
+        "MS_SSIM": 0.571858750149136,
+        "VIF": 0.4174527568868605
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "matched",
+            "Normal",
+            "EN"
+          ],
+          "MI": [
+            "matched",
+            "Normal",
+            "MI"
+          ],
+          "FMI": [
+            "matched",
+            "Normal",
+            "FMI"
+          ],
+          "PSNR": [
+            "matched",
+            "Normal",
+            "PSNR"
+          ],
+          "Qabf": [
+            "matched",
+            "Normal",
+            "Qabf"
+          ],
+          "Nabf": [
+            "matched",
+            "Normal",
+            "Nabf"
+          ],
+          "AG": [
+            "matched",
+            "Normal",
+            "AG"
+          ],
+          "SF": [
+            "matched",
+            "Normal",
+            "SF"
+          ],
+          "SD": [
+            "matched",
+            "Normal",
+            "SD"
+          ],
+          "CC": [
+            "matched",
+            "Normal",
+            "CC"
+          ],
+          "SCD": [
+            "matched",
+            "Normal",
+            "SCD"
+          ],
+          "SSIM": [
+            "matched",
+            "Normal",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "matched",
+            "Normal",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "matched",
+            "Normal",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-O4",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-matched",
+      "method": "SCFR-J O4",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/O4",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/O4/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.356986555715375,
+        "MI": 4.477401784641551,
+        "FMI": 0.726754253222947,
+        "PSNR": 13.462741079202598,
+        "Qabf": 0.8236593429111686,
+        "Nabf": 0.022817250260285808,
+        "AG": 18.651663822029303,
+        "SF": 44.17826835173809,
+        "SD": 53.995922604885294,
+        "CC": 0.5611852850173122,
+        "SCD": 1.5722640012071805,
+        "SSIM": 0.5315744610303337,
+        "MS_SSIM": 0.572374691491638,
+        "VIF": 0.4154285695895841
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "matched",
+            "O4",
+            "EN"
+          ],
+          "MI": [
+            "matched",
+            "O4",
+            "MI"
+          ],
+          "FMI": [
+            "matched",
+            "O4",
+            "FMI"
+          ],
+          "PSNR": [
+            "matched",
+            "O4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "matched",
+            "O4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "matched",
+            "O4",
+            "Nabf"
+          ],
+          "AG": [
+            "matched",
+            "O4",
+            "AG"
+          ],
+          "SF": [
+            "matched",
+            "O4",
+            "SF"
+          ],
+          "SD": [
+            "matched",
+            "O4",
+            "SD"
+          ],
+          "CC": [
+            "matched",
+            "O4",
+            "CC"
+          ],
+          "SCD": [
+            "matched",
+            "O4",
+            "SCD"
+          ],
+          "SSIM": [
+            "matched",
+            "O4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "matched",
+            "O4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "matched",
+            "O4",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-S4",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-matched",
+      "method": "SCFR-J S4",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/S4",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/S4/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.354110959547762,
+        "MI": 4.575022435263222,
+        "FMI": 0.7496768303410237,
+        "PSNR": 13.465145514925284,
+        "Qabf": 0.8240094917995453,
+        "Nabf": 0.02150531113879963,
+        "AG": 18.641170153050155,
+        "SF": 44.11751705958805,
+        "SD": 54.04451438345434,
+        "CC": 0.5607799198708903,
+        "SCD": 1.5514697212356148,
+        "SSIM": 0.5312599420336293,
+        "MS_SSIM": 0.5721983358960921,
+        "VIF": 0.4174187981162712
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "matched",
+            "S4",
+            "EN"
+          ],
+          "MI": [
+            "matched",
+            "S4",
+            "MI"
+          ],
+          "FMI": [
+            "matched",
+            "S4",
+            "FMI"
+          ],
+          "PSNR": [
+            "matched",
+            "S4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "matched",
+            "S4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "matched",
+            "S4",
+            "Nabf"
+          ],
+          "AG": [
+            "matched",
+            "S4",
+            "AG"
+          ],
+          "SF": [
+            "matched",
+            "S4",
+            "SF"
+          ],
+          "SD": [
+            "matched",
+            "S4",
+            "SD"
+          ],
+          "CC": [
+            "matched",
+            "S4",
+            "CC"
+          ],
+          "SCD": [
+            "matched",
+            "S4",
+            "SCD"
+          ],
+          "SSIM": [
+            "matched",
+            "S4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "matched",
+            "S4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "matched",
+            "S4",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-OS4",
+      "comparable_group": "QXS-E2-SCFR-J-P0-screen-1AA643548153-matched",
+      "method": "SCFR-J OS4",
+      "dataset": "QXS-SAROPT",
+      "task": "engineering",
+      "status": "diagnostic_fixed_subset",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 32,
+      "selected_scene_ids": [
+        "220",
+        "837",
+        "1378",
+        "1897",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "8372",
+        "8834",
+        "9344",
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "19006",
+        "19683"
+      ],
+      "result_dir": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/OS4",
+      "metadata_path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/run_metadata.json",
+      "raw_metrics": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/matched/OS4/metrics.csv",
+      "checkpoint": "models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth",
+      "checkpoint_sha256": "02eb598ed5e242cc435401fafd4a97cbd5b2973a9caaf2c815a1d3fa0b47b3c3",
+      "split_manifest": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/split_manifest.json",
+      "split_manifest_sha256": "015324da47292507180fd6d73fb12762d5e63be333f60b3c72f8c6137dfe85d8",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "metrics": {
+        "EN": 7.357154257357582,
+        "MI": 4.549108234400599,
+        "FMI": 0.7452242204271085,
+        "PSNR": 13.463133860283023,
+        "Qabf": 0.8238649823007488,
+        "Nabf": 0.023876454543771103,
+        "AG": 18.67886136854748,
+        "SF": 44.19491596152355,
+        "SD": 54.113715098689255,
+        "CC": 0.5610733446444849,
+        "SCD": 1.5615967102519637,
+        "SSIM": 0.5313461429667825,
+        "MS_SSIM": 0.5723060999473465,
+        "VIF": 0.4170560881169896
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "matched",
+            "OS4",
+            "EN"
+          ],
+          "MI": [
+            "matched",
+            "OS4",
+            "MI"
+          ],
+          "FMI": [
+            "matched",
+            "OS4",
+            "FMI"
+          ],
+          "PSNR": [
+            "matched",
+            "OS4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "matched",
+            "OS4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "matched",
+            "OS4",
+            "Nabf"
+          ],
+          "AG": [
+            "matched",
+            "OS4",
+            "AG"
+          ],
+          "SF": [
+            "matched",
+            "OS4",
+            "SF"
+          ],
+          "SD": [
+            "matched",
+            "OS4",
+            "SD"
+          ],
+          "CC": [
+            "matched",
+            "OS4",
+            "CC"
+          ],
+          "SCD": [
+            "matched",
+            "OS4",
+            "SCD"
+          ],
+          "SSIM": [
+            "matched",
+            "OS4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "matched",
+            "OS4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "matched",
+            "OS4",
             "VIF"
           ]
         }

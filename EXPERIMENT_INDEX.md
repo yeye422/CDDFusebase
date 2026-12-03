@@ -1,6 +1,6 @@
 # 实验数据索引
 
-更新时间：2026-12-03  
+更新时间：2026-12-04  
 Schema：v1
 
 ## 使用规则
@@ -1998,6 +1998,42 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-SAR-DIRECTIONAL-V1-SEED42-VAL1000-REFERENCE-FMI-directional`：`test_result/e2_scratch_sar_directional_v1/val1000/seed42/directional/metrics.csv`；checkpoint `models/e2_scratch_sar_directional_v1/seed42/epoch_016.pth`。
 - `QXS-E2-SAR-DIRECTIONAL-V1-SEED42-VAL1000-REFERENCE-FMI-mean`：`test_result/e2_scratch_sar_directional_v1/val1000/seed42/mean/metrics.csv`；checkpoint `models/e2_scratch_sar_directional_v1/seed42/epoch_016.pth`。
 - `QXS-E2-SAR-DIRECTIONAL-V1-SEED42-VAL1000-REFERENCE-FMI-off`：`test_result/e2_scratch_sar_directional_v1/val1000/seed42/off/metrics.csv`；checkpoint `models/e2_scratch_sar_directional_v1/seed42/epoch_016.pth`。
+
+## QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-Normal | SCFR-J Normal | diagnostic_fixed_subset | val@0 | 32 | EN=7.3504, MI=4.5765, FMI=0.7442, PSNR=13.4642, Qabf=0.8240, Nabf=0.0179, AG=18.5811, SF=44.0448, SD=53.8493, CC=0.5601, SCD=1.5296, SSIM=0.5313, MS_SSIM=0.5719, VIF=0.4175 |
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O2 | SCFR-J O2 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3526, MI=4.5465, FMI=0.7431, PSNR=13.4638, Qabf=0.8240, Nabf=0.0196, AG=18.6043, SF=44.0884, SD=53.8976, CC=0.5605, SCD=1.5457, SSIM=0.5314, MS_SSIM=0.5720, VIF=0.4170 |
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O4 | SCFR-J O4 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3570, MI=4.4774, FMI=0.7268, PSNR=13.4627, Qabf=0.8237, Nabf=0.0228, AG=18.6517, SF=44.1783, SD=53.9959, CC=0.5612, SCD=1.5723, SSIM=0.5316, MS_SSIM=0.5724, VIF=0.4154 |
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O8 | SCFR-J O8 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3658, MI=4.3217, FMI=0.7122, PSNR=13.4600, Qabf=0.8224, Nabf=0.0273, AG=18.7489, SF=44.3634, SD=54.1954, CC=0.5625, SCD=1.6071, SSIM=0.5318, MS_SSIM=0.5729, VIF=0.4099 |
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-S4 | SCFR-J S4 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3640, MI=4.5169, FMI=0.7455, PSNR=13.4267, Qabf=0.8234, Nabf=0.0329, AG=18.7863, SF=44.2993, SD=54.5448, CC=0.5611, SCD=1.5309, SSIM=0.5309, MS_SSIM=0.5719, VIF=0.4114 |
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-OS4 | SCFR-J OS4 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3703, MI=4.4313, FMI=0.7180, PSNR=13.4245, Qabf=0.8231, Nabf=0.0366, AG=18.8563, SF=44.4314, SD=54.6904, CC=0.5622, SCD=1.5686, SSIM=0.5312, MS_SSIM=0.5724, VIF=0.4093 |
+
+来源：
+
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-Normal`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O2`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O4`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-O8`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-S4`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-fixed-OS4`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+
+## QXS-E2-SCFR-J-P0-screen-1AA643548153-matched
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-Normal | SCFR-J Normal | diagnostic_fixed_subset | val@0 | 32 | EN=7.3504, MI=4.5765, FMI=0.7442, PSNR=13.4642, Qabf=0.8240, Nabf=0.0179, AG=18.5811, SF=44.0448, SD=53.8493, CC=0.5601, SCD=1.5296, SSIM=0.5313, MS_SSIM=0.5719, VIF=0.4175 |
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-O4 | SCFR-J O4 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3570, MI=4.4774, FMI=0.7268, PSNR=13.4627, Qabf=0.8237, Nabf=0.0228, AG=18.6517, SF=44.1783, SD=53.9959, CC=0.5612, SCD=1.5723, SSIM=0.5316, MS_SSIM=0.5724, VIF=0.4154 |
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-S4 | SCFR-J S4 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3541, MI=4.5750, FMI=0.7497, PSNR=13.4651, Qabf=0.8240, Nabf=0.0215, AG=18.6412, SF=44.1175, SD=54.0445, CC=0.5608, SCD=1.5515, SSIM=0.5313, MS_SSIM=0.5722, VIF=0.4174 |
+| QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-OS4 | SCFR-J OS4 | diagnostic_fixed_subset | val@0 | 32 | EN=7.3572, MI=4.5491, FMI=0.7452, PSNR=13.4631, Qabf=0.8239, Nabf=0.0239, AG=18.6789, SF=44.1949, SD=54.1137, CC=0.5611, SCD=1.5616, SSIM=0.5313, MS_SSIM=0.5723, VIF=0.4171 |
+
+来源：
+
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-Normal`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-O4`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-S4`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-E2-SCFR-J-P0-screen-1AA643548153-matched-OS4`：`test_result/e2_scfr_j_p0_v1/screen_val32_20261203/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
 
 ## QXS-E2-SCFR-V1-TRAIN-SCFR-A
 
