@@ -14,3 +14,9 @@
 /test_result/e2_substitution_probe_v1*/**/*.csv -text
 /test_result/e2_substitution_probe_v1*/**/*.json -text
 /run_e2_dcr_v32_full.cmd text eol=crlf
+
+# Preserve the bytes referenced by the full DCR-V3.2 P1 reports.
+/models/e2_dcr_v32_full_state_v2/**/*.csv -text
+/models/e2_dcr_v32_full_state_v2/**/*.json -text
+/test_result/e2_dcr_v32_full_state_v2/**/*.csv -text
+/test_result/e2_dcr_v32_full_state_v2/**/*.json -text

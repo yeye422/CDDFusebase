@@ -1,0 +1,104 @@
+{
+  "E2-J": {
+    "MS_SSIM": {
+      "reference_count": 148,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 155,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 193,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "DCR-J": {
+    "MS_SSIM": {
+      "reference_count": 148,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 155,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 193,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "LWPD-E2-E16": {
+    "MS_SSIM": {
+      "reference_count": 148,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 155,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 193,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "V2-H-R4": {
+    "MS_SSIM": {
+      "reference_count": 148,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 155,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 193,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "variance_signed_max": {
+    "MS_SSIM": {
+      "reference_count": 148,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 155,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 193,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "variance_polarity_weighted": {
+    "MS_SSIM": {
+      "reference_count": 148,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 155,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 193,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  }
+}
