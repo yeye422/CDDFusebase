@@ -8,8 +8,8 @@ from torch.nn import functional as F
 
 from direct_fusion import DirectFusionCDDFuse
 from e2_dcr_v32 import (Bands, DCRLoss, EPS, ETA, LaplacianPyramid, activity, interval_loss,
-                        masked_mean, nonzero_sqrt, pool, relation, relation_stats)
-from net import TransformerBlock
+                        direction_weights, masked_mean, nonzero_sqrt, pool, relation, relation_stats)
+from net import LayerNorm, TransformerBlock
 
 WINDOWS = (7, 9, 13)  # base, middle, fine
 ACTIVITY_QUANTILE = .25
@@ -28,7 +28,7 @@ class CrossScaleDetail(nn.Module):
         self.head = nn.Conv2d(width, 1, 3, padding=1)
 
     def forward(self, sources, upstream, valid):
-        features = self.join(torch.cat((*sources, upstream), dim=1))
+        features = self.join(torch.cat((*sources, *upstream), dim=1))
         safe = torch.where(valid, features, 0.)
         features = safe + self.refine(torch.cat([branch(safe) for branch in self.context], dim=1))
         return features, self.head(features).float()
@@ -45,11 +45,12 @@ class FullDCRV32(nn.Module):
         self.detail_feedback = nn.Sequential(nn.Conv2d(16, 16, 3, padding=1, groups=16), nn.GELU(),
                                              nn.Conv2d(16, 16, 1))
         self.feedback_gate = nn.Conv2d(32, 16, 1)
-        self.base_relation = nn.Conv2d(64, 16, 1)
-        self.base_refine = TransformerBlock(16, 4, 2., False, "WithBias")
-        self.base_head = nn.Conv2d(16, 1, 3, padding=1)
-        self.middle = CrossScaleDetail(32, 16)
-        self.fine = CrossScaleDetail(64, 32)
+        self.relation_norm = LayerNorm(16, "WithBias")
+        self.base_relation = nn.Conv2d(64, 64, 1)
+        self.base_refine = nn.Sequential(*(TransformerBlock(64, 4, 2., False, "WithBias") for _ in range(2)))
+        self.base_head = nn.Conv2d(64, 1, 3, padding=1)
+        self.middle = CrossScaleDetail(32, 64 + 1)
+        self.fine = CrossScaleDetail(64, 32 + 64 + 1)
 
     def project(self, sources, level):
         bo, do, bs, ds = sources.split(64, dim=1)
@@ -64,7 +65,8 @@ class FullDCRV32(nn.Module):
             gate = self.feedback_gate(torch.cat((base, detail), dim=1)).sigmoid()
             adjusted.append(base + gate * self.detail_feedback(detail))
         o, s = (torch.where(valid, x, 0.) for x in adjusted)
-        related = self.base_relation(torch.cat((o, s, o - s, o * s), dim=1))
+        on, sn = (torch.where(valid, self.relation_norm(x), 0.) for x in (o, s))
+        related = self.base_relation(torch.cat((o, s, on - sn, on * sn), dim=1))
         hidden = self.base_refine(torch.where(valid, related, 0.))
         return hidden, 1.2 * self.base_head(hidden).float().sigmoid() - .1
 
@@ -73,30 +75,64 @@ class FullDCRV32(nn.Module):
         p = self.pyramid
         with torch.autocast(optical.device.type, enabled=False):
             middle, m1 = p.down(fine.float(), valid)
-            coarse, m2 = p.down(middle, m1)
+            coarse, m2 = coarse_features(p, fine.float(), middle, valid, m1)
         base_hidden, base = self.refine_base(self.project(coarse, 0), m2)
-        mid_hidden, r1 = self.middle(self.project(middle, 1), p.up(base_hidden.float(), m2, m1), m1)
-        _, r0 = self.fine(self.project(fine, 2), p.up(mid_hidden.float(), m1, valid), valid)
-        bands = Bands(base, r1, r0)
-        _, raw = p.reconstruct(bands, (valid, m1, m2))
-        return torch.where(valid, raw, r0), bands
+        base_context = p.up(base_hidden.float(), m2, m1)
+        base_image = p.up(base, m2, m1)
+        mid_hidden, r1 = self.middle(self.project(middle, 1), (base_context, base_image), m1)
+        f1 = base_image + torch.where(m1, r1, 0.)
+        mid_image = p.up(f1, m1, valid)
+        upstream = (p.up(mid_hidden.float(), m1, valid), p.up(base_context, m1, valid), mid_image)
+        _, r0 = self.fine(self.project(fine, 2), upstream, valid)
+        return mid_image + r0, Bands(base, r1, r0)
+
+
+def coarse_features(pyramid, fine, middle, m0, m1):
+    bo, _, bs, _ = middle.split(64, dim=1)
+    base, m2 = pyramid.down(torch.cat((bo, bs), dim=1), m1)
+    _, do, _, ds = fine.split(64, dim=1)
+    powers, _ = pyramid.down(torch.cat((do.square(), ds.square()), dim=1), m0)
+    powers, _ = pyramid.down(powers, m1)
+    bo, bs = base.chunk(2, dim=1)
+    do, ds = nonzero_sqrt(powers).chunk(2, dim=1)
+    return torch.cat((bo, do, bs, ds), dim=1), m2
 
 
 def window_moments(values, valid, width, *, centered):
     f, o, s = torch.where(valid, values, 0.).split(1, dim=1)
     terms = torch.cat((f, o, s, f.square(), o.square(), s.square(), f * o, f * s, o * s, valid.float()), dim=1)
-    local = pool(terms, width)
+    local = terms.mean(dim=(-2, -1), keepdim=True) if width is None else pool(terms, width)
     coverage = local[:, -1:]
     mf, mo, ms, ff, oo, ss, fo, fs, os = (local[:, :-1] / coverage.clamp_min(EPS)).split(1, dim=1)
     if centered:
         ff, oo, ss = ff - mf.square(), oo - mo.square(), ss - ms.square()
         fo, fs, os = fo - mf * mo, fs - mf * ms, os - mo * ms
-    return (mf, mo, ms), (ff.clamp_min(0.), oo.clamp_min(0.), ss.clamp_min(0.)), (fo, fs, os), valid & (coverage > .5)
+    eligible = valid.any(dim=(-2, -1), keepdim=True) if width is None else valid & (coverage > .5)
+    return (mf, mo, ms), (ff.clamp_min(0.), oo.clamp_min(0.), ss.clamp_min(0.)), (fo, fs, os), eligible
 
 
 def energy_interval(a, b, tau):
     reference = torch.maximum(a * activity(a.square(), tau), b * activity(b.square(), tau))
     return .75 * reference, 1.05 * torch.maximum(a, b), reference
+
+
+def base_relation_loss(variances, crosses, eligible, tau):
+    ff, oo, ss = variances
+    fo, fs, os = crosses
+    a, b = nonzero_sqrt(oo), nonzero_sqrt(ss)
+    wo, ws, gate = direction_weights(a, b, tau)
+    nf, no, ns = (x.clamp_min(1e-12).sqrt() for x in (ff, oo, ss))
+    rfo, rfs, ros = ((dot / norm).clamp(-1., 1.) for dot, norm in
+                    ((fo, nf * no), (fs, nf * ns), (os, no * ns)))
+    beta = (-ros / .3).clamp(0., 1.)
+    co, cs = a * activity(oo, tau), b * activity(ss, tau)
+    ratio = co / (co + cs + EPS)
+    anchor_o = pool(torch.where(eligible, ratio, 0.), 3) >= .25 * pool(eligible.float(), 3)
+    joint_norm = nonzero_sqrt(wo.square() * (oo / no.square()) + ws.square() * (ss / ns.square())
+                              + 2. * wo * ws * ros)
+    joint = (.90 * joint_norm - wo * rfo - ws * rfs).relu()
+    anchor = (.75 - torch.where(anchor_o, rfo, rfs)).relu()
+    return gate * torch.lerp(joint, anchor, beta), beta, anchor_o
 
 
 def source_activities(pyramid, optical, sar, valid):
@@ -149,9 +185,16 @@ class FullDCRLoss(DCRLoss):
         lo, hi, _ = energy_interval(o, s, tau)
         mu = (mf - .5 * (mo + ms)).abs()
         sigma = interval_loss(a, lo, hi)
-        rho, beta, optical = relation(variance, cross, eligible, tau, .75)
-        stats = relation_stats(beta, optical, eligible, base_mu=mu, base_sigma=sigma, base_rho=rho) if diagnostics else {}
-        return masked_mean(mu + sigma + BASE_RELATION * rho, eligible), stats
+        rho, beta, optical = base_relation_loss(variance, cross, eligible, tau)
+        _, global_variance, global_cross, active = window_moments(values, mask, None, centered=True)
+        global_rho, global_beta, global_optical = base_relation_loss(global_variance, global_cross, active, tau)
+        stats = {}
+        if diagnostics:
+            stats = relation_stats(beta, optical, eligible, base_mu=mu, base_sigma=sigma, base_rho=rho)
+            stats.update({f"global_{key}": value for key, value in
+                          relation_stats(global_beta, global_optical, active, base_rho=global_rho).items()})
+        relation_loss = .5 * (masked_mean(rho, eligible) + masked_mean(global_rho, active))
+        return masked_mean(mu + sigma, eligible) + BASE_RELATION * relation_loss, stats
 
     def detail_loss(self, values, mask, level, diagnostics):
         tau = self.taus[level]

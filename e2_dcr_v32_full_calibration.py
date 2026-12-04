@@ -1,15 +1,16 @@
 """Fit full DCR-V3.2 source activity thresholds and shared loss weights."""
 
 import hashlib
+import math
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 import torch
 
 from direct_fusion import DirectFusionCDDFuse
 from e2_dcr_v32 import ARMS, EPS, LaplacianPyramid
 from e2_dcr_v32_calibration import (CALIBRATION_TERMS, CATEGORIES, DATASET, SEED, SOURCES,
-                                   analytic_references, summarize_calibration)
+                                   MIN_NORM, analytic_references)
 from e2_dcr_v32_full import ACTIVITY_QUANTILE, FullDCRLoss, FullDCRV32, WINDOWS, source_activities
 from run_dcfd_frozen import quantize
 from run_e2_aspr_pilot import summarize
@@ -21,10 +22,12 @@ from train_lwpd import set_seed
 from utils.dataset_os import manifest_pairs
 from utils.fusion_metrics import DEFAULT_PROFILE
 
-MODEL_ROOT = Path("models/e2_dcr_v32_full")
-OUTPUT = Path("test_result/e2_dcr_v32_full")
+MODEL_ROOT = Path("models/e2_dcr_v32_full_state_v1")
+OUTPUT = Path("test_result/e2_dcr_v32_full_state_v1")
 P0 = OUTPUT / "p0_calibration"
 CALIBRATION = MODEL_ROOT / "calibration.json"
+BUDGETS = {"L_B": 1., "L_D": 1., "L_sat": .25}
+WEIGHT_TERMS = {"lambda_D": "L_D", "lambda_R": "L_sat"}
 FULL_SOURCES = (*SOURCES, "e2_dcr_v32_full.py", "e2_dcr_v32_full_calibration.py", "run_e2_dcr_v32.py")
 
 
@@ -96,6 +99,38 @@ def measure(parent, batches, device, taus, *, score_references):
     return rows, scores
 
 
+def summarize_calibration(rows):
+    ids = [(row["scene_id"], row["patch_sha256"]) for row in rows[CATEGORIES[0]]]
+    if not ids or len({scene for scene, _ in ids}) != len(ids) or any(
+            [(row["scene_id"], row["patch_sha256"]) for row in rows[category]] != ids for category in CATEGORIES):
+        raise ValueError("Calibration categories must share the same unique scene and patch sequence")
+    stats = {name: {} for name in CATEGORIES}
+    weights, sensitivity = {}, {}
+    for weight, term in WEIGHT_TERMS.items():
+        medians = []
+        for name in CATEGORIES:
+            norms = [(row["norms"]["L_B"], row["norms"][term]) for row in rows[name]]
+            if any(not math.isfinite(a) or not math.isfinite(b) or min(a, b) < 0. for a, b in norms):
+                raise FloatingPointError(f"Invalid gradient norm in {name}/{term}")
+            ratios = [a / b for a, b in norms if min(a, b) > MIN_NORM]
+            if not ratios:
+                raise ValueError(f"No informative gradients for {name}/{term}")
+            center = median(ratios)
+            stats[name][term] = dict(median_ratio=center, accepted=len(ratios), skipped=len(ids) - len(ratios),
+                                    min_ratio=min(ratios), max_ratio=max(ratios))
+            medians.append(center)
+        robust = math.exp(median([math.log(value) for value in medians]))
+        arithmetic = mean(medians)
+        budget = BUDGETS[term] / BUDGETS["L_B"]
+        weights[weight] = budget * robust
+        sensitivity[weight] = dict(log_median_ratio=robust, arithmetic_mean_ratio=arithmetic,
+                                   same_budget_arithmetic_weight=budget * arithmetic,
+                                   arithmetic_over_robust=arithmetic / robust)
+        if not math.isfinite(weights[weight]) or weights[weight] <= 0.:
+            raise ValueError(f"Invalid shared weight {weight}")
+    return weights, stats, sensitivity
+
+
 def publish_calibration(parent, protocol, device, samples):
     if CALIBRATION.exists():
         raise FileExistsError(CALIBRATION)
@@ -107,11 +142,12 @@ def publish_calibration(parent, protocol, device, samples):
     batches = patches([train[index] for index in order[:samples]])
     taus = fit_thresholds(batches, device)
     rows, scores = measure(parent, batches, device, taus, score_references=True)
-    weights, stats = summarize_calibration(rows)
+    weights, stats, sensitivity = summarize_calibration(rows)
     ids = [row["scene_id"] for row in rows[CATEGORIES[0]]]
     activation = {name: {key: mean(row["activation"][key] for row in values)
                          for key in values[0]["activation"]} for name, values in rows.items()}
     payload = dict(protocol=protocol, weights=weights, category_stats=stats, activation=activation, scene_ids=ids, rows=rows,
+                   budgets=BUDGETS, aggregation="median_of_log_category_medians", sensitivity=sensitivity,
                    taus=taus, activity_quantile=ACTIVITY_QUANTILE, windows=WINDOWS, gradient_domain="raw_output_fp32")
     if P0.exists():
         # Recover if the analysis directory was published before the calibration file.
@@ -138,6 +174,8 @@ def read_calibration(protocol):
     record = read_json(CALIBRATION)
     if record["protocol"] != protocol or sha256_file(CALIBRATION) != sha256_file(P0 / "calibration.json"):
         raise ValueError("Full DCR calibration provenance mismatch")
-    if record["weights"] != summarize_calibration(record["rows"])[0]:
+    weights, stats, sensitivity = summarize_calibration(record["rows"])
+    if (record["weights"], record["budgets"], record["category_stats"], record["sensitivity"]) != (
+            weights, BUDGETS, stats, sensitivity):
         raise ValueError("Frozen calibration weights do not match the archived gradients")
     return record
