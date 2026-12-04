@@ -2,6 +2,8 @@
 
 import argparse
 import math
+import re
+from time import perf_counter
 from pathlib import Path
 
 import torch
@@ -11,12 +13,13 @@ from e2_dcr_v32_calibration import DATASET, SEED, load_parent, weights_for
 from e2_dcr_v32_full import FullDCRLoss
 from e2_dcr_v32_full_calibration import (CALIBRATION, MODEL_ROOT, OUTPUT, fit_thresholds, measure, model_for,
                                        patches, predict, protocol_for, publish_calibration, read_calibration)
-from e2_dcr_v32_full_evaluation import (ANALYTIC, ANALYTIC_POLICY, analytic_predictions, analytic_scores,
-                                       evaluate_analytic, fixed_ms_trend)
+from e2_dcr_v32_full_evaluation import (ANALYTIC, MATURE, OUTPUT_POLICY, V2_H, analytic_predictions, analytic_scores,
+                                       baseline_coverage, baseline_scores, compose_output, evaluate_analytic,
+                                       evaluate_baselines, fixed_ms_trend, load_reference_models)
 from run_dcfd_frozen import quantize, source_pair
 from run_e2_aspr_pilot import summarize, write_csv
 from run_e2_dcr_v32 import (ACCUM, BATCH, DECAY, FIELDS, P1_EPOCHS, P2_EPOCHS, P3_EPOCHS, PARTS, RATES, VAL200,
-                            optimizer_for, register_evaluation)
+                            optimizer_for)
 from run_e2_drpr_pilot import register_many_safely
 from run_e2_iccr_screen import PAIR_FIELDS, score
 from run_e2_iccr_validation import cuda_device
@@ -27,7 +30,7 @@ from train_lwpd import set_seed
 from utils.dataset_os import manifest_pairs
 from utils.fusion_metrics import DEFAULT_PROFILE
 
-GROUP = f"QXS-E2-DCR-V32-FULL-STATE-V1-SEED{SEED}"
+GROUP = f"QXS-E2-DCR-V32-FULL-STATE-V2-SEED{SEED}"
 RUN = MODEL_ROOT / f"seed{SEED}"
 ANALYTIC_ROOT = OUTPUT / "p0_analytic_val200"
 BASE_RATES = dict(RATES, reconstruction=1e-4)
@@ -170,7 +173,12 @@ def train(stage, parent, protocol, calibration, device):
             ordered = [pairs[index] for index in order]
             print(f"{arm} epoch {epoch:03d}", flush=True)
             rates = set_epoch_rates(optimizer, epoch)
+            torch.cuda.synchronize(device)
+            start_time = perf_counter()
             rows, diagnostics = epoch_batches(model, ordered, optimizer, criterion, device, weights)
+            torch.cuda.synchronize(device)
+            training_seconds = perf_counter() - start_time
+            print(f"{arm} epoch {epoch:03d} training seconds: {training_seconds:.2f}", flush=True)
             if any(not p.isfinite().all().item() for p in model.parameters()):
                 raise FloatingPointError(f"Non-finite parameters: {arm}, epoch {epoch}")
             work = pending(final)
@@ -181,7 +189,7 @@ def train(stage, parent, protocol, calibration, device):
             write_csv(work / "sampled_diagnostics.csv", fields, ((row.get(k) for k in fields) for row in diagnostics))
             write_json(work / "scene_order.json", [pair[0].stem for pair in ordered])
             record = dict(protocol=protocol, arm=arm, epoch=epoch, stage=stage, weights=weights, samples=len(ordered),
-                          updates=len(rows), learning_rates=rates, checkpoint=(final / checkpoint.name).as_posix(),
+                          updates=len(rows), learning_rates=rates, training_seconds=training_seconds, checkpoint=(final / checkpoint.name).as_posix(),
                           checkpoint_sha256=sha256_file(checkpoint),
                           metrics={key: sum(row[i] for row in rows) / len(rows) for i, key in enumerate(FIELDS, 1)})
             write_json(work / "run_metadata.json", record)
@@ -190,26 +198,49 @@ def train(stage, parent, protocol, calibration, device):
         del optimizer, model
 
 
-def validation_tag(full=False, ablation=False, with_analytic=False):
-    return ("val1000" if full else "val200") + ("_ablation" if ablation else "") + ("_analytic" if with_analytic else "")
+def validation_tag(full=False, ablation=False, with_analytic=False, baseline_tag="default"):
+    split = "val1000" if full else "val200"
+    suffix = "" if baseline_tag == "default" else f"_ref_{baseline_tag}"
+    return split + ("_ablation" if ablation else "") + ("_analytic" if with_analytic else "") + suffix
 
 
-def register_learned(directory, metadata):
-    register_evaluation(directory, dict(metadata, metrics={key: values for key, values in metadata["metrics"].items()
-                                                           if key in metadata["checkpoint_records"]}))
+def baseline_dir(full, tag):
+    return OUTPUT / "baselines" / ("val1000" if full else "val200") / tag
+
+
+def register_results(directory, metadata):
+    file = (directory / "run_metadata.json").as_posix()
+    entries = []
+    for name, checkpoint in metadata["checkpoint_records"].items():
+        folder = directory / name
+        raw = (folder / "metrics.csv").as_posix()
+        metrics = metadata["metrics"][name]
+        provenance = {}
+        if name in (*ARMS, *PARTS):
+            provenance = {field: metadata["protocol"][field]
+                          for field in ("parent_checkpoint", "parent_checkpoint_sha256")}
+        entries.append(dict(id=f"{metadata['group']}-{name}", comparable_group=metadata["group"],
+            dataset="QXS-SAROPT", method=name, task="validation", status="validation_complete", split="val", offset=0,
+            sample_count=len(metadata["scene_ids"]), selected_scene_ids=metadata["scene_ids"],
+            split_manifest=metadata["split_manifest"], split_manifest_sha256=metadata["split_manifest_sha256"],
+            checkpoint=checkpoint["checkpoint"], checkpoint_sha256=checkpoint["checkpoint_sha256"],
+            result_dir=folder.as_posix(), metadata_path=file, raw_metrics=raw, metrics=metrics,
+            metric_profile=metadata["metric_profile"], output_policy=metadata["output_policy"], **provenance,
+            metric_source=dict(type="csv_row", path=raw, match={"image": "mean"}, columns={key: key for key in metrics})))
+    register_many_safely(entries)
 
 
 @torch.inference_mode()
-def validate(parent, protocol, calibration, device, epoch, full, ablation, register_only, with_analytic):
+def validate(parent, protocol, calibration, device, epoch, full, ablation, register_only, with_analytic, baseline_tag):
     manifest = MANIFEST if full else VAL200
-    tag = validation_tag(full, ablation, with_analytic)
+    tag = validation_tag(full, ablation, with_analytic, baseline_tag)
     destination = OUTPUT / f"epoch_{epoch:03d}" / tag
     group = f"{GROUP}-{tag}-epoch{epoch:03d}"
     if register_only:
         meta = read_json(destination / "run_metadata.json")
         if meta["protocol"] != protocol or meta["group"] != group or meta["split_manifest_sha256"] != sha256_file(manifest):
             raise ValueError("Evaluation provenance mismatch")
-        register_learned(destination, meta)
+        register_results(destination, meta)
         return
     if destination.exists():
         raise FileExistsError(destination)
@@ -225,6 +256,10 @@ def validate(parent, protocol, calibration, device, epoch, full, ablation, regis
     criterion = FullDCRLoss(calibration["taus"]).to(device)
     results = {key: [] for key in (*ARMS, *(PARTS if ablation else ()))}
     ids = [pair[0].stem for pair in pairs]
+    references = baseline_dir(full, baseline_tag)
+    baseline_results, fixed, baseline_meta = baseline_scores(references, manifest, ids, DATASET["invalid_threshold"])
+    results.update(baseline_results)
+    checkpoints.update(baseline_meta["checkpoint_records"])
     if with_analytic:
         results.update(analytic_scores(ANALYTIC_ROOT, protocol, ids))
     stats = {arm: [] for arm in ARMS}
@@ -244,7 +279,7 @@ def validate(parent, protocol, calibration, device, epoch, full, ablation, regis
                     prediction[name] = torch.where(valid, image, raw)
                     checkpoints[name] = checkpoints[arm]
             for name, image in prediction.items():
-                scored = torch.where(valid, image, o) if with_analytic else image
+                scored = compose_output(image, o, valid)
                 results[name].append(score(quantize(scored), ycc[:, :, 0], sar_u8))
         if index == 1 or index % 50 == 0:
             print(f"Validation {index}/{len(pairs)}", flush=True)
@@ -252,6 +287,7 @@ def validate(parent, protocol, calibration, device, epoch, full, ablation, regis
     for name in results:
         (work / name).mkdir()
     contrasts = [(ARMS[0], ARMS[1]), *((ARMS[1], part) for part in PARTS if ablation)]
+    contrasts.extend((method, arm) for method in baseline_results for arm in ARMS)
     if with_analytic:
         contrasts.extend((method, arm) for method in ANALYTIC for arm in ARMS)
     metrics = summarize(work, ids, results, contrasts, diagnostic_fields=(), source_metrics=PAIR_FIELDS)
@@ -262,51 +298,81 @@ def validate(parent, protocol, calibration, device, epoch, full, ablation, regis
     meta = dict(group=group, protocol=protocol, checkpoint_records=checkpoints, scene_ids=ids, epoch=epoch,
                 split_manifest=manifest.as_posix(), split_manifest_sha256=sha256_file(manifest),
                 metrics=metrics, metric_profile=DEFAULT_PROFILE, inference_precision="fp32",
-                output_policy=ANALYTIC_POLICY if with_analytic else "clamp_then_uint8", evaluator_sha256={name: sha256_file(Path(name)) for name in
+                output_policy=OUTPUT_POLICY, evaluator_sha256={name: sha256_file(Path(name)) for name in
                     ("utils/fusion_metrics.py", "utils/reference_metrics.py", "utils/Evaluator.py")})
+    fixed_file = references / "fixed_baseline_ms_ssim.json"
+    write_json(work / "fixed_baseline_ms_ssim.json", fixed)
+    write_json(work / "newly_invalid_ms_ssim.json", baseline_coverage(ids, fixed, results))
+    source_files = [references / "run_metadata.json", fixed_file,
+                    *(references / name / file for name in baseline_results for file in ("metrics.csv", "diagnostics.csv"))]
+    meta["baseline_sha256"] = {file.as_posix(): sha256_file(file) for file in source_files}
     if with_analytic:
         files = [ANALYTIC_ROOT / "run_metadata.json",
                  *(ANALYTIC_ROOT / name / file for name in ANALYTIC for file in ("metrics.csv", "diagnostics.csv"))]
         meta["analytic_sha256"] = {file.as_posix(): sha256_file(file) for file in files}
     write_json(work / "run_metadata.json", meta)
     work.rename(destination)
-    register_learned(destination, meta)
+    register_results(destination, meta)
 
 
-def smoke(parent, device):
+def smoke(parent, parent_record, device, calibration=None):
     splits, _ = manifest_pairs(DATA, MANIFEST)
     batches = patches(splits["train"][:1])
-    taus = fit_thresholds(batches, device)
-    rows, scores = measure(parent, batches, device, taus, score_references=True)
-    print(f"Activity thresholds: {taus}; P0 references: {list(scores)}", flush=True)
+    taus = fit_thresholds(batches, device) if calibration is None else calibration["taus"]
+    print(f"Activity thresholds: {taus}", flush=True)
     o, s, valid, ids = batches[0]
     o, s, valid = o.to(device), s.to(device), valid.to(device).bool()
+    if o.shape[-2:] != (256, 256) or o.shape[0] != 1:
+        raise ValueError("Smoke needs one real 256 x 256 QXS crop")
     criterion = FullDCRLoss(taus).to(device)
-    images = analytic_predictions(criterion.pyramid, o, s, valid, taus)
-    for name, image in zip(ANALYTIC, images):
-        metrics, _, _ = score(quantize(image), quantize(o), quantize(s))
-        print(f"Analytic {name}: {len(metrics)} metrics", flush=True)
+    with torch.inference_mode():
+        references, _ = load_reference_models(parent, parent_record, device)
+        for name, model in references.items():
+            scored = compose_output(model(o, s), o, valid)
+            print(f"Baseline {name}: {len(score(quantize(scored), quantize(o), quantize(s))[0])} metrics", flush=True)
+        del references, model, scored
+        for name, image in zip(ANALYTIC, analytic_predictions(criterion.pyramid, o, s, valid, taus)):
+            metrics, _, _ = score(quantize(image), quantize(o), quantize(s))
+            print(f"Analytic {name}: {len(metrics)} metrics", flush=True)
+    o, s, valid = (x.repeat(BATCH, 1, 1, 1) for x in (o, s, valid))
     for arm in ARMS:
         model = model_for(arm, parent, device)
-        weights = dict(lambda_D=1., lambda_R=1.)
+        weights = weights_for(arm, calibration) if calibration else dict(lambda_D=1., lambda_R=1.)
         for joint in (False, True):
             optimizer = optimizer_for(model, joint)
             optimizer.zero_grad(set_to_none=True)
-            with torch.autocast(device.type, dtype=torch.bfloat16):
-                raw, bands = predict(model, o, s, valid)
-            losses, _ = criterion(raw, o, s, valid, bands)
-            stats = parameter_gradients(losses, optimizer, weights)
-            total = objective(losses, weights)
-            checked((total,), ids)
-            total.backward()
+            torch.cuda.synchronize(device)
+            torch.cuda.reset_peak_memory_stats(device)
+            start = perf_counter()
+            for step in range(ACCUM):
+                with torch.autocast(device.type, dtype=torch.bfloat16):
+                    raw, bands = predict(model, o, s, valid)
+                losses, _ = criterion(raw, o, s, valid, bands)
+                total = objective(losses, weights)
+                checked((total,), ids)
+                if step == 0:
+                    stats = parameter_gradients(losses, optimizer, weights)
+                (total / ACCUM).backward()
+                del raw, bands, losses, total
             params = [p for group in optimizer.param_groups for p in group["params"]]
             norm = torch.nn.utils.clip_grad_norm_(params, 1., error_if_nonfinite=True).item()
-            print(f"{arm}, joint={joint}: initial raw norms {rows[arm][0]['norms']}, parameter norms {stats}, total {norm}", flush=True)
+            if not norm:
+                raise FloatingPointError(f"Zero gradient for {arm}, joint={joint}")
+            torch.cuda.synchronize(device)
+            mib = 1024**2
+            peak = torch.cuda.max_memory_allocated(device) / mib
+            reserved = torch.cuda.max_memory_reserved(device) / mib
+            print(f"{arm} P{2 if joint else 1} 256x256 B{BATCH} x {ACCUM}: {perf_counter() - start:.3f}s, "
+                  f"peak allocated {peak:.0f} MiB, reserved {reserved:.0f} MiB, preclip {norm:.6g}", flush=True)
+            print(f"weights={weights}; parameter norms={stats}", flush=True)
+            del optimizer, params
+        del model
+        torch.cuda.empty_cache()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("smoke", "calibrate", "analytic", "p1", "p2", "extend", "validate", "trend"))
+    parser.add_argument("stage", choices=("smoke", "calibrate", "baseline", "analytic", "p1", "p2", "extend", "validate", "trend"))
     parser.add_argument("--device", choices=("cuda",), default="cuda")
     parser.add_argument("--calibration-samples", type=int, default=32)
     parser.add_argument("--epoch", type=int, default=P1_EPOCHS + P2_EPOCHS)
@@ -315,10 +381,25 @@ def main():
     parser.add_argument("--register-only", action="store_true")
     parser.add_argument("--with-analytic", action="store_true")
     parser.add_argument("--epochs", type=int, nargs="+")
+    parser.add_argument("--baseline-tag", default="default")
+    parser.add_argument("--external", action="append", default=[], metavar="METHOD=GRAY_DIRECTORY")
     args = parser.parse_args()
+    if not re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9_-]*", args.baseline_tag):
+        parser.error("Invalid --baseline-tag")
+    external = {}
+    reserved = {name.casefold() for name in (*ARMS, *PARTS, *ANALYTIC, MATURE, V2_H)}
+    for spec in args.external:
+        name, sep, directory = spec.partition("=")
+        if not sep or not directory or not re.fullmatch("[a-zA-Z0-9][a-zA-Z0-9_-]*", name) or name.casefold() in reserved:
+            parser.error(f"Invalid or duplicate external method: {spec}")
+        external[name] = Path(directory)
+        reserved.add(name.casefold())
+    if external and args.stage != "baseline":
+        parser.error("--external requires baseline")
     if not 1 <= args.epoch <= P1_EPOCHS + P3_EPOCHS:
         parser.error("Invalid --epoch")
-    if args.stage != "validate" and (args.full or args.ablation or args.register_only):
+    if (args.ablation and args.stage != "validate") or (
+            (args.full or args.register_only) and args.stage not in ("validate", "baseline")):
         parser.error("Validation options require the validate stage")
     if args.with_analytic and (args.stage not in ("validate", "trend") or args.full):
         parser.error("--with-analytic requires validate or trend on val200")
@@ -326,7 +407,7 @@ def main():
         epochs = sorted(set(args.epochs or (1, 2, 3, 6, 9, 12, 15)))
         if len(epochs) < 2 or not all(1 <= epoch <= P1_EPOCHS + P3_EPOCHS for epoch in epochs):
             parser.error("Trend needs at least two valid epochs")
-        tag = validation_tag(with_analytic=args.with_analytic)
+        tag = validation_tag(with_analytic=args.with_analytic, baseline_tag=args.baseline_tag)
         intervals = "-".join(f"{epoch:03d}" for epoch in epochs)
         fixed_ms_trend(OUTPUT / "trend" / f"{tag}_{intervals}",
                        {epoch: OUTPUT / f"epoch_{epoch:03d}" / tag for epoch in epochs})
@@ -337,7 +418,19 @@ def main():
     parent, record = load_parent()
     protocol = protocol_for(record)
     if args.stage == "smoke":
-        smoke(parent, device)
+        smoke(parent, record, device, read_calibration(protocol) if CALIBRATION.exists() else None)
+    elif args.stage == "baseline":
+        archive = baseline_dir(args.full, args.baseline_tag)
+        manifest = MANIFEST if args.full else VAL200
+        group = f"{GROUP}-BASELINES-{validation_tag(args.full, baseline_tag=args.baseline_tag)}"
+        if args.register_only:
+            meta = read_json(archive / "run_metadata.json")
+            if meta["group"] != group:
+                raise ValueError("Unexpected baseline comparison group")
+            baseline_scores(archive, manifest, meta["scene_ids"], DATASET["invalid_threshold"])
+        else:
+            meta = evaluate_baselines(archive, parent, record, manifest, device, external, DATASET["invalid_threshold"], group)
+        register_results(archive, meta)
     elif args.stage == "calibrate":
         publish_calibration(parent, protocol, device, args.calibration_samples)
     else:
@@ -347,7 +440,7 @@ def main():
             evaluate_analytic(ANALYTIC_ROOT, locked, calibration["taus"], device, DATASET["invalid_threshold"])
         elif args.stage == "validate":
             validate(parent, locked, calibration, device, args.epoch, args.full, args.ablation, args.register_only,
-                     args.with_analytic)
+                     args.with_analytic, args.baseline_tag)
         else:
             train(args.stage, parent, locked, calibration, device)
 

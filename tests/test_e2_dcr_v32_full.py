@@ -10,8 +10,9 @@ from e2_dcr_v32 import EPS, objective, relation
 from e2_dcr_v32_calibration import weights_for
 from e2_dcr_v32_full import (DETAIL_DIRECTION, FullDCRLoss, FullDCRV32, WINDOWS, base_relation_loss,
                              coarse_features, energy_interval, window_moments)
-from e2_dcr_v32_full_calibration import CALIBRATION, CATEGORIES, OUTPUT, fit_thresholds, summarize_calibration
-from e2_dcr_v32_full_evaluation import fixed_ms_trend, variance_preserving_base
+from e2_dcr_v32_full_calibration import CALIBRATION, CATEGORIES, OUTPUT, fit_thresholds, predict, summarize_calibration
+from e2_dcr_v32_full_evaluation import (METRICS, PAIR_FIELDS, baseline_coverage, compose_output, fixed_ms_trend,
+                                       variance_preserving_base)
 from run_e2_dcr_v32_full import rate_multiplier
 
 
@@ -59,7 +60,14 @@ class TestFullDCR(unittest.TestCase):
         o, s = clean[1:2], clean[2:]
         f = o.clone().requires_grad_()
         self.assertEqual(loss(f, o, s, mask)[0]["L_invalid"].item(), 0.)
-        self.assertGreater(loss(f + .2, o, s, mask)[0]["L_invalid"].item(), 0.)
+        invalid_loss = loss(f + .2, o, s, mask)[0]["L_invalid"]
+        self.assertEqual(invalid_loss.item(), 0.)
+        self.assertTrue((torch.autograd.grad(invalid_loss, f)[0] == 0).all())
+        prediction, _ = predict(torch.add, o, s, mask)
+        torch.testing.assert_close(prediction[~mask], o[~mask])
+        output = compose_output(f + .2, o, mask)
+        torch.testing.assert_close(output[~mask], o[~mask])
+        torch.testing.assert_close(output[mask], (f + .2)[mask])
         empty = objective(loss(f, o, s, torch.zeros_like(mask))[0], dict(lambda_D=1., lambda_R=1.))
         self.assertEqual(empty.item(), 0.)
         self.assertTrue((torch.autograd.grad(empty, f)[0] == 0).all())
@@ -103,8 +111,8 @@ class TestFullDCR(unittest.TestCase):
         torch.testing.assert_close(torch.tensor(scaled), .5 * torch.tensor(taus), atol=1e-6, rtol=1e-5)
         calibration = dict(weights=dict(lambda_D=.8, lambda_R=.2))
         self.assertEqual(weights_for("DCR-J", calibration), weights_for("E2-J", calibration))
-        self.assertEqual(CALIBRATION.parent.name, "e2_dcr_v32_full_state_v1")
-        self.assertEqual(OUTPUT.name, "e2_dcr_v32_full_state_v1")
+        self.assertEqual(CALIBRATION.parent.name, "e2_dcr_v32_full_state_v2")
+        self.assertEqual(OUTPUT.name, "e2_dcr_v32_full_state_v2")
 
 
     def test_coarse_rms_survives_signed_cancellation(self):
@@ -147,6 +155,16 @@ class TestFullDCR(unittest.TestCase):
         self.assertLess(rate_multiplier(10), 1.)
         self.assertAlmostEqual(rate_multiplier(15), .2)
         self.assertEqual(rate_multiplier(19), rate_multiplier(15))
+
+    def test_baseline_fixed_coverage_retains_model_specific_failures(self):
+        ids = ["baseline-good", "baseline-bad"]
+        fixed = dict(MS_SSIM=ids[:1], MS_SSIM_O=ids, MS_SSIM_S=ids)
+        main = [0.] * len(METRICS)
+        main[METRICS.index("MS_SSIM")] = float("nan")
+        split = [0.] * len(PAIR_FIELDS)
+        report = baseline_coverage(ids, fixed, {"DCR-J": [(main, split, ()), (main, split, ())]})
+        self.assertEqual(report["DCR-J"]["MS_SSIM"]["newly_invalid_scene_ids"], ids[:1])
+        self.assertEqual(report["DCR-J"]["MS_SSIM_O"]["newly_invalid_count"], 0)
 
     def test_trend_requires_both_arms_and_every_epoch_finite(self):
         ids = ["a", "b", "c"]

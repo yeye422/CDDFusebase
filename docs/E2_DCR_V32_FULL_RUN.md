@@ -1,14 +1,14 @@
 # 完整 DCR-V3.2 匹配实验
 
-DCR-Lite 的 P1 和 val200 结果保留在提交 51be1c2 对应的路径。此次状态引导版使用 models/e2_dcr_v32_full_state_v1 和 test_result/e2_dcr_v32_full_state_v1。两组都从成熟 LWPD-E2 加载相同的 Encoder/LWPD，融合与重建模块重新初始化，图像域监督与公共损失权重共享。DCR-J 额外计算内部尺度一致性。
+DCR-Lite 的 P1 和 val200 结果保留在提交 51be1c2 对应的路径。此次状态引导版使用 models/e2_dcr_v32_full_state_v2 和 test_result/e2_dcr_v32_full_state_v2。两组都从成熟 LWPD-E2 加载相同的 Encoder/LWPD，融合与重建模块重新初始化，图像域监督与公共损失权重共享。DCR-J 额外计算内部尺度一致性。
 
 ## 冻结实现
 
 - 粗、中、细尺度的分源 Base/Detail 特征分别为 16/32/64 通道。粗尺度 Detail 用两次掩码归一化高斯降采样统计平方值，再开方得到逐通道 RMS。BSC 的门控细节反馈作用于同源 Base。跨源输入包含两路特征及归一化后的差、乘积，由 64 通道的两个 Restormer 块建模。
 - CDF-M 接收上采样 BSC 隐特征和基础图像。CDF-F 接收中尺度隐特征、逐级上采样的 BSC 隐特征和中尺度重建图。两级 CDF 均包含双源 Base/Detail、膨胀率 1/2/3 的深度卷积和残差细化，逐级生成有符号残差。基础头输出 1.2 × sigmoid(z) − 0.1。
-- 基础局部均值以双源均值中点为目标。保留已记录的活动感知基础对比度区间。基础关系按局部与整张粗尺度图各半汇总，联合阈值 0.90，反相锚定阈值 0.75，子项总系数 0.1。细节方向系数为 0.05，能量区间为 0.75 × max(q_O a_O, q_S a_S) 至 1.05 × max(a_O, a_S)。保留条件限权、静默门控、反相锚定及光学回退监督。
+- 基础局部均值以双源均值中点为目标。保留已记录的活动感知基础对比度区间。基础关系按局部与整张粗尺度图各半汇总，联合阈值 0.90，反相锚定阈值 0.75，子项总系数 0.1。细节方向系数为 0.05，能量区间为 0.75 × max(q_O a_O, q_S a_S) 至 1.05 × max(a_O, a_S)。保留条件限权、静默门控和反相锚定。两组保留原始光学输入，只屏蔽无效 SAR。有效区计算融合损失，无效区输出确定性回退到光学亮度，训练日志中的 L_invalid 为可反传的零。
 - 基础、中、细尺度分别使用 7×7、9×9、13×13 重叠窗口。各尺度活动阈值由 32 个训练 patch 的双源有效非零活动量 P25 标定。基础、细节、互补关系的目标梯度预算为 1:1:0.25。每类先取可用范数比的中位数，再在四类的对数范数比中位数上按相同规则汇总。校准文件同时保存原始类别统计、同一预算下的算术平均权重及其与稳健权重的比值。
-- P1 冻结 Encoder/LWPD 训练 3 轮。P2 续训 12 轮，解冻共享骨干并重启 AdamW。重建学习率从 1e−4 起步，联合第 6 轮后各组学习率按余弦降至初值的 20%，可选延长阶段保持该值。训练日志保存实际学习率和各损失在重建部分、共享骨干上的加权及原始参数梯度范数。
+- P1 冻结 Encoder/LWPD 训练 3 轮。P2 续训 12 轮，解冻共享骨干并重启 AdamW。重建学习率从 1e−4 起步，联合第 6 轮后各组学习率按余弦降至初值的 20%，可选延长阶段保持该值。训练日志保存每轮实测耗时、实际学习率和各损失在重建部分、共享骨干上的加权及原始参数梯度范数。
 
 ## Windows CMD
 
@@ -18,6 +18,8 @@ set "PY=D:\anaconda\envs\lightglue_env\python.exe"
 "%PY%" -m unittest discover -s tests -p "test_e2_dcr_v32*.py"
 "%PY%" run_e2_dcr_v32_full.py smoke --device cuda
 "%PY%" run_e2_dcr_v32_full.py calibrate --device cuda
+"%PY%" run_e2_dcr_v32_full.py smoke --device cuda
+"%PY%" run_e2_dcr_v32_full.py baseline --device cuda
 "%PY%" run_e2_dcr_v32_full.py analytic --device cuda
 "%PY%" run_e2_dcr_v32_full.py p1 --device cuda
 for %E in (1 2 3) do "%PY%" run_e2_dcr_v32_full.py validate --epoch %E --with-analytic --device cuda
@@ -26,8 +28,12 @@ for %E in (6 9 12 15) do "%PY%" run_e2_dcr_v32_full.py validate --epoch %E --wit
 "%PY%" run_e2_dcr_v32_full.py trend --epochs 1 2 3 6 9 12 15 --with-analytic
 ```
 
-P0 的源图解析对照在固定 val200 上运行。基底以两源均值和标准差的均值为目标，分别搭配逐像素带符号绝对值最大细节和活动加权、反相协调细节。带 --with-analytic 的验证复用解析对照的逐景指标，四个方法采用同一套光学无效区回退及裁剪策略，按指标取共同有限场景。P0 训练 patch 校准与 val200 解析分数分别归档。
+首次 smoke 复用一个真实 256×256 的 QXS 训练图块，分别执行 P1、P2 的 Batch=2、累积 4 次反向。控制台记录峰值显存、耗时与梯度。校准后再次执行同一命令会读取冻结权重，便于检查各组的实际加权梯度。
 
-trend 对指定的所有轮次和两个训练组取 MS-SSIM 有限场景交集。总体、光学侧和 SAR 侧各自固定一份名单，并记录覆盖数、排除场景和输入文件哈希。可以在 P1 验证完成后先运行 --epochs 1 2 3，完整曲线另用七个轮次生成。
+P0 的源图解析对照在固定 val200 上运行。基底以两源均值和标准差的均值为目标，分别搭配逐像素带符号绝对值最大细节和活动加权、反相协调细节。带 --with-analytic 的验证复用解析对照的逐景指标，解析对照、候选、成熟 E2-E16、V2-H R4 及外部方法统一执行光学回退后裁剪量化。--with-analytic 只增加参与对照的方法。按指标取当次所有方法共同有限场景。P0 训练 patch 校准与 val200 解析分数分别归档。
 
-使用 extend 可追加 4 轮联合训练，延长至全局第 19 轮。完整验证和分量移除使用 validate --epoch 15 --full --ablation --device cuda，按实际选中的 checkpoint 调整轮次。无解析对照的验证使用模型输出裁剪评价，在独立目录和比较组中保存。
+trend 对指定的所有轮次和两个训练组取 MS-SSIM 有限场景交集。总体、光学侧和 SAR 侧各自固定一份名单，并记录覆盖数、排除场景和输入文件哈希。每次验证另复制成熟 E2 固定有效集，并记录各方法对该固定集新增的无效场景及数量。可以在 P1 验证完成后先运行 --epochs 1 2 3，完整曲线另用七个轮次生成。
+
+成熟 E2-E16 与 V2-H R4 复用已有 checkpoint 在所需验证集重新推理计分。已有外部融合图时，可运行 baseline --baseline-tag external_v1 --external METHOD=GRAY_DIRECTORY --device cuda，目录需提供该 split 所有 scene_id.png 的原尺寸灰度图。后续 validate 和 trend 使用同一个 --baseline-tag。历史 test1000 外部图集属于另一 split。
+
+使用 extend 可追加 4 轮联合训练，延长至全局第 19 轮。完整验证和分量移除先运行 baseline --full --device cuda，再运行 validate --epoch 15 --full --ablation --device cuda。按实际选中的 checkpoint 调整轮次。所有规模及对照组合统一采用光学回退后的正式评价协议。

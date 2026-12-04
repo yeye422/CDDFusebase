@@ -165,17 +165,16 @@ class FullDCRLoss(DCRLoss):
         if bands is not None:
             consistency, scale_stats = self.consistency(raw, stacked, bands, masks, diagnostics)
             stats.update(scale_stats)
-        image_has_support = valid.any(dim=(-2, -1), keepdim=True)
-        invalid = ~valid & image_has_support
-        fallback_error = (raw - optical).abs()
+        # The evaluation/composition path supplies optical pixels exactly outside the SAR footprint.
+        invalid_zero = torch.where(valid, raw, 0.).sum() * 0.
         range_error = (-raw).relu() + (raw - 1.).relu()
         if diagnostics:
             for level, values in ((1, mid_stats), (0, fine_stats)):
                 stats.update({f"r{level}_{name}": value for name, value in values.items()})
             stats.update(sat_stats, range_active=masked_mean((range_error > EPS).float(), valid),
-                         invalid_active=masked_mean((fallback_error > EPS).float(), invalid))
+                         invalid_active=invalid_zero.detach())
         return dict(L_B=base, L_D=.5 * (mid + fine), L_sat=sat["L_sat"], L_con=consistency,
-                    L_range=masked_mean(range_error, valid), L_invalid=masked_mean(fallback_error, invalid)), stats
+                    L_range=masked_mean(range_error, valid), L_invalid=invalid_zero), stats
 
     def base_loss(self, values, mask, diagnostics):
         means, variance, cross, eligible = window_moments(values, mask, WINDOWS[0], centered=True)

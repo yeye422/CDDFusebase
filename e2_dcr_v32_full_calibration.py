@@ -22,8 +22,8 @@ from train_lwpd import set_seed
 from utils.dataset_os import manifest_pairs
 from utils.fusion_metrics import DEFAULT_PROFILE
 
-MODEL_ROOT = Path("models/e2_dcr_v32_full_state_v1")
-OUTPUT = Path("test_result/e2_dcr_v32_full_state_v1")
+MODEL_ROOT = Path("models/e2_dcr_v32_full_state_v2")
+OUTPUT = Path("test_result/e2_dcr_v32_full_state_v2")
 P0 = OUTPUT / "p0_calibration"
 CALIBRATION = MODEL_ROOT / "calibration.json"
 BUDGETS = {"L_B": 1., "L_D": 1., "L_sat": .25}
@@ -44,7 +44,7 @@ def model_for(arm, parent, device):
 
 
 def predict(model, optical, sar, valid):
-    o, s = (torch.where(valid, x, 0.) for x in (optical, sar))
+    o, s = optical, torch.where(valid, sar, 0.)
     return model(o, s, valid) if isinstance(model, FullDCRV32) else (model(o, s), None)
 
 
