@@ -1,4 +1,4 @@
-"""Evaluate V1-Rel-R1 on QXS test1000 and refresh the five-method reference table."""
+"""Evaluate MCRL checkpoints on QXS test1000 and refresh the five-method table."""
 
 import argparse
 import csv
@@ -12,6 +12,7 @@ import torch
 import run_e2_mcrl_pilot as v1
 import run_qxs_reference_test1000 as qxs
 from diagnose_e2_v2h_supervision import begin_run, use_fp32
+from direct_fusion import DirectFusionCDDFuse
 from e2_drpr_evaluation import get_model
 from rjrf_evaluation import paired_stats
 from run_dcfd_frozen import device_identity, quantize, source_pair
@@ -22,6 +23,9 @@ from utils.fusion_metrics import DEFAULT_PROFILE, FusionEvaluator
 
 OUTPUT = Path("test_result/e2_mcrl_v1/test1000_v1_rel_r1_ref_fmi_v1")
 CANDIDATES = (("v1_rel_r1", "V1-Rel-R1"), ("e2_e16", "LWPD-E2-E16"))
+V2_CANDIDATES = (("v2_h_r4", "V2-H-Continue R4"), CANDIDATES[1])
+V2_OUTPUT = Path("test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/test1000_ref_fmi_v1")
+V2_TRAIN = Path("models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue")
 FIVE = (("b0", "B0"), ("b0_spd", "B0+SPD"), ("b0_detail_spd", "B0+Detail-only-SPD"),
         ("c0", "C0-minimax"), ("c0_spd", "C0-minimax+SPD"))
 DIRECT = {"b0": qxs.B0_ARCHIVE, "c0": Path("test_result/reliability_v5/frequency_minimax_seed42")}
@@ -110,7 +114,15 @@ def e2_source(ids, manifest_hash):
 
 @torch.inference_mode()
 def infer(source, pairs, work, device):
-    model = get_model("V1-Rel-R1", source["checkpoint"], device)
+    if source.get("continuation_policy") == "matched_adamw_restart":
+        saved = torch.load(source["checkpoint"], map_location="cpu", weights_only=True)
+        if (saved["arm"], saved["epoch"], saved["policy"]) != ("V2-H-Continue", 4, "matched_adamw_restart"):
+            raise ValueError("Unexpected V2-H continuation checkpoint")
+        model = DirectFusionCDDFuse("lwpd_e2")
+        model.load_state_dict(saved["model"], strict=True)
+        model = model.to(device).eval().requires_grad_(False)
+    else:
+        model = get_model("V1-Rel-R1", source["checkpoint"], device)
     for kind in IMAGE_KINDS:
         (work / kind).mkdir()
     for optical_path, sar_path in pairs:
@@ -182,7 +194,8 @@ def method(folder, source, protocol, pairs, device, new=False):
 
 def register(panel, methods, sources, results, protocol):
     tag = hashlib.sha256(panel.as_posix().encode()).hexdigest()[:12].upper()
-    group = f"QXS-V1-REL-R1-TEST1000-REF-FMI-{tag}"
+    prefix = "V2-H-R4" if methods == V2_CANDIDATES else "V1-REL-R1"
+    group = f"QXS-{prefix}-TEST1000-REF-FMI-{tag}"
     entries = []
     for key, label in methods:
         folder = panel / key
@@ -200,32 +213,55 @@ def register(panel, methods, sources, results, protocol):
     register_many_safely(entries)
 
 
-def report(panel, methods, sources, pairs, protocol, device, smoke):
-    results = {key: method(panel / key, sources[key], protocol, pairs, device, new=key == "v1_rel_r1")
+def report(panel, methods, sources, pairs, protocol, device, smoke, candidate=None):
+    results = {key: method(panel / key, sources[key], protocol, pairs, device, new=key == candidate)
                for key, _ in methods}
     qxs.write_comparison(panel, results, protocol, methods=methods)
-    if methods == CANDIDATES:
+    if candidate is not None:
         rows = {key: qxs.read_test_rows(panel / key / "metrics.csv", protocol["scene_ids"])[:-2] for key, _ in methods}
         paired = {}
         for metric in METRICS:
             values = {key: np.asarray([float(row[metric]) for row in subset]) for key, subset in rows.items()}
-            valid = np.isfinite(values["e2_e16"]) & np.isfinite(values["v1_rel_r1"])
-            paired[metric] = paired_stats(values, valid, "e2_e16", "v1_rel_r1")
+            valid = np.isfinite(values["e2_e16"]) & np.isfinite(values[candidate])
+            paired[metric] = paired_stats(values, valid, "e2_e16", candidate)
         qxs.write_json(panel / "paired_vs_e2.json", paired)
     if not smoke:
         register(panel, methods, sources, results, protocol)
 
 
+def candidate_source(name, verified_e2):
+    if name == "v2-h-r4":
+        path = V2_TRAIN / "run_metadata.json"
+        record = qxs.read_json(path)
+        if (record["arm"], record["epoch"], record["continuation_policy"], record["cumulative_updates"],
+            Path(record["checkpoint"])) != ("V2-H-Continue", 4, "matched_adamw_restart", 4000, V2_TRAIN / "epoch_004.pth"):
+            raise ValueError("Unexpected V2-H fourth-round training record")
+        return dict(checkpoint(record["checkpoint"], record["checkpoint_sha256"]),
+                    training_metadata=path.as_posix(), training_metadata_sha256=qxs.sha256_file(path),
+                    continuation_policy=record["continuation_policy"], training_round=record["epoch"],
+                    parent_checkpoint=record["previous_checkpoint"], parent_checkpoint_sha256=record["previous_checkpoint_sha256"])
+
+    run = v1.read_epoch("E2-Rel", 1)
+    if run["protocol"]["resume_checkpoint"]["checkpoint_sha256"] != verified_e2["checkpoint_sha256"]:
+        raise ValueError("V1-Rel-R1 was not initialized from the archived E2-E16 reference")
+    path = Path(run["checkpoint"]).parent / "run_metadata.json"
+    return dict(checkpoint(run["checkpoint"], run["checkpoint_sha256"]),
+                training_metadata=path.as_posix(), training_metadata_sha256=qxs.sha256_file(path))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", choices=("cuda",), default="cuda")
-    parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    parser.add_argument("--candidate", choices=("v1-rel-r1", "v2-h-r4"), default="v1-rel-r1")
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--smoke", action="store_true", help="One test scene per method, without registration")
     args = parser.parse_args()
     if not torch.cuda.is_available():
         parser.error("CUDA is required")
-    if args.smoke and args.output_dir == OUTPUT:
+    if args.smoke and (args.output_dir is None or args.output_dir in (OUTPUT, V2_OUTPUT)):
         parser.error("Smoke requires a separate --output-dir")
+    methods = V2_CANDIDATES if args.candidate == "v2-h-r4" else CANDIDATES
+    output = args.output_dir or (V2_OUTPUT if args.candidate == "v2-h-r4" else OUTPUT)
     use_fp32()
     device = torch.device(args.device)
     splits, manifest = qxs.manifest_pairs(qxs.DATA, qxs.MANIFEST)
@@ -233,13 +269,8 @@ def main():
     if len(ids) != 1000 or ids != manifest["splits"]["test"]:
         raise ValueError("Expected the fixed ordered QXS test1000 split")
     manifest_hash = qxs.sha256_file(qxs.MANIFEST)
-    run = v1.read_epoch("E2-Rel", 1)
     verified_e2 = e2_source(ids, manifest_hash)
-    if run["protocol"]["resume_checkpoint"]["checkpoint_sha256"] != verified_e2["checkpoint_sha256"]:
-        raise ValueError("V1-Rel-R1 was not initialized from the archived E2-E16 reference")
-    training_meta = Path(run["checkpoint"]).parent / "run_metadata.json"
-    active = dict(checkpoint(run["checkpoint"], run["checkpoint_sha256"]),
-                  training_metadata=training_meta.as_posix(), training_metadata_sha256=qxs.sha256_file(training_meta))
+    active = candidate_source(args.candidate, verified_e2)
     pairs = splits["test"][:1] if args.smoke else splits["test"]
     protocol = dict(scene_ids=[p[0].stem for p in pairs], split_manifest=qxs.MANIFEST.as_posix(),
                     split_manifest_sha256=manifest_hash, split="test", offset=0, metric_profile=DEFAULT_PROFILE,
@@ -247,9 +278,11 @@ def main():
                     fmi_description="PaperEvaluator 全图 DCT 互信息之和", smoke=args.smoke,
                     source_sha256={name: qxs.sha256_file(Path(name)) for name in (Path(__file__).name, *SCORERS,
                         "direct_fusion.py", "net.py", "lwpd.py", "run_dcfd_frozen.py", "run_qxs_reference_test1000.py")})
-    report(args.output_dir / "v1_vs_e2", CANDIDATES, {"v1_rel_r1": active, "e2_e16": verified_e2}, pairs,
-           protocol, device, args.smoke)
-    report(args.output_dir / "five_method_comparison", FIVE, five_sources(ids, manifest), pairs,
+    key = methods[0][0]
+    panel = "v2_h_r4_vs_e2" if key == "v2_h_r4" else "v1_vs_e2"
+    report(output / panel, methods, {key: active, "e2_e16": verified_e2}, pairs, protocol, device, args.smoke, candidate=key)
+    five_panel = (output if args.smoke else OUTPUT) / "five_method_comparison"
+    report(five_panel, FIVE, five_sources(ids, manifest), pairs,
            protocol, device, args.smoke)
 
 
