@@ -12,21 +12,13 @@ DCR-Lite 的 P1 和 val200 结果保留在提交 51be1c2 对应的路径。此�
 
 ## Windows CMD
 
+一条命令运行 P0、P1 三轮、P2 十二轮、第 1/2/3/6/9/12/15 轮 val200 和跨轮趋势。
+
 ```cmd
-cd /d "D:\#imageInfusion\CDDFuse"
-set "PY=D:\anaconda\envs\lightglue_env\python.exe"
-"%PY%" -m unittest discover -s tests -p "test_e2_dcr_v32*.py"
-"%PY%" run_e2_dcr_v32_full.py smoke --device cuda
-"%PY%" run_e2_dcr_v32_full.py calibrate --device cuda
-"%PY%" run_e2_dcr_v32_full.py smoke --device cuda
-"%PY%" run_e2_dcr_v32_full.py baseline --device cuda
-"%PY%" run_e2_dcr_v32_full.py analytic --device cuda
-"%PY%" run_e2_dcr_v32_full.py p1 --device cuda
-for %E in (1 2 3) do "%PY%" run_e2_dcr_v32_full.py validate --epoch %E --with-analytic --device cuda
-"%PY%" run_e2_dcr_v32_full.py p2 --device cuda
-for %E in (6 9 12 15) do "%PY%" run_e2_dcr_v32_full.py validate --epoch %E --with-analytic --device cuda
-"%PY%" run_e2_dcr_v32_full.py trend --epochs 1 2 3 6 9 12 15 --with-analytic
+"D:\#imageInfusion\CDDFuse\run_e2_dcr_v32_full.cmd"
 ```
+
+若只跑到 P1，将 p1 加在命令末尾。任何阶段失败都会停止，重新运行同一命令可复用已完成的校准、训练 checkpoint 和验证结果。默认使用 D:\anaconda\envs\lightglue_env\python.exe，其他 CUDA Python 可通过 DCR_PYTHON 指定。
 
 首次 smoke 复用一个真实 256×256 的 QXS 训练图块，分别执行 P1、P2 的 Batch=2、累积 4 次反向。控制台记录峰值显存、耗时与梯度。校准后再次执行同一命令会读取冻结权重，便于检查各组的实际加权梯度。
 
