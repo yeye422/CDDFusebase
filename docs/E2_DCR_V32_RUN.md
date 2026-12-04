@@ -1,6 +1,8 @@
-# DCR-V3.2 实验运行手册
+# DCR-Lite 首轮归档与复现手册
 
-E2-J 沿用原 LWPD-E2 架构，重新初始化基础融合、细节融合与解码器。DCR-J 使用 MFO、BSC、CDF 和 PCR 渐进重建。两组从同一份已有 LWPD-E2 checkpoint 加载 Encoder/LWPD，使用相同训练样本、增广、批量与优化器配置。图像域监督均从模型输出的 Gaussian–Laplacian 分解计算，DCR-J 额外使用内部尺度一致性。四类参考只用于标定梯度量级，训练监督来自光学与 SAR 源图。
+本页记录提交 51be1c2 对应的简化原型。历史注册中的 E2-J 与 DCR-J 是当时的实验标签，结果、路径和哈希继续沿用。后续匹配训练使用[完整 DCR-V3.2 手册](E2_DCR_V32_FULL_RUN.md)。
+
+E2-J 沿用原 LWPD-E2 架构，重新初始化基础融合、细节融合与解码器。历史标签 DCR-J 对应 DCR-Lite，使用简化的 MFO、BSC、CDF 与 PCR 渐进重建。两组从同一份已有 LWPD-E2 checkpoint 加载 Encoder/LWPD，使用相同训练样本、增广、批量与优化器配置。图像域监督均从模型输出的 Gaussian–Laplacian 分解计算，DCR-J 额外使用内部尺度一致性。四类参考只用于标定梯度量级，训练监督来自光学与 SAR 源图。
 
 ## 冻结配置
 
