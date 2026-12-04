@@ -3131,6 +3131,114 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-S2-EXPERT-PILOT-V2-SEED42-5329e07c38db-VAL64-TOP2-top2`：`test_result/s2_expert_pilot_v2/top2_seed42_val64/metrics.csv`；checkpoint `models/s2_expert_pilot_v2/top2_seed42/final.pth`。
 
+## QXS-SCFR-MATCHED-matched_adamw_restart-E2-SCFR-J-Continue
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E2-SCFR-J-Continue | SCFR-J-Continue | training_complete | train@0 | 8000 | intensity=0.1039, weighted_gradient=0.6568, weighted_relation=0.0071, total=0.7678, recovery_O=0.0164, recovery_S=0.0221, optimized_total=1.1572 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E2-SCFR-J-Continue`：`models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/SCFR-J-Continue/run_metadata.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/SCFR-J-Continue/epoch_002.pth`。
+
+## QXS-SCFR-MATCHED-matched_adamw_restart-E2-V2-H-Continue
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E2-V2-H-Continue | V2-H-Continue | training_complete | train@0 | 8000 | intensity=0.1032, weighted_gradient=0.6557, weighted_relation=0.0068, total=0.7657, recovery_O=0.0000, recovery_S=0.0000, optimized_total=0.7657 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E2-V2-H-Continue`：`models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/V2-H-Continue/run_metadata.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/V2-H-Continue/epoch_002.pth`。
+
+## QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200-V2-H | V2-H | validation_complete | val@0 | 200 | EN=7.3228, MI=4.5796, FMI=0.7548, PSNR=13.7518, Qabf=0.8239, Nabf=0.0287, AG=18.7661, SF=44.6305, SD=53.9839, CC=0.5568, SCD=1.5388, SSIM=0.5310, MS_SSIM=0.5818, VIF=0.4163 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200-SCFR-J | SCFR-J | validation_complete | val@0 | 200 | EN=7.3142, MI=4.5784, FMI=0.7470, PSNR=13.7809, Qabf=0.8240, Nabf=0.0180, AG=18.5631, SF=44.1940, SD=53.4224, CC=0.5571, SCD=1.5135, SSIM=0.5327, MS_SSIM=0.5830, VIF=0.4172 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200-V2-H-Continue | V2-H-Continue | validation_complete | val@0 | 200 | EN=7.3324, MI=4.6026, FMI=0.7469, PSNR=13.7564, Qabf=0.8243, Nabf=0.0266, AG=18.7289, SF=44.5050, SD=53.7567, CC=0.5569, SCD=1.5401, SSIM=0.5311, MS_SSIM=0.5820, VIF=0.4181 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200-SCFR-J-Continue | SCFR-J-Continue | validation_complete | val@0 | 200 | EN=7.3169, MI=4.5699, FMI=0.7555, PSNR=13.8120, Qabf=0.8241, Nabf=0.0166, AG=18.5662, SF=44.1488, SD=53.3054, CC=0.5575, SCD=1.5155, SSIM=0.5318, MS_SSIM=0.5831, VIF=0.4156 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200-V2-H`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200-SCFR-J`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/val200/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200-V2-H-Continue`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/val200/registry_metrics.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/V2-H-Continue/epoch_002.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E2-VAL200-SCFR-J-Continue`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/val200/registry_metrics.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_002/SCFR-J-Continue/epoch_002.pth`。
+
+## QXS-SCFR-MATCHED-matched_adamw_restart-E3-SCFR-J-Continue
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E3-SCFR-J-Continue | SCFR-J-Continue | training_complete | train@0 | 8000 | intensity=0.1040, weighted_gradient=0.6511, weighted_relation=0.0067, total=0.7619, recovery_O=0.0156, recovery_S=0.0212, optimized_total=1.1336 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E3-SCFR-J-Continue`：`models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/SCFR-J-Continue/run_metadata.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/SCFR-J-Continue/epoch_003.pth`。
+
+## QXS-SCFR-MATCHED-matched_adamw_restart-E3-V2-H-Continue
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E3-V2-H-Continue | V2-H-Continue | training_complete | train@0 | 8000 | intensity=0.1031, weighted_gradient=0.6508, weighted_relation=0.0066, total=0.7605, recovery_O=0.0000, recovery_S=0.0000, optimized_total=0.7605 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E3-V2-H-Continue`：`models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/V2-H-Continue/run_metadata.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/V2-H-Continue/epoch_003.pth`。
+
+## QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200-V2-H | V2-H | validation_complete | val@0 | 200 | EN=7.3228, MI=4.5796, FMI=0.7548, PSNR=13.7518, Qabf=0.8239, Nabf=0.0287, AG=18.7661, SF=44.6305, SD=53.9839, CC=0.5568, SCD=1.5388, SSIM=0.5310, MS_SSIM=0.5812, VIF=0.4163 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200-SCFR-J | SCFR-J | validation_complete | val@0 | 200 | EN=7.3142, MI=4.5784, FMI=0.7470, PSNR=13.7809, Qabf=0.8240, Nabf=0.0180, AG=18.5631, SF=44.1940, SD=53.4224, CC=0.5571, SCD=1.5135, SSIM=0.5327, MS_SSIM=0.5826, VIF=0.4172 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200-V2-H-Continue | V2-H-Continue | validation_complete | val@0 | 200 | EN=7.3204, MI=4.5862, FMI=0.7371, PSNR=13.8223, Qabf=0.8247, Nabf=0.0244, AG=18.7269, SF=44.4662, SD=53.6090, CC=0.5571, SCD=1.5312, SSIM=0.5304, MS_SSIM=0.5817, VIF=0.4169 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200-SCFR-J-Continue | SCFR-J-Continue | validation_complete | val@0 | 200 | EN=7.3211, MI=4.5218, FMI=0.7587, PSNR=13.7665, Qabf=0.8239, Nabf=0.0250, AG=18.7118, SF=44.5301, SD=53.7880, CC=0.5571, SCD=1.5519, SSIM=0.5319, MS_SSIM=0.5815, VIF=0.4155 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200-V2-H`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200-SCFR-J`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/val200/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200-V2-H-Continue`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/val200/registry_metrics.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/V2-H-Continue/epoch_003.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E3-VAL200-SCFR-J-Continue`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/val200/registry_metrics.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/SCFR-J-Continue/epoch_003.pth`。
+
+## QXS-SCFR-MATCHED-matched_adamw_restart-E4-SCFR-J-Continue
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E4-SCFR-J-Continue | SCFR-J-Continue | training_complete | train@0 | 8000 | intensity=0.1041, weighted_gradient=0.6465, weighted_relation=0.0066, total=0.7572, recovery_O=0.0153, recovery_S=0.0207, optimized_total=1.1205 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E4-SCFR-J-Continue`：`models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/SCFR-J-Continue/run_metadata.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/SCFR-J-Continue/epoch_004.pth`。
+
+## QXS-SCFR-MATCHED-matched_adamw_restart-E4-V2-H-Continue
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E4-V2-H-Continue | V2-H-Continue | training_complete | train@0 | 8000 | intensity=0.1031, weighted_gradient=0.6461, weighted_relation=0.0065, total=0.7557, recovery_O=0.0000, recovery_S=0.0000, optimized_total=0.7557 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E4-V2-H-Continue`：`models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue/run_metadata.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue/epoch_004.pth`。
+
+## QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-V2-H | V2-H | validation_complete | val@0 | 200 | EN=7.3228, MI=4.5796, FMI=0.7548, PSNR=13.7518, Qabf=0.8239, Nabf=0.0287, AG=18.7661, SF=44.6305, SD=53.9839, CC=0.5568, SCD=1.5388, SSIM=0.5310, MS_SSIM=0.5812, VIF=0.4163 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-SCFR-J | SCFR-J | validation_complete | val@0 | 200 | EN=7.3142, MI=4.5784, FMI=0.7470, PSNR=13.7809, Qabf=0.8240, Nabf=0.0180, AG=18.5631, SF=44.1940, SD=53.4224, CC=0.5571, SCD=1.5135, SSIM=0.5327, MS_SSIM=0.5826, VIF=0.4172 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-V2-H-Continue | V2-H-Continue | validation_complete | val@0 | 200 | EN=7.3274, MI=4.6197, FMI=0.7557, PSNR=13.7887, Qabf=0.8246, Nabf=0.0197, AG=18.6159, SF=44.3107, SD=53.5486, CC=0.5566, SCD=1.5466, SSIM=0.5322, MS_SSIM=0.5817, VIF=0.4201 |
+| QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-SCFR-J-Continue | SCFR-J-Continue | validation_complete | val@0 | 200 | EN=7.3208, MI=4.5654, FMI=0.7649, PSNR=13.7822, Qabf=0.8240, Nabf=0.0245, AG=18.7170, SF=44.5305, SD=53.7526, CC=0.5572, SCD=1.5494, SSIM=0.5310, MS_SSIM=0.5820, VIF=0.4164 |
+
+来源：
+
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-V2-H`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/val200/registry_metrics.json`；checkpoint `models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-SCFR-J`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/val200/registry_metrics.json`；checkpoint `models/e2_scfr_v1/seed42/SCFR-J/epoch_001.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-V2-H-Continue`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/val200/registry_metrics.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue/epoch_004.pth`。
+- `QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-SCFR-J-Continue`：`test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/val200/registry_metrics.json`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/SCFR-J-Continue/epoch_004.pth`。
+
 ## QXS-SPIE-ANALYTIC-V1-VAL1000-REFERENCE-FMI
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |

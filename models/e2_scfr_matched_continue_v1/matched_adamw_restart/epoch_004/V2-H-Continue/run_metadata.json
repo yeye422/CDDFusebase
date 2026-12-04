@@ -1,0 +1,86 @@
+{
+  "continuation_policy": "matched_adamw_restart",
+  "epoch": 4,
+  "arm": "V2-H-Continue",
+  "lambda_r": 0.20870825796016754,
+  "lambda_aux": [
+    0.0,
+    0.0
+  ],
+  "previous_checkpoint": "models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_003/V2-H-Continue/epoch_003.pth",
+  "previous_checkpoint_sha256": "2f0242a49d687c9140be1291decbfa88883f1c2942e58d39f9f30e0e99b59e87",
+  "round1_checkpoint": "models/e2_mcrl_v2/seed42/V2-H/epoch_001.pth",
+  "round1_checkpoint_sha256": "6aecb91a8ee7e6c4256eba1fddf3c988e064857d62e47442efe722bd4391c7d3",
+  "train_order_sha256": "4be9057fadd2435f2bf27d20219dc86b1bb30b12e449864b0ed3f4dfb46a607a",
+  "seed": 45,
+  "clip_grad": 1.0,
+  "weight_decay": 0.0001,
+  "adamw_betas": [
+    0.9,
+    0.999
+  ],
+  "learning_rates": {
+    "encoder_early": 2e-06,
+    "encoder_tail": 1e-05,
+    "decoder": 2e-05,
+    "base_fusion": 5e-05,
+    "detail_fusion": 5e-05,
+    "lwpd": 5e-05
+  },
+  "precision": "bf16_forward_fp32_loss",
+  "device": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "capability": [
+      8,
+      9
+    ],
+    "total_memory": 17175150592,
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "sources": {
+    "run_e2_scfr_matched_continue.py": "e796991ae0d450cb1ae1ceb78669b0f6cd37622de8a81d7535edc93dabc5d853",
+    "run_e2_scfr_pilot.py": "17b5559a358789cf0948363de3e13f2cb0019708fffe7bde0579178c1f798766",
+    "e2_scfr.py": "8f9605ec235d61d3964b9bc77d7e8f699c416b9e665602b619c95d7c52f8a872",
+    "e2_scfr_projection.py": "747b0ffe92f203fc9eeb660cbd10d52562950fa13aba6ae9cbb2f0109dc633c4",
+    "e2_scfr_loss.py": "fa97303836fa5f144bf48765459c6c4e3dd366e84a9b7dadef375291a56dcf4a",
+    "e2_scfr_diagnostics.py": "21bf570f99d66fabb9bce99bfd8a5a355a4c7f38d1cab5101700d4f7773f7fa1",
+    "e2_scfr_evaluation.py": "6fe62d07ede5ee1cd15c094203fd8468c75323d0ccc96c0dab44f3f7ab9c2848",
+    "e2_mcrl_loss.py": "50fd548130b129ed0c674b9794cf5c93443955c4f07d2d6c4cb71eb23e711710",
+    "e2_mcrl_v2_loss.py": "e42a9ffdc0a3f503b0c239ca602f1c2b3e61d26a45d73fab10ef63a6868094f5",
+    "e2_mcrl_v31_loss.py": "eb19d56a4bb2c6bde92f4cac3af73cdadf8a8065680fb0b6886fb1aee7f74013",
+    "run_e2_mcrl_pilot.py": "fe41b5d11e9b15e4b1ec0fda92d4c25d0aea29f2075447288225f7b98d0c7e35",
+    "run_e2_mcrl_v2_pilot.py": "988468a22306a411e02498d2a5372a1766b39ef9b13e7d23abff2b82d555792d",
+    "run_e2_gradient_weight_pilot.py": "3ddb919bee12d868ea5de05086f9616524c2cebf93d406605b8c12bb56090d2b",
+    "direct_fusion.py": "0956d6f44d7884a84fbd77dc1efd430f6a2315e7d3f173d8e526a4ae80b1ad93",
+    "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+    "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+    "train_direct_fusion.py": "1649dddbfe48ad43eea67215870ebf8f913c54fd7469c6411c465668da249756",
+    "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8",
+    "run_e2_scfr_readout_probe.py": "90704d3aac4d6e26ac0d743335d15d7a71403b79fc116e46dc67a129940760d9",
+    "run_dcfd_frozen.py": "6f9289c7b22e2a6bc0a9b7cee8d52ec7f402bc0564fe0242ad6737bee6954313",
+    "run_dpca_sourcewise.py": "026b06b1ef6b0323c3889e473e0632ff8fe651a49d99671d45947dabbae3433b",
+    "run_e2_iccr_screen.py": "e8657b62ae5900f0e9eaa15b7326b121f4d93fdf9f8bea2851d9ee15b3624009",
+    "utils/loss.py": "ece14f163541982a1f3e92a7964c5ad57670e1b0e99e1e0cb299c7e3135c9ebc",
+    "utils/fusion_metrics.py": "a9bd272a90a69c8162f00eb2e79cdb8e8046459b2e0dc5c17eeacf3e9be7fb74",
+    "utils/reference_metrics.py": "0503957123ddfbbafdf52b6991a0abad4eaff86e91e4fa6fc6cd98401b429a6c",
+    "utils/Evaluator.py": "061cf9d05b5698002f738f1715402ec3e7e3439516a3bebed1d1dc012afe6f83"
+  },
+  "checkpoint": "models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue/epoch_004.pth",
+  "checkpoint_sha256": "902621bdb17ca373ea61d163970c9e3367fa8f07b6a9b7c9d983e7cb2fa1219b",
+  "samples": 8000,
+  "updates": 1000,
+  "optimizer_step": 3000,
+  "cumulative_updates": 4000,
+  "metrics": {
+    "intensity": 0.10310597429424524,
+    "weighted_gradient": 0.6460877474248409,
+    "weighted_relation": 0.006549271021969617,
+    "total": 0.7557429940402508,
+    "recovery_O": 0.0,
+    "recovery_S": 0.0,
+    "optimized_total": 0.7557429940402508
+  },
+  "split_manifest": "models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue/split_manifest.json",
+  "split_manifest_sha256": "d1a72d843e853076e391247b938495c5481e904141135d68f3776115597e8bdc"
+}
