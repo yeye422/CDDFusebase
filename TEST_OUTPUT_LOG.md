@@ -624,6 +624,10 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/val200/SCFR-J` | `QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-SCFR-J`：SCFR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200 |
 | `test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/val200/V2-H-Continue` | `QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-V2-H-Continue`：V2-H-Continue | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200 |
 | `test_result/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/val200/SCFR-J-Continue` | `QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200-SCFR-J-Continue`：SCFR-J-Continue | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-SCFR-MATCHED-matched_adamw_restart-E4-VAL200 |
+| `models/e2_dcr_v32/seed42/E2-J/epoch_003` | `QXS-E2-DCR-V32-SEED42-TRAIN-003-E2-J`：E2-J | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-DCR-V32-SEED42-TRAIN-003-E2-J |
+| `models/e2_dcr_v32/seed42/DCR-J/epoch_003` | `QXS-E2-DCR-V32-SEED42-TRAIN-003-DCR-J`：DCR-J | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-DCR-V32-SEED42-TRAIN-003-DCR-J |
+| `test_result/e2_dcr_v32/epoch_003/val200/E2-J` | `QXS-E2-DCR-V32-SEED42-val200-epoch003-E2-J`：E2-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-SEED42-val200-epoch003 |
+| `test_result/e2_dcr_v32/epoch_003/val200/DCR-J` | `QXS-E2-DCR-V32-SEED42-val200-epoch003-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-SEED42-val200-epoch003 |
 
 ## 当前 SPD 主线目录
 

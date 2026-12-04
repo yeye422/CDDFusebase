@@ -563,6 +563,38 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-E2-DCAF-V1-VAL8-SOURCE-GEOMETRY`：`test_result/dcaf_geometry_v1/scene5730_paired_20261117/geometry_summary.json`。
 
+## QXS-E2-DCR-V32-SEED42-TRAIN-003-DCR-J
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-V32-SEED42-TRAIN-003-DCR-J | DCR-J | training_complete | train@0 | 8000 | L_total=0.0784, L_B=0.0363, L_D=0.0182, L_sat=0.0024, L_con=0.0507, L_range=0.0022, L_invalid=0.0060 |
+
+来源：
+
+- `QXS-E2-DCR-V32-SEED42-TRAIN-003-DCR-J`：`models/e2_dcr_v32/seed42/DCR-J/epoch_003/run_metadata.json`；checkpoint `models/e2_dcr_v32/seed42/DCR-J/epoch_003/checkpoint.pth`。
+
+## QXS-E2-DCR-V32-SEED42-TRAIN-003-E2-J
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-V32-SEED42-TRAIN-003-E2-J | E2-J | training_complete | train@0 | 8000 | L_total=0.0488, L_B=0.0277, L_D=0.0127, L_sat=0.0017, L_con=0.0000, L_range=0.0000, L_invalid=0.0003 |
+
+来源：
+
+- `QXS-E2-DCR-V32-SEED42-TRAIN-003-E2-J`：`models/e2_dcr_v32/seed42/E2-J/epoch_003/run_metadata.json`；checkpoint `models/e2_dcr_v32/seed42/E2-J/epoch_003/checkpoint.pth`。
+
+## QXS-E2-DCR-V32-SEED42-val200-epoch003
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-V32-SEED42-val200-epoch003-E2-J | E2-J | validation_complete | val@0 | 200 | EN=7.4443, MI=2.3456, FMI=0.4326, PSNR=14.9524, Qabf=0.6491, Nabf=0.0244, AG=15.6636, SF=36.0633, SD=52.1879, CC=0.6730, SCD=1.8466, SSIM=0.5342, MS_SSIM=0.6180, VIF=0.2131 |
+| QXS-E2-DCR-V32-SEED42-val200-epoch003-DCR-J | DCR-J | validation_complete | val@0 | 200 | EN=7.3680, MI=2.2013, FMI=0.4173, PSNR=15.0151, Qabf=0.6600, Nabf=0.0229, AG=15.0157, SF=32.5224, SD=51.7371, CC=0.6739, SCD=1.8161, SSIM=0.5109, MS_SSIM=0.6133, VIF=0.1991 |
+
+来源：
+
+- `QXS-E2-DCR-V32-SEED42-val200-epoch003-E2-J`：`test_result/e2_dcr_v32/epoch_003/val200/E2-J/metrics.csv`；checkpoint `models/e2_dcr_v32/seed42/E2-J/epoch_003/checkpoint.pth`。
+- `QXS-E2-DCR-V32-SEED42-val200-epoch003-DCR-J`：`test_result/e2_dcr_v32/epoch_003/val200/DCR-J/metrics.csv`；checkpoint `models/e2_dcr_v32/seed42/DCR-J/epoch_003/checkpoint.pth`。
+
 ## QXS-E2-DISJOINT-SUPERVISION-DE053C8FC721
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
