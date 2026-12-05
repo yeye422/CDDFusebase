@@ -741,6 +741,24 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-LWPD-E2-E16`：`test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/LWPD-E2-E16/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 - `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-V2-H-R4`：`test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/V2-H-R4/metrics.csv`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue/epoch_004.pth`。
 
+## QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A0_alpha000 | A0_alpha000 | validation_complete | val@0 | 200 | EN=7.1900, MI=2.1873, FMI=0.4852, PSNR=15.8212, Qabf=0.7198, Nabf=0.0044, AG=14.5428, SF=34.5067, SD=42.9423, CC=0.6562, SCD=1.5932, SSIM=0.5470, MS_SSIM=0.6269, VIF=0.2281 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A1_alpha025 | A1_alpha025 | validation_complete | val@0 | 200 | EN=7.1970, MI=2.2519, FMI=0.4994, PSNR=15.8516, Qabf=0.7223, Nabf=0.0038, AG=14.4987, SF=34.4465, SD=43.2901, CC=0.6605, SCD=1.6267, SSIM=0.5475, MS_SSIM=0.6296, VIF=0.2325 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A2_alpha050 | A2_alpha050 | validation_complete | val@0 | 200 | EN=7.2068, MI=2.3086, FMI=0.4923, PSNR=15.8654, Qabf=0.7239, Nabf=0.0033, AG=14.4556, SF=34.3848, SD=43.6939, CC=0.6637, SCD=1.6553, SSIM=0.5473, MS_SSIM=0.6313, VIF=0.2360 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A3_alpha075 | A3_alpha075 | validation_complete | val@0 | 200 | EN=7.2179, MI=2.3522, FMI=0.4821, PSNR=15.8625, Qabf=0.7246, Nabf=0.0030, AG=14.4133, SF=34.3223, SD=44.1513, CC=0.6658, SCD=1.6787, SSIM=0.5464, MS_SSIM=0.6320, VIF=0.2385 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A4_alpha100 | A4_alpha100 | validation_complete | val@0 | 200 | EN=7.2303, MI=2.3776, FMI=0.4958, PSNR=15.8435, Qabf=0.7243, Nabf=0.0027, AG=14.3719, SF=34.2593, SD=44.6550, CC=0.6670, SCD=1.6965, SSIM=0.5448, MS_SSIM=0.6318, VIF=0.2396 |
+
+来源：
+
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A0_alpha000`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_alpha_v1/A0_alpha000/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A1_alpha025`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_alpha_v1/A1_alpha025/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A2_alpha050`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_alpha_v1/A2_alpha050/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A3_alpha075`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_alpha_v1/A3_alpha075/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_base_alpha_v1-epoch009-A4_alpha100`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_alpha_v1/A4_alpha100/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+
 ## QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
@@ -756,6 +774,24 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-V2-H-R4`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/V2-H-R4/metrics.csv`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue/epoch_004.pth`。
 - `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-E2-J`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/E2-J/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/E2-J/epoch_009/checkpoint.pth`。
 - `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-DCR-J`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/DCR-J/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+
+## QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-A0_alpha000 | A0_alpha000 | validation_complete | val@0 | 800 | EN=7.1794, MI=2.1769, FMI=0.4908, PSNR=15.6913, Qabf=0.7075, Nabf=0.0043, AG=14.4744, SF=34.2775, SD=43.1469, CC=0.6634, SCD=1.6108, SSIM=0.5457, MS_SSIM=0.6471, VIF=0.2246 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-A2_alpha050 | A2_alpha050 | validation_complete | val@0 | 800 | EN=7.1946, MI=2.2947, FMI=0.4912, PSNR=15.7323, Qabf=0.7112, Nabf=0.0032, AG=14.3895, SF=34.1569, SD=43.8937, CC=0.6711, SCD=1.6719, SSIM=0.5459, MS_SSIM=0.6520, VIF=0.2320 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-E2-J | E2-J | validation_complete | val@0 | 800 | EN=7.1774, MI=2.1813, FMI=0.4833, PSNR=15.6841, Qabf=0.7052, Nabf=0.0056, AG=14.6755, SF=34.7567, SD=43.3328, CC=0.6627, SCD=1.6160, SSIM=0.5451, MS_SSIM=0.6468, VIF=0.2259 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-LWPD-E2-E16 | LWPD-E2-E16 | validation_complete | val@0 | 800 | EN=7.3082, MI=4.5650, FMI=0.7010, PSNR=13.7709, Qabf=0.8134, Nabf=0.0199, AG=18.5780, SF=44.1400, SD=52.2092, CC=0.5634, SCD=1.2631, SSIM=0.5281, MS_SSIM=0.5884, VIF=0.3970 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-V2-H-R4 | V2-H-R4 | validation_complete | val@0 | 800 | EN=7.3290, MI=4.4493, FMI=0.7025, PSNR=13.6881, Qabf=0.8132, Nabf=0.0216, AG=18.5534, SF=44.1425, SD=52.8154, CC=0.5687, SCD=1.5561, SSIM=0.5296, MS_SSIM=0.5913, VIF=0.4015 |
+
+来源：
+
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-A0_alpha000`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_base_alpha_v1/A0_alpha000/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-A2_alpha050`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_base_alpha_v1/A2_alpha050/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-E2-J`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_base_alpha_v1/E2-J/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/E2-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-LWPD-E2-E16`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_base_alpha_v1/LWPD-E2-E16/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_base_alpha_v1-epoch009-V2-H-R4`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_base_alpha_v1/V2-H-R4/metrics.csv`；checkpoint `models/e2_scfr_matched_continue_v1/matched_adamw_restart/epoch_004/V2-H-Continue/epoch_004.pth`。
 
 ## QXS-E2-DCR-V32-SEED42-TRAIN-003-DCR-J
 

@@ -1,0 +1,8 @@
+{
+  "alpha": 0.5,
+  "arm": "A2_alpha050",
+  "development_report": "test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_alpha_v1/run_metadata.json",
+  "development_report_sha256": "42884e44025d1b9ce60a84b9dc48c8cae493da6dc8b8b6edced2e1ac26e1e684",
+  "development_paired_sha256": "fcfb372434270bfb1a8fc78898d189778bdd0159e69672cb20531c55a2c6f61f",
+  "script_sha256": "66a7fbe9e3c6161140d75e612bdc04d6ae46d4cbf1a8db470df5b7a6d1abdd6e"
+}
