@@ -39,3 +39,25 @@ P2 完成后，固定 DCR-J 与 E2-J 的全局第 9 轮，并与成熟 E2-E16、
 ```
 
 结果保存于 test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout。同一命令重跑会核验已完成报告的哈希并补登记。依据独立确认中的结构增益、信息保真与 SAR 分源结果决定后续 test1000 或监督修订。第 9 轮由 val200 预选，val800 保持固定确认用途。
+
+## 阶段 1：Base / Detail 无训练归因
+
+在开发 val200 上固定 DCR-J 第 9 轮的预测金字塔。四组只做分量替换，沿用同一 PCR、光学回退和评价口径。E2-J 第 9 轮、成熟 E2-E16、V2-H R4 与 DCR-J 第 9 轮的 checkpoint 身份由 val200 和独立 val800 归档交叉校验。
+
+| 组别 | Base | Detail |
+| --- | --- | --- |
+| A | DCR 预测 | DCR 预测 |
+| B | DCR 预测 | 逐像素 Signed Max |
+| C | 方差保持型 | DCR 预测 |
+| D | 方差保持型 | 逐像素 Signed Max |
+| E | 方差保持型 | 复用已有 Polarity Weighted 逐景分数 |
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\diagnose_e2_dcr_v32_base_detail.py" --device cuda
+```
+
+输出位于 test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_detail_p0_v1。A–D 各保存 200 张灰度图。配对报告按每项指标的五组共同有限场景比较，包含 14 项常规指标、分源指标、场景数和配对 95% 置信区间。用 B−A 和 D−C 检查更换 Detail 的表现，用 C−A 和 D−B 检查更换 Base 的表现。C 直接复用 A 的预测残差，归因范围是固定预测分量上的替换。
+
+能量报告分中、细两级。分别计算注入 PCR 的残差，以及同一张最终评分图重新分解得到的有效残差。逐景记录融合与两源 RMS、相对两源的保持率和有效支持数。区域沿用各层已标定的活动阈值，主导区域要求一侧活动且 RMS 至少为另一侧的两倍，负相关区域要求双源活跃且相关系数小于零。五类区域允许重叠，缺少支持的场景不进入对应配对统计。
+
+建议先对照 FMI、Qabf、Nabf 和 SAR 主导区域的细节保持率，再根据 B−A 和 C−A 的结果决定是否进入方向权重诊断。重跑同一命令可校验已归档的文件并补登记。
