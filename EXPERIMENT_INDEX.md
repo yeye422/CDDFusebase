@@ -615,6 +615,20 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-TRAIN-015-E2-J`：`models/e2_dcr_v32_full_state_v2/seed42/E2-J/epoch_015/run_metadata.json`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/E2-J/epoch_015/checkpoint.pth`。
 
+## QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-A_DCR | A_DCR | validation_complete | val@0 | 200 | EN=7.1900, MI=2.1873, FMI=0.4852, PSNR=15.8212, Qabf=0.7198, Nabf=0.0044, AG=14.5428, SF=34.5067, SD=42.9423, CC=0.6562, SCD=1.5932, SSIM=0.5470, MS_SSIM=0.6269, VIF=0.2281 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-B_DCR_Base_Signed_Max | B_DCR_Base_Signed_Max | validation_complete | val@0 | 200 | EN=7.3185, MI=2.1950, FMI=0.5904, PSNR=15.2336, Qabf=0.7745, Nabf=0.0309, AG=18.8349, SF=44.7849, SD=48.0209, CC=0.6301, SCD=1.5872, SSIM=0.5232, MS_SSIM=0.6085, VIF=0.2548 |
+| QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-C_Variance_Base_DCR_Detail | C_Variance_Base_DCR_Detail | validation_complete | val@0 | 200 | EN=7.2303, MI=2.3776, FMI=0.4958, PSNR=15.8435, Qabf=0.7243, Nabf=0.0027, AG=14.3719, SF=34.2593, SD=44.6550, CC=0.6670, SCD=1.6965, SSIM=0.5448, MS_SSIM=0.6318, VIF=0.2396 |
+
+来源：
+
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-A_DCR`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_detail_p0_v1/A_DCR/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-B_DCR_Base_Signed_Max`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_detail_p0_v1/B_DCR_Base_Signed_Max/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+- `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-C_Variance_Base_DCR_Detail`：`test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_detail_p0_v1/C_Variance_Base_DCR_Detail/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_009/checkpoint.pth`。
+
 ## QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch001
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

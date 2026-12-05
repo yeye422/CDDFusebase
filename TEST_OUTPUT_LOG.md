@@ -666,6 +666,9 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/V2-H-R4` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-V2-H-R4`：V2-H-R4 | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009 |
 | `test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/E2-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-E2-J`：E2-J | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009 |
 | `test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_detail_p0_v1/A_DCR` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-A_DCR`：A_DCR | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_detail_p0_v1/B_DCR_Base_Signed_Max` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-B_DCR_Base_Signed_Max`：B_DCR_Base_Signed_Max | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_detail_p0_v1/C_Variance_Base_DCR_Detail` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009-C_Variance_Base_DCR_Detail`：C_Variance_Base_DCR_Detail | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-detail-p0-v1-epoch009 |
 
 ## 当前 SPD 主线目录
 
