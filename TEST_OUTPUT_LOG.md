@@ -662,6 +662,10 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015 |
 | `test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/LWPD-E2-E16` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015 |
 | `test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/V2-H-R4` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-V2-H-R4`：V2-H-R4 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/LWPD-E2-E16` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/V2-H-R4` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-V2-H-R4`：V2-H-R4 | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/E2-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-E2-J`：E2-J | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800-heldout-epoch009 |
 
 ## 当前 SPD 主线目录
 

@@ -1,0 +1,70 @@
+{
+  "E2-J": {
+    "MS_SSIM": {
+      "reference_count": 609,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 633,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 776,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "DCR-J": {
+    "MS_SSIM": {
+      "reference_count": 609,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 633,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 776,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "LWPD-E2-E16": {
+    "MS_SSIM": {
+      "reference_count": 609,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 633,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 776,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "V2-H-R4": {
+    "MS_SSIM": {
+      "reference_count": 609,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 633,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 776,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  }
+}
