@@ -1,6 +1,6 @@
 # 测试输出目录记录
 
-更新时间：2026-12-04  
+更新时间：2026-12-05  
 来源：`EXPERIMENT_REGISTRY.json`（自动生成，请勿手工修改表格）
 
 ## 维护规则
@@ -644,6 +644,24 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_dcr_v32_full_state_v2/epoch_003/val200_analytic/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch003-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch003 |
 | `test_result/e2_dcr_v32_full_state_v2/epoch_003/val200_analytic/LWPD-E2-E16` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch003-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch003 |
 | `test_result/e2_dcr_v32_full_state_v2/epoch_003/val200_analytic/V2-H-R4` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch003-V2-H-R4`：V2-H-R4 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch003 |
+| `models/e2_dcr_v32_full_state_v2/seed42/E2-J/epoch_015` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-TRAIN-015-E2-J`：E2-J | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-TRAIN-015-E2-J |
+| `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_015` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-TRAIN-015-DCR-J`：DCR-J | training_complete | QXS-SAROPT / train@0 | 8000 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-TRAIN-015-DCR-J |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_006/val200_analytic/E2-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch006-E2-J`：E2-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch006 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_006/val200_analytic/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch006-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch006 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_006/val200_analytic/LWPD-E2-E16` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch006-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch006 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_006/val200_analytic/V2-H-R4` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch006-V2-H-R4`：V2-H-R4 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch006 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_analytic/E2-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch009-E2-J`：E2-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_analytic/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch009-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_analytic/LWPD-E2-E16` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch009-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_analytic/V2-H-R4` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch009-V2-H-R4`：V2-H-R4 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_012/val200_analytic/E2-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch012-E2-J`：E2-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch012 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_012/val200_analytic/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch012-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch012 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_012/val200_analytic/LWPD-E2-E16` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch012-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch012 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_012/val200_analytic/V2-H-R4` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch012-V2-H-R4`：V2-H-R4 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch012 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/E2-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-E2-J`：E2-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/LWPD-E2-E16` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val200_analytic/V2-H-R4` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015-V2-H-R4`：V2-H-R4 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200_analytic-epoch015 |
 
 ## 当前 SPD 主线目录
 
