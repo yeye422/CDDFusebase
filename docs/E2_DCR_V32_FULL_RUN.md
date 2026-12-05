@@ -77,3 +77,15 @@ P2 完成后，固定 DCR-J 与 E2-J 的全局第 9 轮，并与成熟 E2-E16、
 ```
 
 confirm 在批量评分前保存唯一候选及开发报告哈希。它复用 val800 的原 DCR-J、E2-J、成熟 E2-E16 和 V2-H R4 逐景分数，只新增所选候选的推理。该数据集已用于原 DCR-J 的模型确认，本轮属于预先冻结的扩展确认。两阶段分别写入 val200_base_alpha_v1、val800_base_alpha_v1，冻结记录写入 base_alpha_choice_v1。完成后再次运行同一命令会校验归档并补登记。可学习门控的设计由扩展确认结果决定。
+
+## Base 三因素解耦
+
+沿用已冻结的 α=0.50 作为固定校正参考。在开发 val200 固定 DCR-J 第 9 轮的 R1、R0，逐项替换粗尺度有效区上的全图统计。B1 只替换均值，B2 只替换标准差，B3 只替换归一化空间分布，B4 使用完整的双源标准差匹配 Base。目标标准差为两源标准差的算术平均。B0、B4 和 α=0.50 复用已归档逐景分数。本轮新增 B1–B3 推理。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\diagnose_e2_dcr_v32_base_factors.py" --device cuda
+```
+
+DCR Base 标准差不超过数值保护阈值时，B2 回退至 DCR Base。参考形状沿用现有双源标准差匹配的反相退化处理；参考仍接近平坦时，B3 保留 DCR Base。报告记录每景的有效像素数、实际均值、实际标准差、与 DCR Base 的空间相关性及回退状态。
+
+输出位于 test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_factors_v1。逐景评分、配对差和 95% 置信区间均包含综合与光学/SAR 分源指标。joint_nonadditivity.csv 记录完整校正相对 B0 的增益减去三个单因素增益之和。该统计量反映净非加性，四组替换结构只支持合并估计交互贡献。选定后续组合后再进行 val800 扩展确认。
