@@ -29,3 +29,13 @@ trend 对指定的所有轮次和两个训练组取 MS-SSIM 有限场景交集�
 成熟 E2-E16 与 V2-H R4 复用已有 checkpoint 在所需验证集重新推理计分。已有外部融合图时，可运行 baseline --baseline-tag external_v1 --external METHOD=GRAY_DIRECTORY --device cuda，目录需提供该 split 所有 scene_id.png 的原尺寸灰度图。后续 validate 和 trend 使用同一个 --baseline-tag。历史 test1000 外部图集属于另一 split。
 
 使用 extend 可追加 4 轮联合训练，延长至全局第 19 轮。完整验证和分量移除先运行 baseline --full --device cuda，再运行 validate --epoch 15 --full --ablation --device cuda。按实际选中的 checkpoint 调整轮次。所有规模及对照组合统一采用光学回退后的正式评价协议。
+
+## 第 9 轮独立 val800 确认
+
+P2 完成后，固定 DCR-J 与 E2-J 的全局第 9 轮，并与成熟 E2-E16、V2-H R4 配对比较。按原始 val1000 顺序排除开发 val200，保留其余 800 景。四组沿用光学回退与 reference_v2_candidate_with_paper_fmi 协议，按指标取共同有限场景。输出包含逐景综合和分源指标、配对 95% 置信区间、成熟 E2 固定 MS-SSIM 有效集、新增无效场景及尺度诊断。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\confirm_e2_dcr_v32_val800.py" --device cuda
+```
+
+结果保存于 test_result/e2_dcr_v32_full_state_v2/epoch_009/val800_holdout。同一命令重跑会核验已完成报告的哈希并补登记。依据独立确认中的结构增益、信息保真与 SAR 分源结果决定后续 test1000 或监督修订。第 9 轮由 val200 预选，val800 保持固定确认用途。
