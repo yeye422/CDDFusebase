@@ -61,3 +61,19 @@ P2 完成后，固定 DCR-J 与 E2-J 的全局第 9 轮，并与成熟 E2-E16、
 能量报告分中、细两级。分别计算注入 PCR 的残差，以及同一张最终评分图重新分解得到的有效残差。逐景记录融合与两源 RMS、相对两源的保持率和有效支持数。区域沿用各层已标定的活动阈值，主导区域要求一侧活动且 RMS 至少为另一侧的两倍，负相关区域要求双源活跃且相关系数小于零。五类区域允许重叠，缺少支持的场景不进入对应配对统计。
 
 建议先对照 FMI、Qabf、Nabf 和 SAR 主导区域的细节保持率，再根据 B−A 和 C−A 的结果决定是否进入方向权重诊断。重跑同一命令可校验已归档的文件并补登记。
+
+## Base 校正强度扫描与扩展确认
+
+固定 DCR-J 第 9 轮的预测残差 R1、R0，将预测 Base 沿方差保持型 Base 方向插值。A0–A4 的 α 依次为 0、0.25、0.50、0.75、1.00。开发 val200 复用已核验的两个端点逐景分数，新增三个中间强度。报告对各指标统一使用五组共同有限场景，保留光学与 SAR 的分源指标和相对 A0 的配对 95% 置信区间。成图状态依赖的残差仍由原有 Base 预测得到，扫描测量固定残差条件下的末端校正。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\diagnose_e2_dcr_v32_base_alpha.py" scan --device cuda
+```
+
+在 val200 上比较 CC、SCD、MS-SSIM、MI、FMI、VIF、Nabf、PSNR 与双源 SSIM，再选定一个非零 α。以下命令以 0.50 为参数示例。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\diagnose_e2_dcr_v32_base_alpha.py" confirm --alpha 0.50 --device cuda
+```
+
+confirm 在批量评分前保存唯一候选及开发报告哈希。它复用 val800 的原 DCR-J、E2-J、成熟 E2-E16 和 V2-H R4 逐景分数，只新增所选候选的推理。该数据集已用于原 DCR-J 的模型确认，本轮属于预先冻结的扩展确认。两阶段分别写入 val200_base_alpha_v1、val800_base_alpha_v1，冻结记录写入 base_alpha_choice_v1。完成后再次运行同一命令会校验归档并补登记。可学习门控的设计由扩展确认结果决定。
