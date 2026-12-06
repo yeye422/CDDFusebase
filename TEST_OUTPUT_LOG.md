@@ -1,6 +1,6 @@
 # 测试输出目录记录
 
-更新时间：2026-12-05  
+更新时间：2026-12-06  
 来源：`EXPERIMENT_REGISTRY.json`（自动生成，请勿手工修改表格）
 
 ## 维护规则
@@ -685,6 +685,13 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_factors_v1/B3_Spatial` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-factors-v1-epoch009-B3_Spatial`：B3_Spatial | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-factors-v1-epoch009 |
 | `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_factors_v1/B4_Full_Std_Match` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-factors-v1-epoch009-B4_Full_Std_Match`：B4_Full_Std_Match | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-factors-v1-epoch009 |
 | `test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_factors_v1/Reference_alpha050` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-factors-v1-epoch009-Reference_alpha050`：Reference_alpha050 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val200-base-factors-v1-epoch009 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val800_final_v1/LWPD-E2-E16` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_final_v1-epoch015-LWPD-E2-E16`：LWPD-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_final_v1-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val800_final_v1/E2-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_final_v1-epoch015-E2-J`：E2-J | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_final_v1-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val800_final_v1/DCR-J` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_final_v1-epoch015-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_final_v1-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val800_e2_dcr_cross_v1/A0_E2_Base_E2_Detail` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_e2_dcr_cross_v1-epoch015-A0_E2_Base_E2_Detail`：A0_E2_Base_E2_Detail | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_e2_dcr_cross_v1-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val800_e2_dcr_cross_v1/A1_DCR_Base_E2_Detail` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_e2_dcr_cross_v1-epoch015-A1_DCR_Base_E2_Detail`：A1_DCR_Base_E2_Detail | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_e2_dcr_cross_v1-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val800_e2_dcr_cross_v1/A2_E2_Base_DCR_Detail` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_e2_dcr_cross_v1-epoch015-A2_E2_Base_DCR_Detail`：A2_E2_Base_DCR_Detail | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_e2_dcr_cross_v1-epoch015 |
+| `test_result/e2_dcr_v32_full_state_v2/epoch_015/val800_e2_dcr_cross_v1/A3_DCR_Base_DCR_Detail` | `QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_e2_dcr_cross_v1-epoch015-A3_DCR_Base_DCR_Detail`：A3_DCR_Base_DCR_Detail | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-val800_e2_dcr_cross_v1-epoch015 |
 
 ## 当前 SPD 主线目录
 

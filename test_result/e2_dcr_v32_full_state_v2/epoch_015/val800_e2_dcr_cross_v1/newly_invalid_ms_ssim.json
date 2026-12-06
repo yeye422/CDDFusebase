@@ -1,0 +1,72 @@
+{
+  "A0_E2_Base_E2_Detail": {
+    "MS_SSIM": {
+      "reference_count": 609,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 633,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 776,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "A1_DCR_Base_E2_Detail": {
+    "MS_SSIM": {
+      "reference_count": 609,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 633,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 776,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "A2_E2_Base_DCR_Detail": {
+    "MS_SSIM": {
+      "reference_count": 609,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 633,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 776,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "A3_DCR_Base_DCR_Detail": {
+    "MS_SSIM": {
+      "reference_count": 609,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 633,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 776,
+      "newly_invalid_count": 1,
+      "newly_invalid_scene_ids": [
+        "9470"
+      ]
+    }
+  }
+}

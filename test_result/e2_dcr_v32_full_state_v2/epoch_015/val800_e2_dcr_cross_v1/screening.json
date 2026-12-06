@@ -1,0 +1,218 @@
+{
+  "candidates": {
+    "A1_DCR_Base_E2_Detail": {
+      "passed": false,
+      "checks": {
+        "CC": {
+          "mean_delta": 0.06406483051767392,
+          "ci95": [
+            0.060975115525062934,
+            0.06712265410398112
+          ],
+          "threshold": 0.02,
+          "common_count": 800,
+          "passed": true
+        },
+        "SCD": {
+          "mean_delta": 0.27895650636197133,
+          "ci95": [
+            0.2588885105459089,
+            0.298219621085806
+          ],
+          "threshold": 0.05,
+          "common_count": 800,
+          "passed": true
+        },
+        "MS_SSIM": {
+          "mean_delta": 0.030975931848125866,
+          "ci95": [
+            0.029806503090326255,
+            0.03223578167198642
+          ],
+          "threshold": 0.01,
+          "common_count": 609,
+          "passed": true
+        },
+        "PSNR": {
+          "mean_delta": 1.3786899812228364,
+          "ci95": [
+            1.3426581853724333,
+            1.4150326913806877
+          ],
+          "threshold": -0.2,
+          "common_count": 800,
+          "passed": true
+        },
+        "MI": {
+          "mean_delta": -2.33974337897659,
+          "ci95": [
+            -2.431032357015857,
+            -2.245022679651515
+          ],
+          "threshold": -0.05,
+          "common_count": 800,
+          "passed": false
+        },
+        "FMI": {
+          "mean_delta": -0.07191739343959154,
+          "ci95": [
+            -0.08329063711162894,
+            -0.06085314948883485
+          ],
+          "threshold": -0.005,
+          "common_count": 800,
+          "passed": false
+        },
+        "VIF": {
+          "mean_delta": -0.1313449274063065,
+          "ci95": [
+            -0.13716659320938213,
+            -0.12565728892908562
+          ],
+          "threshold": -0.01,
+          "common_count": 800,
+          "passed": false
+        },
+        "Qabf": {
+          "mean_delta": -0.01919244032230246,
+          "ci95": [
+            -0.020370218722007036,
+            -0.01815005170627517
+          ],
+          "threshold": -0.005,
+          "common_count": 800,
+          "passed": false
+        },
+        "SSIM": {
+          "mean_delta": -0.013086563108419096,
+          "ci95": [
+            -0.014035764334656833,
+            -0.012179555510967804
+          ],
+          "threshold": 0.0,
+          "common_count": 800,
+          "passed": false
+        },
+        "Nabf": {
+          "mean_delta": 0.0047634170707348085,
+          "ci95": [
+            0.004374160063787969,
+            0.0051612059252779145
+          ],
+          "threshold": 0.003,
+          "common_count": 800,
+          "passed": false
+        }
+      }
+    },
+    "A2_E2_Base_DCR_Detail": {
+      "passed": false,
+      "checks": {
+        "CC": {
+          "mean_delta": 0.026030772902817044,
+          "ci95": [
+            0.024989256407357396,
+            0.027080414849058865
+          ],
+          "threshold": 0.02,
+          "common_count": 800,
+          "passed": true
+        },
+        "SCD": {
+          "mean_delta": 0.11301118229710486,
+          "ci95": [
+            0.10327080152761449,
+            0.12328599407157685
+          ],
+          "threshold": 0.05,
+          "common_count": 800,
+          "passed": true
+        },
+        "MS_SSIM": {
+          "mean_delta": 0.027455498403749758,
+          "ci95": [
+            0.02652598197725952,
+            0.028490810079641892
+          ],
+          "threshold": 0.01,
+          "common_count": 609,
+          "passed": true
+        },
+        "PSNR": {
+          "mean_delta": 0.576627904506066,
+          "ci95": [
+            0.5539736442450733,
+            0.5982190166996588
+          ],
+          "threshold": -0.2,
+          "common_count": 800,
+          "passed": true
+        },
+        "MI": {
+          "mean_delta": -1.8596142089457433,
+          "ci95": [
+            -1.9471721950814889,
+            -1.7722185164062736
+          ],
+          "threshold": -0.05,
+          "common_count": 800,
+          "passed": false
+        },
+        "FMI": {
+          "mean_delta": -0.18681536377247687,
+          "ci95": [
+            -0.1985747960320834,
+            -0.17559495632876526
+          ],
+          "threshold": -0.005,
+          "common_count": 800,
+          "passed": false
+        },
+        "VIF": {
+          "mean_delta": -0.14434725359702005,
+          "ci95": [
+            -0.15094038711772356,
+            -0.1376599669525748
+          ],
+          "threshold": -0.01,
+          "common_count": 800,
+          "passed": false
+        },
+        "Qabf": {
+          "mean_delta": -0.08598732571951956,
+          "ci95": [
+            -0.08777269309356864,
+            -0.0842560404630307
+          ],
+          "threshold": -0.005,
+          "common_count": 800,
+          "passed": false
+        },
+        "SSIM": {
+          "mean_delta": 0.02236358941065792,
+          "ci95": [
+            0.021507260206652924,
+            0.0232576203121217
+          ],
+          "threshold": 0.0,
+          "common_count": 800,
+          "passed": true
+        },
+        "Nabf": {
+          "mean_delta": -0.017291831872617184,
+          "ci95": [
+            -0.01808310376939994,
+            -0.01653736060027043
+          ],
+          "threshold": 0.003,
+          "common_count": 800,
+          "passed": true
+        }
+      }
+    }
+  },
+  "decision": "stop_current_component_combinations",
+  "control": "A0_E2_Base_E2_Detail",
+  "structural_rule": "mean reaches floor and CI lower > 0",
+  "ssim_rule": "CI upper >= 0"
+}
