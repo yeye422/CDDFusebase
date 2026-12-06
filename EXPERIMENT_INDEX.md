@@ -563,6 +563,44 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-E2-DCAF-V1-VAL8-SOURCE-GEOMETRY`：`test_result/dcaf_geometry_v1/scene5730_paired_20261117/geometry_summary.json`。
 
+## QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-LWPD-E2-E16 | LWPD-E2-E16 | validation_complete | val@0 | 200 | EN=7.3035, MI=4.7581, FMI=0.7461, PSNR=13.8608, Qabf=0.8248, Nabf=0.0183, AG=18.6348, SF=44.3307, SD=52.9780, CC=0.5511, SCD=1.2241, SSIM=0.5309, MS_SSIM=0.6721, VIF=0.4166 |
+| QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-E2-J | E2-J | validation_complete | val@0 | 200 | EN=7.1094, MI=2.1200, FMI=0.4181, PSNR=15.8468, Qabf=0.6512, Nabf=0.0142, AG=14.5885, SF=32.6208, SD=42.3137, CC=0.6535, SCD=1.5625, SSIM=0.5361, MS_SSIM=0.7041, VIF=0.1999 |
+| QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-DCR-J | DCR-J | validation_complete | val@0 | 200 | EN=7.1947, MI=2.1795, FMI=0.4668, PSNR=15.8888, Qabf=0.7106, Nabf=0.0071, AG=14.7102, SF=33.7313, SD=42.0320, CC=0.6567, SCD=1.5800, SSIM=0.5352, MS_SSIM=0.6992, VIF=0.2280 |
+| QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-E2-H | E2-H | validation_complete | val@0 | 200 | EN=7.2879, MI=3.4389, FMI=0.6551, PSNR=14.0254, Qabf=0.8008, Nabf=0.0272, AG=18.5231, SF=43.8366, SD=50.9292, CC=0.5564, SCD=1.1839, SSIM=0.5329, MS_SSIM=0.6813, VIF=0.3421 |
+| QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-DCR-H | DCR-H | validation_complete | val@0 | 200 | EN=6.9995, MI=3.2228, FMI=0.3309, PSNR=10.0444, Qabf=0.6941, Nabf=0.0206, AG=16.8143, SF=39.6350, SD=47.3952, CC=-0.2576, SCD=-0.6890, SSIM=-0.1070, MS_SSIM=0.6042, VIF=0.0519 |
+
+来源：
+
+- `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-LWPD-E2-E16`：`test_result/e2_dcr_h_attribution_v1/epoch_001/val200_E2-H_DCR-H/LWPD-E2-E16/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-E2-J`：`test_result/e2_dcr_h_attribution_v1/epoch_001/val200_E2-H_DCR-H/E2-J/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/E2-J/epoch_001/checkpoint.pth`。
+- `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-DCR-J`：`test_result/e2_dcr_h_attribution_v1/epoch_001/val200_E2-H_DCR-H/DCR-J/metrics.csv`；checkpoint `models/e2_dcr_v32_full_state_v2/seed42/DCR-J/epoch_001/checkpoint.pth`。
+- `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-E2-H`：`test_result/e2_dcr_h_attribution_v1/epoch_001/val200_E2-H_DCR-H/E2-H/metrics.csv`；checkpoint `models/e2_dcr_h_attribution_v1/seed42/E2-H/epoch_001/checkpoint.pth`。
+- `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-DCR-H`：`test_result/e2_dcr_h_attribution_v1/epoch_001/val200_E2-H_DCR-H/DCR-H/metrics.csv`；checkpoint `models/e2_dcr_h_attribution_v1/seed42/DCR-H/epoch_001/checkpoint.pth`。
+
+## QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-train-e001-DCR-H
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-train-e001-DCR-H | DCR-H | training_complete | train@0 | 8000 | total=1.7706, intensity=0.1992, gradient=0.1410, source_reconstruction=1.6153 |
+
+来源：
+
+- `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-train-e001-DCR-H`：`models/e2_dcr_h_attribution_v1/seed42/DCR-H/epoch_001/run_metadata.json`；checkpoint `models/e2_dcr_h_attribution_v1/seed42/DCR-H/epoch_001/checkpoint.pth`。
+
+## QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-train-e001-E2-H
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-train-e001-E2-H | E2-H | training_complete | train@0 | 8000 | total=1.7614, intensity=0.1084, gradient=0.1595, source_reconstruction=0.5805 |
+
+来源：
+
+- `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-train-e001-E2-H`：`models/e2_dcr_h_attribution_v1/seed42/E2-H/epoch_001/run_metadata.json`；checkpoint `models/e2_dcr_h_attribution_v1/seed42/E2-H/epoch_001/checkpoint.pth`。
+
 ## QXS-E2-DCR-V32-FULL-STATE-V2-SEED42-BASELINES-val200
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
