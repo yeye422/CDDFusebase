@@ -14,6 +14,7 @@ NEAR_ZERO = 1e-10
 RMS_TOLERANCE = 1e-6
 METHODS = ("SparseAmp", "DetailAdd", "FullSub", "DetailSub")
 RAW_METHODS = METHODS[1:]
+BASE_SUB = "BaseSub"
 SPEC = dict(gaussian_size=17, gaussian_sigma=4., other_variance_floor=VAR_THRESHOLD,
             max_support=AREA_LIMIT, max_weight=MAX_WEIGHT, smoothing_size=3,
             structure_reference_quantile=.90, point_window=7, point_dilation=3,
@@ -113,7 +114,7 @@ def matched_scales(fused, directions, valid):
 
 
 @torch.no_grad()
-def build_candidates(criterion, fused, optical, sar, valid):
+def build_candidates(criterion, fused, optical, sar, valid, *, include_base_sub=False):
     if fused.shape != optical.shape or fused.shape != sar.shape or fused.shape != valid.shape or fused.shape[:2] != (1, 1):
         raise ValueError("Expected aligned, one-scene grayscale inputs")
     with torch.autocast(fused.device.type, enabled=False):
@@ -128,10 +129,15 @@ def build_candidates(criterion, fused, optical, sar, valid):
         amp_scale = BUDGET / float(magnitude) if float(magnitude) > NEAR_ZERO else 0.
         amp = amp * amp_scale
         directions = torch.cat((amp, weight * detail_o, weight * (optical - fused), weight * (detail_o - detail_f)))
+        methods = METHODS
+        if include_base_sub:
+            base_o, base_f = low.split(1, dim=1)
+            directions = torch.cat((directions, weight * (base_o - base_f)))
+            methods = (*METHODS, BASE_SUB)
         scales, achievable, target = matched_scales(fused, directions, valid)
         reference = fused.clamp(0, 1)
         claimed = {}
-        for idx, name in enumerate(METHODS):
+        for idx, name in enumerate(methods):
             variants = (("RMS", scales[idx:idx + 1]),)
             if name in RAW_METHODS:
                 variants += (("Alpha1", ALPHA),)

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import os
 from pathlib import Path
 
 import numpy as np
@@ -12,13 +13,15 @@ import e2_mcrl_v2_evaluation as common
 import e2_mcrl_v31_diagnostics as v31
 import run_e2_mcrl_v2_pilot as v2
 from e2_mcrl_v31_loss import MCRLV31Loss
-from e2_substitution_probe import BUDGET, METHODS, RAW_METHODS, RMS_TOLERANCE, SPEC, build_candidates
+from e2_substitution_probe import BASE_SUB, BUDGET, METHODS, RAW_METHODS, RMS_TOLERANCE, SPEC, build_candidates
 from run_e2_aspr_pilot import write_csv
 from run_e2_drpr_pilot import register_many_safely
 from run_qxs_reference_test1000 import read_json, write_json
 from train_direct_fusion import sha256_file
 
 OUTPUT = Path("test_result/e2_substitution_probe_v1")
+MATURE_OUTPUT = OUTPUT.with_name("e2_substitution_probe_v2_e16")
+MATURE_GROUP = "QXS-E2-SUBSTITUTION-PROBE-V2"
 HISTORICAL = v31.OUTPUT / "p0_probe"
 GROUP = "QXS-E2-SUBSTITUTION-PROBE-V1"
 BASE, HIST = "Base", "P0-Amp"
@@ -32,6 +35,7 @@ WEAK = dict(CC=.010, MS_SSIM=.005, SSIM=.0025, PSNR=.150)
 FLOORS = dict(MI=4.45, FMI=.7090, VIF=.3958, Qabf=.8083, SCD=1.45)
 NABF_CAP = .03366
 OPTICAL = dict(CC_O=.020, MI_O=.020, VIF_O=.005)
+SAR_MARGINS = dict(MI_S=.05, VIF_S=.01)
 BINS = 32
 PAIR_COLUMNS = ("control", "candidate", "metric", "pair_count", "control_mean", "candidate_mean", "delta",
                 "relative_pct", "ci95_low", "ci95_high")
@@ -119,8 +123,10 @@ def preview(path, scene, optical, sar, base, images, support):
             ("RMS FullSub", images["RMS-FullSub"]), ("RMS SparseAmp", images["RMS-SparseAmp"]),
             ("Alpha1 DetailAdd", images["Alpha1-DetailAdd"]), ("Alpha1 DetailSub", images["Alpha1-DetailSub"]),
             ("DetailAdd - Base (+/- .05)", diff("RMS-DetailAdd")), ("DetailSub - Base (+/- .05)", diff("RMS-DetailSub")))
+    if "RMS-BaseSub" in images:
+        rows += (("RMS BaseSub", images["RMS-BaseSub"]), ("BaseSub - Base (+/- .05)", diff("RMS-BaseSub")))
     size, header, label = 192, 25, 20
-    sheet = Image.new("RGB", (4 * size, header + 3 * (size + label)), (18, 24, 31))
+    sheet = Image.new("RGB", (4 * size, header + ((len(rows) + 3) // 4) * (size + label)), (18, 24, 31))
     draw = ImageDraw.Draw(sheet)
     draw.text((8, 6), f"QXS scene {scene}", fill="white")
     for i, (name, image) in enumerate(rows):
@@ -133,7 +139,8 @@ def preview(path, scene, optical, sar, base, images, support):
 
 
 def evaluate(work, ids, pairs, checkpoint, base, device, protocol, archived):
-    results = {arm: [] for arm in (BASE, *RMS_ARMS, *RAW_ARMS)}
+    include_base = base == common.reference.E2
+    results = {arm: [] for arm in (BASE, *matching_arms(include_base), *RAW_ARMS)}
     spatial, projection, hist_summary, hash_tables = [], [], [], {}
     matched = []
     criterion = MCRLV31Loss().to(device)
@@ -141,7 +148,7 @@ def evaluate(work, ids, pairs, checkpoint, base, device, protocol, archived):
     with torch.no_grad():
         for index, (_, scene, optical, sar, fused, o, s, valid) in enumerate(
                 common.predictions({base: checkpoint}, pairs, device, protocol["sar_invalid_threshold"])):
-            candidates, control = build_candidates(criterion, fused, o, s, valid)
+            candidates, control = build_candidates(criterion, fused, o, s, valid, include_base_sub=include_base)
             support, points = control["support"], control["points"]
             area = int(support.sum())
             valid_count = int(valid.sum())
@@ -197,11 +204,17 @@ def evaluate(work, ids, pairs, checkpoint, base, device, protocol, archived):
     return results, np.asarray(matched, dtype=bool)
 
 
-def paired(values, ids, left, right, cohort):
+def matching_arms(include_base):
+    return (*RMS_ARMS, f"RMS-{BASE_SUB}") if include_base else RMS_ARMS
+
+
+def paired(values, ids, left, right, cohort, panel=()):
     stats, coverage = {}, {}
     for metric, arrays in values.items():
         expected = cohort & np.isfinite(arrays[left])
         common_mask = expected & np.isfinite(arrays[right])
+        if panel:
+            common_mask &= np.isfinite([arrays[name] for name in panel]).all(axis=0)
         stats[metric] = common.paired_stats(arrays, common_mask, left, right)
         if metric in MS_FIELDS:
             lost = np.asarray(ids)[expected & ~np.isfinite(arrays[right])].tolist()
@@ -214,7 +227,7 @@ def credible(stats, bound=0.):
     return (common.at_least(stats["delta"], bound) and stats["ci95"] is not None and stats["ci95"][0] > 0.)
 
 
-def candidate_screen(stats, coverage):
+def candidate_screen(stats, coverage, *, sar_guard=False):
     gains = [key for key, bound in WEAK.items() if credible(stats[key], bound)]
     fidelity = {key: common.at_least(stats[key]["candidate"], bound) for key, bound in FLOORS.items()}
     fidelity["Nabf"] = common.at_most(stats["Nabf"]["candidate"], NABF_CAP)
@@ -222,6 +235,9 @@ def candidate_screen(stats, coverage):
     optical_noninferior = all(common.at_least(stats[key]["delta"], -OPTICAL[key]) for key in ("MI_O", "VIF_O"))
     optical_pass = "CC_O" in optical_gains and len(optical_gains) >= 2 and optical_noninferior
     structure_pass = len(gains) >= 2 and any(key in gains for key in ("CC", "MS_SSIM"))
+    if sar_guard:
+        fidelity.update({key: stats[key]["ci95"] is not None and stats[key]["ci95"][0] >= -margin
+                         for key, margin in SAR_MARGINS.items()})
     return dict(passed=structure_pass and all(fidelity.values()) and optical_pass and all(
                     coverage[key]["eligible"] for key in ("MS_SSIM", "MS_SSIM_O")),
                 structure_pass=structure_pass, structure_gains=gains, fidelity=fidelity, optical_pass=optical_pass,
@@ -250,18 +266,23 @@ def comparison_rows(label, left, right, stats):
              row["relative_pct"], *(row["ci95"] or (None, None))) for key, row in stats.items()]
 
 
-def analyze(work, ids, results, matched):
+def analyze(work, ids, results, matched, *, include_base=False):
     values = {key: {name: np.asarray([(*quality, *source)[index] for quality, source, _ in rows], dtype=float)
                     for name, rows in results.items()} for index, key in enumerate(FIELDS)}
     all_scenes = np.ones(len(ids), dtype=bool)
     rms_rows, injection_rows, history_rows, screens, relative = [], [], [], {}, {}
-    contrasts = ((BASE, arm) for arm in RMS_ARMS)
-    for left, right in (*contrasts, ("RMS-DetailAdd", "RMS-DetailSub"), ("RMS-DetailAdd", "RMS-FullSub"),
-                        ("RMS-FullSub", "RMS-DetailSub")):
-        stats, coverage = paired(values, ids, left, right, matched)
+    rms_arms = matching_arms(include_base)
+    panel = (BASE, *rms_arms) if include_base else ()
+    compare = [("RMS-DetailAdd", "RMS-DetailSub"), ("RMS-DetailAdd", "RMS-FullSub"),
+               ("RMS-FullSub", "RMS-DetailSub")]
+    if include_base:
+        compare.extend((("RMS-DetailAdd", "RMS-BaseSub"), ("RMS-BaseSub", "RMS-DetailSub"),
+                        ("RMS-BaseSub", "RMS-FullSub")))
+    for left, right in (*((BASE, arm) for arm in rms_arms), *compare):
+        stats, coverage = paired(values, ids, left, right, matched, panel)
         rms_rows.extend(comparison_rows("matched_rms", left, right, stats))
         if left == BASE:
-            screens[right] = candidate_screen(stats, coverage)
+            screens[right] = candidate_screen(stats, coverage, sar_guard=include_base)
         else:
             relative[f"{right}-vs-{left}"] = relative_screen(stats, coverage)
     for left, right in ((BASE, RAW_ARMS[0]), (BASE, RAW_ARMS[1]), (BASE, RAW_ARMS[2]),
@@ -277,11 +298,12 @@ def analyze(work, ids, results, matched):
     for name, rows in (("matched_rms_comparison.csv", rms_rows), ("matched_injection_comparison.csv", injection_rows),
                        ("paired_comparison.csv", rms_rows + injection_rows + history_rows)):
         write_csv(work / name, ("protocol", *PAIR_COLUMNS), rows)
-    passed = [name for name in ("RMS-DetailSub", "RMS-FullSub") if screens[name]["passed"] and
-              relative[f"{name}-vs-RMS-DetailAdd"]["passed"]]
+    substitutions = ("RMS-DetailSub", "RMS-FullSub", "RMS-BaseSub") if include_base else ("RMS-DetailSub", "RMS-FullSub")
+    passed = [name for name in substitutions if screens[name]["passed"] and relative[f"{name}-vs-RMS-DetailAdd"]["passed"]]
     write_json(work / "screening.json", dict(qualified_substitution=passed, matched_scenes=int(matched.sum()),
               unmatched_scenes=np.asarray(ids)[~matched].tolist(), rms_screening=screens, relative_substitution=relative,
               weak_thresholds=WEAK, fidelity_floors=FLOORS, nabf_cap=NABF_CAP, optical_thresholds=OPTICAL,
+              sar_noninferiority_ci_margins=SAR_MARGINS if include_base else {},
               optical_other_max_decline={k: OPTICAL[k] for k in ("MI_O", "VIF_O")},
               h1_history_note="Historical P0-Amp uses 0.025 and full support; current SparseAmp uses matched RMS capped at 0.01.",
               relative_policy=dict(structure_tolerance={key: bound / 2 for key, bound in WEAK.items()},
@@ -290,7 +312,7 @@ def analyze(work, ids, results, matched):
     return values
 
 
-def write_metrics(work, ids, results, matched, values):
+def write_metrics(work, ids, results, matched, values, *, include_base=False):
     for name, fields, col in (("metrics.csv", METRICS, 0), ("sourcewise.csv", SOURCE_FIELDS, 1)):
         common.previous.write_panel(work / name, ids, fields,
             {arm: [row[col] for row in rows] for arm, rows in results.items()})
@@ -300,7 +322,7 @@ def write_metrics(work, ids, results, matched, values):
             write_csv(work / arm / name, ("image", *fields),
                       ((scene, *row[col]) for scene, row in zip(ids, results[arm])))
     panels = {}
-    for cohort, arms, mask in (("matched_rms", (BASE, *RMS_ARMS), matched),
+    for cohort, arms, mask in (("matched_rms", (BASE, *matching_arms(include_base)), matched),
                                ("native_alpha_1", (BASE, *RAW_ARMS), np.ones(len(ids), dtype=bool))):
         counts = {metric: mask & np.isfinite([values[metric][arm] for arm in arms]).all(axis=0) for metric in METRICS}
         panels[cohort] = dict(scenes=int(mask.sum()), common_metric_counts={key: int(value.sum()) for key, value in counts.items()},
@@ -314,7 +336,8 @@ def register(root, protocol, checkpoint, base):
     for cohort, panel in read_json(source).items():
         if not panel["scenes"]:
             continue
-        group = f"{GROUP}-{base.upper()}-{cohort.upper()}"
+        prefix = MATURE_GROUP if base == common.reference.E2 else GROUP
+        group = f"{prefix}-{base.upper()}-{cohort.upper()}"
         for arm, metrics in panel["metrics"].items():
             entries.append(dict(id=f"{group}-{arm}", comparable_group=group, dataset="QXS-SAROPT", method=arm,
                 split="val", offset=0, sample_count=panel["scenes"], task="fusion", status="diagnostic_fixed_subset",
@@ -327,33 +350,26 @@ def register(root, protocol, checkpoint, base):
     register_many_safely(entries)
 
 
-def corroboration_evidence():
-    path = OUTPUT / "screening.json"
-    checksums = read_json(OUTPUT / "result_checksums.json")
-    if sha256_file(path) != checksums["screening.json"] or not read_json(path)["qualified_substitution"]:
-        raise ValueError("E2-E16 corroboration requires a qualifying V2-H substitution probe")
-    return checksums["screening.json"]
-
-
 def main():
+    os.chdir(Path(__file__).resolve().parent)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", choices=("cuda",), default="cuda")
     parser.add_argument("--base", choices=(v31.H, common.reference.E2), default=v31.H)
+    parser.add_argument("--smoke", action="store_true", help="Check the first val200 scene without publishing")
     args = parser.parse_args()
     device = common.v1.cuda_device(args.device)
     _, config, _, _ = common.v1.matched.inputs(device)
     base = args.base
+    include_base = base == common.reference.E2
     if base == v31.H:
         record = v2.epoch_record(v31.H, 1)
         if record["protocol"]["base"]["matched_training"] != config:
             raise ValueError("V2-H does not use the locked matched protocol")
         checkpoint = common.checkpoint_record(record)
-        evidence = None
         root = OUTPUT
     else:
-        evidence = corroboration_evidence()
         checkpoint = common.v1.matched.verified_checkpoint(common.v1.matched.CHECKPOINT, config["parent_checkpoint_sha256"])
-        root = OUTPUT.with_name(OUTPUT.name + "_e16")
+        root = MATURE_OUTPUT
     ids, pairs, manifest = common.data("val200")
     if len(ids) != 200:
         raise ValueError("Expected the fixed val200 benchmark")
@@ -361,8 +377,23 @@ def main():
     sources = ("run_e2_substitution_probe.py", "e2_substitution_probe.py", "e2_mcrl_v31_loss.py", "e2_mcrl_v31_diagnostics.py")
     protocol = common.protocol_for("substitution_probe", config, {base: checkpoint}, ids, manifest, device,
         support_and_dose=SPEC, preview_scene_ids=previews, preview_difference_scale=.05,
-        histogram_bins=BINS, training_updates=0, corroboration_screening_sha256=evidence,
+        histogram_bins=BINS, training_updates=0,
+        rms_methods=matching_arms(include_base), sar_noninferiority_margin=SAR_MARGINS if include_base else {},
         substitution_source_sha256={name: sha256_file(Path(name)) for name in sources})
+    if args.smoke:
+        _, scene, optical, sar, fused, o, s, valid = next(common.predictions(
+            {base: checkpoint}, pairs[:1], device, protocol["sar_invalid_threshold"]))
+        candidates, control = build_candidates(MCRLV31Loss().to(device), fused, o, s, valid, include_base_sub=include_base)
+        for name in matching_arms(include_base):
+            item = candidates[name]
+            image = item["image"]
+            if (max(item["actual_rms"], item["raw_rms"]) > BUDGET + RMS_TOLERANCE
+                    or not torch.equal(image[~control["support"]], fused[~control["support"]])
+                    or not torch.equal(image[control["points"]], fused[control["points"]])):
+                raise ValueError(f"{name} failed the RMS or spatial protection check")
+            common.reference.score(common.quantize(image), optical, sar)
+        print(f"Smoke {scene}: {matching_arms(include_base)}, matched={control['matched']}, RMS={control['target_rms']:.7f}")
+        return
     archived = {}
     if base == v31.H:
         archived, checksums = history(ids, checkpoint, protocol)
@@ -370,8 +401,8 @@ def main():
     if not common.revision_checked(root, protocol):
         work = common.v1.pending(root)
         results, matched = evaluate(work, ids, pairs, checkpoint, base, device, protocol, archived)
-        values = analyze(work, ids, results, matched)
-        write_metrics(work, ids, results, matched, values)
+        values = analyze(work, ids, results, matched, include_base=include_base)
+        write_metrics(work, ids, results, matched, values, include_base=include_base)
         common.publish(work, root, protocol)
     register(root, protocol, checkpoint, base)
     print(root, flush=True)

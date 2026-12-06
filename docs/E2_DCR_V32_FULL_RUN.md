@@ -124,3 +124,21 @@ A1、A2 未通过综合筛选后，使用 E2-H、DCR-H 补齐监督对照。两�
 默认命令各训练 1000 次更新，完成第 1 轮固定 val200 配对评估，复用同轮 E2-J、DCR-J 与成熟 E2 的逐景分数。参数 p0 只检查单批前反向。第 1 轮结果出来后，可用 p2 --arm DCR-H 续到 2000 次更新，或为两组各指定一次 --arm。只有同轮两组 H 都有结果时，才生成完整 2×2 交互表。继续阶段同样保持 Encoder/LWPD 冻结。
 
 模型与报告分别写入 models/e2_dcr_h_attribution_v1 和 test_result/e2_dcr_h_attribution_v1。逐景综合指标、光学/SAR 分源指标、配对 95% 置信区间和固定 MS-SSIM 覆盖均保留。四组齐备时报告原始 E2 监督下的架构差、DCR 监督下的架构差、各架构的监督差及差中之差。J 组的 DCR 特有尺度一致性项属于原训练协议，解读交互时需要计入该差异。
+
+## 成熟 E2 的两项免训练机制验证
+
+实验 A 直接使用成熟 LWPD-E2-E16。保留原光学独有方差筛选、SAR 结构与强散射保护、20% 面积上限，新增 BaseSub。BaseSub 在相同支持区内施加低通光学与低通融合图之差，空间掩码仍可能在边界产生高频变化。BaseSub、DetailSub、FullSub、DetailAdd 与 SparseAmp 共用逐景 RMS 剂量，按裁剪后的 FP32 成图计算，原始与实际干预 RMS 都受 0.01 预算约束。按指标取匹配剂量组共同有限场景。成熟 E2 筛选继承原探针的结构门槛、综合信息下限及光学约束，同时要求相对成熟 E2 的 MI_S、VIF_S 配对 95% CI 下界分别不低于 −0.05、−0.01。V2-H 仍有独立入口作为辅助对照。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_substitution_probe.py" --base LWPD-E2-E16 --device cuda
+```
+
+A 的输出位于 test_result/e2_substitution_probe_v2_e16。优先查看 matched_rms_comparison.csv、screening.json、spatial_support.csv 和预览中的原图与替代区域。
+
+实验 B 将均值、标准差、空间模式和完整双源标准差匹配迁移到成熟 E2 的粗尺度 Base。Gaussian–Laplacian 分解和重建共用掩码，固定成熟 E2 的两级 Detail，所有变体的无效区沿用原 E2。A 和 B 使用相同的固定 val200、评分实现及裁剪量化口径。A 归档存在且协议、哈希通过核查时，B 复用 A 的原模型逐景分数。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\diagnose_e2_e16_base_factors.py" --device cuda
+```
+
+B 的输出位于 test_result/e2_e16_base_factors_v1。对照各组的 paired_comparison.csv、base_statistics.csv 和 MS-SSIM 共同有限场景数。两条命令均支持 --smoke，仅检查首景。A 与 B 分别提供局部稀疏替代及低频空间模式重组的证据，特征域 CSSF 的开发取决于综合保真、分源结构与伪影结果。
