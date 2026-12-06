@@ -89,3 +89,24 @@ confirm 在批量评分前保存唯一候选及开发报告哈希。它复用 va
 DCR Base 标准差不超过数值保护阈值时，B2 回退至 DCR Base。参考形状沿用现有双源标准差匹配的反相退化处理；参考仍接近平坦时，B3 保留 DCR Base。报告记录每景的有效像素数、实际均值、实际标准差、与 DCR Base 的空间相关性及回退状态。
 
 输出位于 test_result/e2_dcr_v32_full_state_v2/epoch_009/val200_base_factors_v1。逐景评分、配对差和 95% 置信区间均包含综合与光学/SAR 分源指标。joint_nonadditivity.csv 记录完整校正相对 B0 的增益减去三个单因素增益之和。该统计量反映净非加性，四组替换结构只支持合并估计交互贡献。选定后续组合后再进行 val800 扩展确认。
+
+## DCR-V4 开发前的免训练归因
+
+P0 和 P1 固定使用原 val800 holdout。P0 复用成熟 LWPD-E2 Epoch 16 的逐景分数，并新增 E2-J、DCR-J 全局 Epoch 15。P1 将成熟 E2 与 DCR-J Epoch 15 的最终预测统一做掩码一致的 Gaussian–Laplacian 分解，再交叉替换实际成图分量。两个端点直接沿用原预测评分。单景检查验证金字塔重建误差不超过 1e−6。
+
+| 组别 | Base 来源 | Detail 来源 |
+| --- | --- | --- |
+| A0 | 成熟 E2 | 成熟 E2 |
+| A1 | DCR-J Epoch 15 | 成熟 E2 |
+| A2 | 成熟 E2 | DCR-J Epoch 15 |
+| A3 | DCR-J Epoch 15 | DCR-J Epoch 15 |
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\diagnose_e2_anchored_dcr.py" --device cuda
+```
+
+输出分别写入 epoch_015/val800_final_v1 与 epoch_015/val800_e2_dcr_cross_v1，沿用光学回退、原评价协议和共同有限场景。报告包含逐景综合指标、分源指标、配对 95% 置信区间和相对成熟 E2 的 MS-SSIM 新增无效场景。交叉组记录两份 checkpoint 和哈希。
+
+P1 的 screening.json 对 A1 和 A2 分别给出每项判断。CC、SCD、MS-SSIM 要求配对均值达到 +0.020、+0.050、+0.010，且置信区间下界大于零。SSIM 的置信区间上界须大于等于零。PSNR、MI、FMI、VIF、Qabf 的均值差下限依次为 −0.2 dB、−0.05、−0.005、−0.010、−0.005，Nabf 的均值差上限为 +0.003。A1 通过则评估 E2 锚定的 Base 残差分支；只有 A2 通过则调查 DCR Detail；两者均未通过则停止当前组件组合路线。
+
+P1 完成后，可用同一命令在 --device 前加 scan，固定成熟 E2 Detail，只测试混合 Base 的 α=0.25、0.50、0.75，复用 A0 和 A1 的逐景分数。该扫描与 P0/P1 使用相同 val800，用于判断趋势。可训练残差分支和后续正式测试在筛选后决定。
