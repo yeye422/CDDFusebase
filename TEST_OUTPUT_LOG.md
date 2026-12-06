@@ -699,6 +699,20 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_dcr_h_attribution_v1/epoch_001/val200_E2-H_DCR-H/DCR-J` | `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-DCR-J`：DCR-J | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H |
 | `test_result/e2_dcr_h_attribution_v1/epoch_001/val200_E2-H_DCR-H/E2-H` | `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-E2-H`：E2-H | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H |
 | `test_result/e2_dcr_h_attribution_v1/epoch_001/val200_E2-H_DCR-H/DCR-H` | `QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H-DCR-H`：DCR-H | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-DCR-H-ATTRIBUTION-V1-SEED42-e001-val200_E2-H_DCR-H |
+| `test_result/e2_substitution_probe_v2_e16/Base` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-Base`：Base<br>`QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Base`：Base | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 188, 200 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS<br>QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1 |
+| `test_result/e2_substitution_probe_v2_e16/RMS-SparseAmp` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-SparseAmp`：RMS-SparseAmp | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 188 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS |
+| `test_result/e2_substitution_probe_v2_e16/RMS-DetailAdd` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-DetailAdd`：RMS-DetailAdd | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 188 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS |
+| `test_result/e2_substitution_probe_v2_e16/RMS-FullSub` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-FullSub`：RMS-FullSub | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 188 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS |
+| `test_result/e2_substitution_probe_v2_e16/RMS-DetailSub` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-DetailSub`：RMS-DetailSub | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 188 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS |
+| `test_result/e2_substitution_probe_v2_e16/RMS-BaseSub` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-BaseSub`：RMS-BaseSub | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 188 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS |
+| `test_result/e2_substitution_probe_v2_e16/Alpha1-DetailAdd` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-DetailAdd`：Alpha1-DetailAdd | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 200 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1 |
+| `test_result/e2_substitution_probe_v2_e16/Alpha1-FullSub` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-FullSub`：Alpha1-FullSub | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 200 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1 |
+| `test_result/e2_substitution_probe_v2_e16/Alpha1-DetailSub` | `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-DetailSub`：Alpha1-DetailSub | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 200 | QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1 |
+| `test_result/e2_e16_base_factors_v1/B0_E2` | `QXS-E2-E16-BASE-FACTORS-V1-B0_E2`：B0_E2 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-E16-BASE-FACTORS-V1 |
+| `test_result/e2_e16_base_factors_v1/B1_Mean` | `QXS-E2-E16-BASE-FACTORS-V1-B1_Mean`：B1_Mean | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-E16-BASE-FACTORS-V1 |
+| `test_result/e2_e16_base_factors_v1/B2_Std` | `QXS-E2-E16-BASE-FACTORS-V1-B2_Std`：B2_Std | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-E16-BASE-FACTORS-V1 |
+| `test_result/e2_e16_base_factors_v1/B3_Spatial` | `QXS-E2-E16-BASE-FACTORS-V1-B3_Spatial`：B3_Spatial | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-E16-BASE-FACTORS-V1 |
+| `test_result/e2_e16_base_factors_v1/B4_Full_Std_Match` | `QXS-E2-E16-BASE-FACTORS-V1-B4_Full_Std_Match`：B4_Full_Std_Match | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-E16-BASE-FACTORS-V1 |
 
 ## 当前 SPD 主线目录
 

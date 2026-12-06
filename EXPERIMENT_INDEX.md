@@ -1025,6 +1025,24 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-DRPR-G100`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/e2_drpr_v21/seed42/DRPR-G100/epoch_001.pth`。
 - `QXS-E2-DRPR-V21-SEED42-VAL200_SCREEN_V2-DRPR-G50`：`test_result/e2_drpr_v21/val200_screen_v2/registry_metrics.json`；checkpoint `models/e2_drpr_v21/seed42/DRPR-G50/epoch_001.pth`。
 
+## QXS-E2-E16-BASE-FACTORS-V1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-E16-BASE-FACTORS-V1-B0_E2 | B0_E2 | validation_complete | val@0 | 200 | EN=7.3042, MI=4.7577, FMI=0.7463, PSNR=13.8608, Qabf=0.8248, Nabf=0.0183, AG=18.6349, SF=44.3297, SD=52.9734, CC=0.5511, SCD=1.2237, SSIM=0.5308, MS_SSIM=0.5802, VIF=0.4167 |
+| QXS-E2-E16-BASE-FACTORS-V1-B1_Mean | B1_Mean | validation_complete | val@0 | 200 | EN=7.2159, MI=4.7248, FMI=0.6829, PSNR=14.5851, Qabf=0.8220, Nabf=0.0166, AG=18.4520, SF=43.8840, SD=52.1922, CC=0.5506, SCD=1.1960, SSIM=0.5143, MS_SSIM=0.5800, VIF=0.4035 |
+| QXS-E2-E16-BASE-FACTORS-V1-B2_Std | B2_Std | validation_complete | val@0 | 200 | EN=7.2739, MI=3.5748, FMI=0.7272, PSNR=14.1100, Qabf=0.8220, Nabf=0.0190, AG=18.5398, SF=44.1631, SD=49.4750, CC=0.5486, SCD=1.1224, SSIM=0.5276, MS_SSIM=0.5800, VIF=0.3673 |
+| QXS-E2-E16-BASE-FACTORS-V1-B3_Spatial | B3_Spatial | validation_complete | val@0 | 200 | EN=7.3990, MI=2.5299, FMI=0.6735, PSNR=14.3010, Qabf=0.8092, Nabf=0.0228, AG=18.4159, SF=43.8120, SD=52.1645, CC=0.6363, SCD=1.7666, SSIM=0.5216, MS_SSIM=0.6115, VIF=0.2963 |
+| QXS-E2-E16-BASE-FACTORS-V1-B4_Full_Std_Match | B4_Full_Std_Match | validation_complete | val@0 | 200 | EN=7.3273, MI=2.4179, FMI=0.6480, PSNR=15.2588, Qabf=0.8087, Nabf=0.0216, AG=18.3623, SF=43.7362, SD=48.8930, CC=0.6300, SCD=1.6319, SSIM=0.5143, MS_SSIM=0.6127, VIF=0.2826 |
+
+来源：
+
+- `QXS-E2-E16-BASE-FACTORS-V1-B0_E2`：`test_result/e2_e16_base_factors_v1/B0_E2/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-E16-BASE-FACTORS-V1-B1_Mean`：`test_result/e2_e16_base_factors_v1/B1_Mean/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-E16-BASE-FACTORS-V1-B2_Std`：`test_result/e2_e16_base_factors_v1/B2_Std/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-E16-BASE-FACTORS-V1-B3_Spatial`：`test_result/e2_e16_base_factors_v1/B3_Spatial/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-E16-BASE-FACTORS-V1-B4_Full_Std_Match`：`test_result/e2_e16_base_factors_v1/B4_Full_Std_Match/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
 ## QXS-E2-GATE-SCALE-FIXED4-20261113
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
@@ -2700,6 +2718,42 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-E2-STRICT-OVERSHOOT-V1-SEED42-VAL1000-REFERENCE-FMI-e2`：`test_result/e2_scratch_strict_overshoot_v1/val1000/seed42/e2/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
 - `QXS-E2-STRICT-OVERSHOOT-V1-SEED42-VAL1000-REFERENCE-FMI-strict_overshoot`：`test_result/e2_scratch_strict_overshoot_v1/val1000/seed42/strict_overshoot/metrics.csv`；checkpoint `models/e2_scratch_strict_overshoot_v1/seed42/epoch_016.pth`。
+
+## QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-Base | Base | diagnostic_fixed_subset | val@0 | 188 | 0.7699 | 0.8324 | 0.0173 | 0.5304 | 0.5757 | 0.4291 |
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-SparseAmp | RMS-SparseAmp | diagnostic_fixed_subset | val@0 | 188 | 0.7481 | 0.8302 | 0.0198 | 0.5317 | 0.5822 | 0.4039 |
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-DetailAdd | RMS-DetailAdd | diagnostic_fixed_subset | val@0 | 188 | 0.7418 | 0.8280 | 0.0235 | 0.5334 | 0.5814 | 0.3992 |
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-FullSub | RMS-FullSub | diagnostic_fixed_subset | val@0 | 188 | 0.7382 | 0.8308 | 0.0152 | 0.5316 | 0.5786 | 0.4057 |
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-DetailSub | RMS-DetailSub | diagnostic_fixed_subset | val@0 | 188 | 0.7225 | 0.8295 | 0.0145 | 0.5327 | 0.5794 | 0.4039 |
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-BaseSub | RMS-BaseSub | diagnostic_fixed_subset | val@0 | 188 | 0.7503 | 0.8309 | 0.0187 | 0.5299 | 0.5768 | 0.4068 |
+
+来源：
+
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-Base`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-SparseAmp`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-DetailAdd`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-FullSub`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-DetailSub`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-MATCHED_RMS-RMS-BaseSub`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Base | Base | diagnostic_fixed_subset | val@0 | 200 | 0.7463 | 0.8248 | 0.0183 | 0.5308 | 0.5811 | 0.4167 |
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-DetailAdd | Alpha1-DetailAdd | diagnostic_fixed_subset | val@0 | 200 | 0.6723 | 0.7942 | 0.0373 | 0.5267 | 0.5845 | 0.3497 |
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-FullSub | Alpha1-FullSub | diagnostic_fixed_subset | val@0 | 200 | 0.4256 | 0.7549 | 0.0252 | 0.5034 | 0.5579 | 0.2996 |
+| QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-DetailSub | Alpha1-DetailSub | diagnostic_fixed_subset | val@0 | 200 | 0.4986 | 0.7589 | 0.0177 | 0.5179 | 0.5878 | 0.3247 |
+
+来源：
+
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Base`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-DetailAdd`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-FullSub`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+- `QXS-E2-SUBSTITUTION-PROBE-V2-LWPD-E2-E16-NATIVE_ALPHA_1-Alpha1-DetailSub`：`test_result/e2_substitution_probe_v2_e16/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 
 ## QXS-E2-TARGET-V1-2537BF3FA77A-STRUCTURE
 

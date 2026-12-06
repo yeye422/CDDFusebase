@@ -26,3 +26,9 @@
 /models/e2_dcr_h_attribution_v1/**/*.json -text
 /test_result/e2_dcr_h_attribution_v1/**/*.csv -text
 /test_result/e2_dcr_h_attribution_v1/**/*.json -text
+
+# Preserve the mature E2 P0 experiment archive checksums.
+/test_result/e2_substitution_probe_v2_e16/**/*.csv -text
+/test_result/e2_substitution_probe_v2_e16/**/*.json -text
+/test_result/e2_e16_base_factors_v1/**/*.csv -text
+/test_result/e2_e16_base_factors_v1/**/*.json -text
