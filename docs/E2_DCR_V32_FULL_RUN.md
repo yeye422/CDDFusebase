@@ -110,3 +110,17 @@ P0 和 P1 固定使用原 val800 holdout。P0 复用成熟 LWPD-E2 Epoch 16 的�
 P1 的 screening.json 对 A1 和 A2 分别给出每项判断。CC、SCD、MS-SSIM 要求配对均值达到 +0.020、+0.050、+0.010，且置信区间下界大于零。SSIM 的置信区间上界须大于等于零。PSNR、MI、FMI、VIF、Qabf 的均值差下限依次为 −0.2 dB、−0.05、−0.005、−0.010、−0.005，Nabf 的均值差上限为 +0.003。A1 通过则评估 E2 锚定的 Base 残差分支；只有 A2 通过则调查 DCR Detail；两者均未通过则停止当前组件组合路线。
 
 P1 完成后，可用同一命令在 --device 前加 scan，固定成熟 E2 Detail，只测试混合 Base 的 α=0.25、0.50、0.75，复用 A0 和 A1 的逐景分数。该扫描与 P0/P1 使用相同 val800，用于判断趋势。可训练残差分支和后续正式测试在筛选后决定。
+
+## 原始 E2 监督的匹配归因
+
+A1、A2 未通过综合筛选后，使用 E2-H、DCR-H 补齐监督对照。两组分别复用 E2-J、DCR-J 的初始化方法，只从成熟 E2 加载同样的 Encoder/LWPD，重新初始化并训练融合重建部分。Encoder/LWPD 全程冻结。第 1、2 轮分别与已归档 J 组核对 8000 景的场景顺序，沿用相同种子、增广、有效批量 8、AdamW 和重建学习率 1e−4。
+
+采用成熟 E2 checkpoint 的原始目标。融合项为强度加 10 倍梯度，另加 0.1 倍双源重建项。E2-H 使用原生 Decoder 单源重建；DCR-H 通过共享的多尺度解码头重建每个源，同一源的编码特征填入两路输入。该适配只用于源重建，P0 检查融合输出与对应原架构逐值一致。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_dcr_h_attribution.py" --device cuda
+```
+
+默认命令各训练 1000 次更新，完成第 1 轮固定 val200 配对评估，复用同轮 E2-J、DCR-J 与成熟 E2 的逐景分数。参数 p0 只检查单批前反向。第 1 轮结果出来后，可用 p2 --arm DCR-H 续到 2000 次更新，或为两组各指定一次 --arm。只有同轮两组 H 都有结果时，才生成完整 2×2 交互表。继续阶段同样保持 Encoder/LWPD 冻结。
+
+模型与报告分别写入 models/e2_dcr_h_attribution_v1 和 test_result/e2_dcr_h_attribution_v1。逐景综合指标、光学/SAR 分源指标、配对 95% 置信区间和固定 MS-SSIM 覆盖均保留。四组齐备时报告原始 E2 监督下的架构差、DCR 监督下的架构差、各架构的监督差及差中之差。J 组的 DCR 特有尺度一致性项属于原训练协议，解读交互时需要计入该差异。
