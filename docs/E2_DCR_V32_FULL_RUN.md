@@ -142,3 +142,20 @@ A 的输出位于 test_result/e2_substitution_probe_v2_e16。优先查看 matche
 ```
 
 B 的输出位于 test_result/e2_e16_base_factors_v1。对照各组的 paired_comparison.csv、base_statistics.csv 和 MS-SSIM 共同有限场景数。两条命令均支持 --smoke，仅检查首景。A 与 B 分别提供局部稀疏替代及低频空间模式重组的证据，特征域 CSSF 的开发取决于综合保真、分源结构与伪影结果。
+
+## Optical Base E2 冻结机制诊断
+
+固定历史真实双源重建诊断所用的 Optical Base E2 Epoch 16（models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth），核对 checkpoint 和原划分的哈希。此前成熟 LWPD-E2 ablation 的 Epoch 16 使用另一个 checkpoint。此处复用已冻结的 val32（val200 的子集）和 val800 清单，FP32 推理，8-bit 裁剪，沿用 reference_v2_candidate_with_paper_fmi。test1000 不参与融合评价。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_frozen_mechanisms.py" all --device cuda
+```
+
+- audit 统计各 split 的边界连通零值、内部零值和膨胀覆盖；只对与边界 8 连通的零值做 2 像素椭圆膨胀，保存有效域掩码。test 仅做原始 SAR 几何统计。val32 输出逐景基准分数及散射、边缘、纹理和内部零值 ROI 候选。
+- decoder 记录单源重建与融合的有符号边缘传递、四块的 LN/MDTA/GDFN 及残差响应、通道统计与注意力/门控响应。以各源高通 Detail 构造扰动，先记录穿过 Detail Fusion 的增益，再在 Decoder 入口配平 RMS。有限扰动采用融合 Detail RMS 的 1%、3%、5%，并计算相同方向的局部 JVP 和相对单源响应的有向投影。历史四景可用 decoder --cohort fixed4 核查。
+- relation 在同一个半分辨率 Haar 特征网格比较 R0/R1/R2/R3a/R3b/Rold 与 R4 两类负对照。位移搜索采用原软互惠框架，另报告不带新权重的 R3b 对照。试验沿横纵轴施加 0–3 个网格像素位移，搜索半径为 1、2。配对网格可能已有真实配准误差，位移误差按所施加的合成位移相对该网格计算。可另外用 relation --cohort val200 确认趋势。
+- relation 可提供 --roi-manifest 计算带人工核对的点/线 ROI 覆盖、散斑响应、AUROC 与 Fisher。文件格式为 {"rois":[{"scene":"220","label":"line","xyxy":[10,20,40,50]}]}，坐标位于原图，半开区间，有效标签为 line、point、speckle、water_shadow、misaligned。没有手工 ROI 时，归档只给未标注分布和合成位移结果。
+- substitute 使用输入 LWPD Detail 的条件方差排序构建 Causal 区域，用融合图参与计算的 FWL 型缺口做代理 Oracle，并对同一合格支持做固定种子的排序打乱。面积上限为 5%、10%、15%、25%、40% 。特征预算为融合 Decoder 输入 RMS 的 5%、10%、20%，记录实际剂量及未配平场景。特征替代与图像替代另按输出 RMS 配平。SAR 强散射和结构保护约束输入选区，另记录 Decoder 输出在保护区的响应。历史加性实验只作为异协议背景，配对报告使用当前 B0 和各组共同有限场景。
+- 替代初筛把 Qabf 的“不明显回撤”定义为差值不低于 −0.005。正确选区还须在 CC、SSIM 或 MS-SSIM 至少一项上有相对打乱对照的正向配对证据。该标准用于筛选冻结探针。
+
+输出写入 test_result/e2_frozen_mechanisms_v1，每阶段单独归档。任一阶段可单独运行，将 all 换为 audit、decoder、relation 或 substitute。各入口的 --smoke 只检查一个场景，完整批量推理或掩码统计由上面的 CMD 启动。
