@@ -1043,6 +1043,90 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-E16-BASE-FACTORS-V1-B3_Spatial`：`test_result/e2_e16_base_factors_v1/B3_Spatial/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 - `QXS-E2-E16-BASE-FACTORS-V1-B4_Full_Std_Match`：`test_result/e2_e16_base_factors_v1/B4_Full_Std_Match/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 
+## QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-Original_alpha1 | Original_alpha1 | diagnostic_fixed_subset | val@0 | 10 | 0.3205 | 0.7119 | 0.0422 | 0.5261 | 0.5971 | 0.2720 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_alpha000 | B1_GDFN_alpha000 | diagnostic_fixed_subset | val@0 | 10 | 0.3475 | 0.5949 | 0.0145 | 0.5405 | 0.6351 | 0.1988 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_alpha025 | B1_GDFN_alpha025 | diagnostic_fixed_subset | val@0 | 10 | 0.3269 | 0.6533 | 0.0265 | 0.5442 | 0.6230 | 0.2218 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_alpha050 | B1_GDFN_alpha050 | diagnostic_fixed_subset | val@0 | 10 | 0.3257 | 0.6861 | 0.0334 | 0.5394 | 0.6122 | 0.2445 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_alpha075 | B1_GDFN_alpha075 | diagnostic_fixed_subset | val@0 | 10 | 0.3387 | 0.7036 | 0.0364 | 0.5325 | 0.6046 | 0.2618 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B3_MDTA_alpha000 | B3_MDTA_alpha000 | diagnostic_fixed_subset | val@0 | 10 | 0.2716 | 0.6659 | 0.0286 | 0.4976 | 0.5631 | 0.2551 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B3_MDTA_alpha025 | B3_MDTA_alpha025 | diagnostic_fixed_subset | val@0 | 10 | 0.2591 | 0.6830 | 0.0306 | 0.5082 | 0.5750 | 0.2628 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B3_MDTA_alpha050 | B3_MDTA_alpha050 | diagnostic_fixed_subset | val@0 | 10 | 0.3018 | 0.6964 | 0.0335 | 0.5165 | 0.5844 | 0.2687 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B3_MDTA_alpha075 | B3_MDTA_alpha075 | diagnostic_fixed_subset | val@0 | 10 | 0.3042 | 0.7060 | 0.0375 | 0.5225 | 0.5916 | 0.2722 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B4_MDTA_alpha000 | B4_MDTA_alpha000 | diagnostic_fixed_subset | val@0 | 10 | 0.2665 | 0.6687 | 0.0066 | 0.4970 | 0.6038 | 0.2295 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B4_MDTA_alpha025 | B4_MDTA_alpha025 | diagnostic_fixed_subset | val@0 | 10 | 0.2695 | 0.6883 | 0.0074 | 0.5068 | 0.6067 | 0.2440 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B4_MDTA_alpha050 | B4_MDTA_alpha050 | diagnostic_fixed_subset | val@0 | 10 | 0.3411 | 0.7020 | 0.0101 | 0.5154 | 0.6063 | 0.2574 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B4_MDTA_alpha075 | B4_MDTA_alpha075 | diagnostic_fixed_subset | val@0 | 10 | 0.3156 | 0.7096 | 0.0171 | 0.5220 | 0.6029 | 0.2675 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha000 | B1_GDFN_B3_MDTA_alpha000 | diagnostic_fixed_subset | val@0 | 10 | 0.3032 | 0.5927 | 0.0164 | 0.5427 | 0.6188 | 0.2117 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha025 | B1_GDFN_B3_MDTA_alpha025 | diagnostic_fixed_subset | val@0 | 10 | 0.3217 | 0.6399 | 0.0273 | 0.5377 | 0.6046 | 0.2249 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha050 | B1_GDFN_B3_MDTA_alpha050 | diagnostic_fixed_subset | val@0 | 10 | 0.2965 | 0.6754 | 0.0321 | 0.5335 | 0.6003 | 0.2476 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha075 | B1_GDFN_B3_MDTA_alpha075 | diagnostic_fixed_subset | val@0 | 10 | 0.3751 | 0.6983 | 0.0347 | 0.5298 | 0.5993 | 0.2633 |
+
+来源：
+
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-Original_alpha1`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/Original_alpha1/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_alpha000`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_alpha000/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_alpha025`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_alpha025/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_alpha050`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_alpha050/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_alpha075`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_alpha075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B3_MDTA_alpha000`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B3_MDTA_alpha000/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B3_MDTA_alpha025`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B3_MDTA_alpha025/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B3_MDTA_alpha050`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B3_MDTA_alpha050/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B3_MDTA_alpha075`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B3_MDTA_alpha075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B4_MDTA_alpha000`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B4_MDTA_alpha000/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B4_MDTA_alpha025`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B4_MDTA_alpha025/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B4_MDTA_alpha050`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B4_MDTA_alpha050/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B4_MDTA_alpha075`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B4_MDTA_alpha075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha000`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_B3_MDTA_alpha000/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha025`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_B3_MDTA_alpha025/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha050`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_B3_MDTA_alpha050/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha075`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_B3_MDTA_alpha075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+
+## QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-Original_alpha1 | Original_alpha1 | diagnostic_fixed_subset | val@0 | 22 | 0.8828 | 0.8768 | 0.0048 | 0.5306 | 0.5524 | 0.4704 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_alpha000 | B1_GDFN_alpha000 | diagnostic_fixed_subset | val@0 | 22 | 0.5050 | 0.8183 | 0.0034 | 0.5168 | 0.5713 | 0.2964 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_alpha025 | B1_GDFN_alpha025 | diagnostic_fixed_subset | val@0 | 22 | 0.6511 | 0.8548 | 0.0032 | 0.5268 | 0.5681 | 0.3433 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_alpha050 | B1_GDFN_alpha050 | diagnostic_fixed_subset | val@0 | 22 | 0.7204 | 0.8701 | 0.0029 | 0.5318 | 0.5636 | 0.3937 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_alpha075 | B1_GDFN_alpha075 | diagnostic_fixed_subset | val@0 | 22 | 0.8128 | 0.8756 | 0.0022 | 0.5329 | 0.5578 | 0.4447 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B3_MDTA_alpha000 | B3_MDTA_alpha000 | diagnostic_fixed_subset | val@0 | 22 | 0.5522 | 0.8549 | 0.0041 | 0.4905 | 0.5628 | 0.3232 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B3_MDTA_alpha025 | B3_MDTA_alpha025 | diagnostic_fixed_subset | val@0 | 22 | 0.6267 | 0.8683 | 0.0049 | 0.5042 | 0.5635 | 0.3615 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B3_MDTA_alpha050 | B3_MDTA_alpha050 | diagnostic_fixed_subset | val@0 | 22 | 0.7340 | 0.8751 | 0.0056 | 0.5164 | 0.5613 | 0.4033 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B3_MDTA_alpha075 | B3_MDTA_alpha075 | diagnostic_fixed_subset | val@0 | 22 | 0.8415 | 0.8775 | 0.0056 | 0.5261 | 0.5574 | 0.4456 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B4_MDTA_alpha000 | B4_MDTA_alpha000 | diagnostic_fixed_subset | val@0 | 22 | 0.5748 | 0.8581 | 0.0033 | 0.5029 | 0.5468 | 0.3541 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B4_MDTA_alpha025 | B4_MDTA_alpha025 | diagnostic_fixed_subset | val@0 | 22 | 0.6824 | 0.8707 | 0.0040 | 0.5127 | 0.5506 | 0.3889 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B4_MDTA_alpha050 | B4_MDTA_alpha050 | diagnostic_fixed_subset | val@0 | 22 | 0.7102 | 0.8763 | 0.0045 | 0.5212 | 0.5523 | 0.4244 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B4_MDTA_alpha075 | B4_MDTA_alpha075 | diagnostic_fixed_subset | val@0 | 22 | 0.8659 | 0.8778 | 0.0045 | 0.5275 | 0.5527 | 0.4559 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_B3_MDTA_alpha000 | B1_GDFN_B3_MDTA_alpha000 | diagnostic_fixed_subset | val@0 | 22 | 0.2792 | 0.6898 | 0.0009 | 0.4692 | 0.5808 | 0.2658 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_B3_MDTA_alpha025 | B1_GDFN_B3_MDTA_alpha025 | diagnostic_fixed_subset | val@0 | 22 | 0.3994 | 0.8196 | 0.0012 | 0.4900 | 0.5792 | 0.3114 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_B3_MDTA_alpha050 | B1_GDFN_B3_MDTA_alpha050 | diagnostic_fixed_subset | val@0 | 22 | 0.5835 | 0.8644 | 0.0020 | 0.5109 | 0.5732 | 0.3653 |
+| QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_B3_MDTA_alpha075 | B1_GDFN_B3_MDTA_alpha075 | diagnostic_fixed_subset | val@0 | 22 | 0.7977 | 0.8766 | 0.0026 | 0.5270 | 0.5630 | 0.4299 |
+
+来源：
+
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-Original_alpha1`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/Original_alpha1/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_alpha000`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B1_GDFN_alpha000/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_alpha025`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B1_GDFN_alpha025/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_alpha050`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B1_GDFN_alpha050/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_alpha075`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B1_GDFN_alpha075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B3_MDTA_alpha000`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B3_MDTA_alpha000/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B3_MDTA_alpha025`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B3_MDTA_alpha025/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B3_MDTA_alpha050`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B3_MDTA_alpha050/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B3_MDTA_alpha075`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B3_MDTA_alpha075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B4_MDTA_alpha000`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B4_MDTA_alpha000/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B4_MDTA_alpha025`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B4_MDTA_alpha025/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B4_MDTA_alpha050`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B4_MDTA_alpha050/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B4_MDTA_alpha075`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B4_MDTA_alpha075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_B3_MDTA_alpha000`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B1_GDFN_B3_MDTA_alpha000/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_B3_MDTA_alpha025`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B1_GDFN_B3_MDTA_alpha025/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_B3_MDTA_alpha050`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B1_GDFN_B3_MDTA_alpha050/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-sar_similarity_dominant-B1_GDFN_B3_MDTA_alpha075`：`test_result/e2_frozen_mechanisms_v2/decoder_val32/sar_similarity_dominant/B1_GDFN_B3_MDTA_alpha075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+
 ## QXS-E2-FROZEN-MECHANISMS-V1-audit_val32
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

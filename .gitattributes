@@ -36,3 +36,7 @@
 # Keep frozen Optical Base E2 diagnostic archives byte-exact.
 /test_result/e2_frozen_mechanisms_v1/**/*.csv -text
 /test_result/e2_frozen_mechanisms_v1/**/*.json -text
+
+# Preserve checksums for the corrected E2 relation and grouped Decoder reports.
+/test_result/e2_frozen_mechanisms_v2/**/*.csv -text
+/test_result/e2_frozen_mechanisms_v2/**/*.json -text

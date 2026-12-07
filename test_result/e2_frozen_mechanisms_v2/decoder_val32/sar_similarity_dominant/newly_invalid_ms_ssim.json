@@ -1,0 +1,291 @@
+{
+  "Original_alpha1": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B1_GDFN_alpha000": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B1_GDFN_alpha025": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B1_GDFN_alpha050": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B1_GDFN_alpha075": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B3_MDTA_alpha000": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B3_MDTA_alpha025": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B3_MDTA_alpha050": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B3_MDTA_alpha075": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B4_MDTA_alpha000": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B4_MDTA_alpha025": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B4_MDTA_alpha050": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B4_MDTA_alpha075": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B1_GDFN_B3_MDTA_alpha000": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B1_GDFN_B3_MDTA_alpha025": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B1_GDFN_B3_MDTA_alpha050": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "B1_GDFN_B3_MDTA_alpha075": {
+    "MS_SSIM": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 15,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 22,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  }
+}

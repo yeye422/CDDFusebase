@@ -1,0 +1,11 @@
+{
+  "annotated_scenes": [
+    "1378",
+    "1897",
+    "220",
+    "837"
+  ],
+  "observations": 84,
+  "status": "visual_weak_labels",
+  "roi_count": 10
+}
