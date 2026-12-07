@@ -185,3 +185,13 @@ R3 在原 val32 保持描述子、软互惠、半径 1、空间一致性和二�
 ```
 
 默认运行两项冻结诊断。可在 --device 前指定 readout 或 relation 独立运行；--smoke 仅做单景检查。结果写入 test_result/e2_frozen_mechanisms_v3。它们用于决定是否需要后续训练。
+
+## 反向条件化读出正式重放
+
+沿用冻结的 Optical Base E2 Epoch 16 和已有 val800。反向策略保留 val32 冻结的光学 Gate Mean 原始精度阈值 0.6553876101970673，预测光学相似性占优时缩放 Block1 GDFN 残差至 0.75，其余场景保持 1.0。重放同一批 val800，结果用于复核离线重组的可复现性。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_reverse_readout_replay.py" --device cuda
+```
+
+Baseline、Fixed075、Adaptive 和 ReverseAdaptive 各保存 800 张评分用的灰度融合图。每景计算原始和固定 0.75 两种成图与指标，再按冻结规则分配到两个 Adaptive 组。逐景验证分组输入、旧策略选择、三组原有综合/分源分数和反向组的离线重组分数。报告用四组共同有限场景做配对统计，并列出固定 MS-SSIM 有效集上的新增无效场景。结果在 test_result/e2_frozen_mechanisms_v4/reverse_readout_val800，--smoke 只检查一景。是否进入双源独立残差原型，依据重放结果决定。
