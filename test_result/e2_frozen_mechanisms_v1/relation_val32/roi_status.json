@@ -1,0 +1,12 @@
+{
+  "annotated_scenes": [],
+  "observations": 0,
+  "status": "no_labelled_roi_observations",
+  "classes": [
+    "line",
+    "point",
+    "speckle",
+    "water_shadow",
+    "misaligned"
+  ]
+}

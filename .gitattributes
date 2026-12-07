@@ -32,3 +32,7 @@
 /test_result/e2_substitution_probe_v2_e16/**/*.json -text
 /test_result/e2_e16_base_factors_v1/**/*.csv -text
 /test_result/e2_e16_base_factors_v1/**/*.json -text
+
+# Keep frozen Optical Base E2 diagnostic archives byte-exact.
+/test_result/e2_frozen_mechanisms_v1/**/*.csv -text
+/test_result/e2_frozen_mechanisms_v1/**/*.json -text

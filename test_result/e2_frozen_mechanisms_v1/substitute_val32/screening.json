@@ -1,0 +1,818 @@
+{
+  "causal_candidates": [
+    {
+      "mode": "equal_feature",
+      "area": 0.05,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.05,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": true,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.05,
+      "feature_fraction": 0.05,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": true,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": true,
+        "CC": true,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": false
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.05,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.05,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": true,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.05,
+      "feature_fraction": 0.1,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": true,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": true,
+        "CC": true,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": false
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.05,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.05,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": true,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.05,
+      "feature_fraction": 0.2,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": true,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": true,
+        "CC": true,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": false
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.1,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.1,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.1,
+      "feature_fraction": 0.05,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": false
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.1,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.1,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.1,
+      "feature_fraction": 0.1,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": false
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.1,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.1,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.1,
+      "feature_fraction": 0.2,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": false
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.15,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.15,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.15,
+      "feature_fraction": 0.05,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.15,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.15,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.15,
+      "feature_fraction": 0.1,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.15,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.15,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": true,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.15,
+      "feature_fraction": 0.2,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.25,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.25,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.25,
+      "feature_fraction": 0.05,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.25,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.25,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.25,
+      "feature_fraction": 0.1,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.25,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.25,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.25,
+      "feature_fraction": 0.2,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.4,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.4,
+      "feature_fraction": 0.05,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.4,
+      "feature_fraction": 0.05,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.4,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.4,
+      "feature_fraction": 0.1,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.4,
+      "feature_fraction": 0.1,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_feature",
+      "area": 0.4,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.4,
+      "feature_fraction": 0.2,
+      "arm": "B2_Feat_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": false,
+        "CC": false,
+        "SCD": false,
+        "SSIM_or_MS_SSIM": false,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "equal_output",
+      "area": 0.4,
+      "feature_fraction": 0.2,
+      "arm": "B2_Img_Causal",
+      "checks": {
+        "MI": false,
+        "FMI": false,
+        "VIF": false,
+        "Qabf": false,
+        "Nabf": true,
+        "CC": true,
+        "SCD": true,
+        "SSIM_or_MS_SSIM": true,
+        "correct_beats_shuffled": true
+      },
+      "passed": false
+    }
+  ],
+  "q_abf_max_decline": 0.005,
+  "historical_addition": "test_result/e2_mcrl_v31/p0_probe/paired_comparison.csv",
+  "historical_addition_sha256": "e75f50ab5e1aca5349d2d4920ef1e3ef95701558c6f7c342179e9a9fc45beb75",
+  "historical_addition_usage": "context_only_unequal_protocol"
+}

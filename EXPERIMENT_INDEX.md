@@ -1,6 +1,6 @@
 # 实验数据索引
 
-更新时间：2026-12-06  
+更新时间：2026-12-07  
 Schema：v1
 
 ## 使用规则
@@ -1042,6 +1042,16 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-E2-E16-BASE-FACTORS-V1-B2_Std`：`test_result/e2_e16_base_factors_v1/B2_Std/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 - `QXS-E2-E16-BASE-FACTORS-V1-B3_Spatial`：`test_result/e2_e16_base_factors_v1/B3_Spatial/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 - `QXS-E2-E16-BASE-FACTORS-V1-B4_Full_Std_Match`：`test_result/e2_e16_base_factors_v1/B4_Full_Std_Match/metrics.csv`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
+
+## QXS-E2-FROZEN-MECHANISMS-V1-audit_val32
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-FROZEN-MECHANISMS-V1-audit_val32-Optical-Base-E2-E16 | Optical-Base-E2-E16 | validation_complete | val@0 | 32 | EN=7.3599, MI=4.6074, FMI=0.7071, PSNR=13.5404, Qabf=0.8253, Nabf=0.0165, AG=18.5125, SF=43.8408, SD=53.0034, CC=0.5550, SCD=1.2137, SSIM=0.5292, MS_SSIM=0.5687, VIF=0.4084 |
+
+来源：
+
+- `QXS-E2-FROZEN-MECHANISMS-V1-audit_val32-Optical-Base-E2-E16`：`test_result/e2_frozen_mechanisms_v1/audit_val32/Optical-Base-E2-E16/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
 
 ## QXS-E2-GATE-SCALE-FIXED4-20261113
 

@@ -1,0 +1,4 @@
+﻿split,scenes,pixels,zero,edge_connected_zero,interior_zero,invalid_after_dilation,interior_zero_in_dilation_collar
+train,8000,524288000,105776,97436,8340,115854,1
+val,1000,65536000,14796,13725,1071,16558,0
+test,1000,65536000,25395,24301,1094,27390,0

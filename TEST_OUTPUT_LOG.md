@@ -1,6 +1,6 @@
 # 测试输出目录记录
 
-更新时间：2026-12-06  
+更新时间：2026-12-07  
 来源：`EXPERIMENT_REGISTRY.json`（自动生成，请勿手工修改表格）
 
 ## 维护规则
@@ -713,6 +713,7 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_e16_base_factors_v1/B2_Std` | `QXS-E2-E16-BASE-FACTORS-V1-B2_Std`：B2_Std | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-E16-BASE-FACTORS-V1 |
 | `test_result/e2_e16_base_factors_v1/B3_Spatial` | `QXS-E2-E16-BASE-FACTORS-V1-B3_Spatial`：B3_Spatial | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-E16-BASE-FACTORS-V1 |
 | `test_result/e2_e16_base_factors_v1/B4_Full_Std_Match` | `QXS-E2-E16-BASE-FACTORS-V1-B4_Full_Std_Match`：B4_Full_Std_Match | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-E16-BASE-FACTORS-V1 |
+| `test_result/e2_frozen_mechanisms_v1/audit_val32/Optical-Base-E2-E16` | `QXS-E2-FROZEN-MECHANISMS-V1-audit_val32-Optical-Base-E2-E16`：Optical-Base-E2-E16 | validation_complete | QXS-SAROPT / val@0 | 32 | QXS-E2-FROZEN-MECHANISMS-V1-audit_val32 |
 
 ## 当前 SPD 主线目录
 
