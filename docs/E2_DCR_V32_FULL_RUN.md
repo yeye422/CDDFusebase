@@ -171,3 +171,17 @@ Decoder 按原始融合成图的分源 SSIM 锁定 22 景 SAR 相似性占优、
 ```
 
 默认依次执行关系与 Decoder 复查。两项均可单独运行，在 --device 前指定 relation 或 decoder。加 --smoke 只核查一景。输出写入 test_result/e2_frozen_mechanisms_v2。先检查修复后的 R3 接受率以及有匹配时的 EPE，再结合 Decoder 的同组配对差异判断读出干预是否改善光学边缘并守住 SAR 保真。
+
+## 条件化双源读出与 R3 阈值复查
+
+输入端预测器在原 val32 的 22/10 分组上固定阈值与方向。检查光学/SAR Detail RMS 和其比例、Base RMS 比例、两路平均与三方向 LWPD 门控。提交 val800 推理前写入 readout_rule_val32/rule.json。val800 的标签由原始融合的光学与 SAR SSIM 排序产生，仅供事后检验方向和阈值。记录各输入量的 AUC、Bootstrap 95% CI、准确率和双源召回。
+
+读出对照为原始、固定 0.75、自适应三组。自适应固定使用光学 Detail RMS 的 val32 阈值，预测为 SAR 相似性占优时取 0.75，预测为光学相似性占优时取 1.0。只缩放冻结模型的 Block1 GDFN 残差。三组使用相同的 val800 与评分规则，保留同一批有限场景上的综合、分源及新增无效 MS-SSIM 结果。场景级自适应的候选集合由两个固定强度构成。
+
+R3 在原 val32 保持描述子、软互惠、半径 1、空间一致性和二维合成错位。逐景拆开 top-second、top-median 的拒绝数、重叠、空间一致性拒绝。相对门槛由分差除以 top，固定为 0.10 和 0.20，原绝对门槛仍为 0.01 和 0.02。对照包含历史匹配器、零位移和未加门槛的 R3 加权匹配。报告接受率、接受匹配 EPE、所有像素 EPE，并保留共同接受点的支持数。接受率和接受 EPE 的改善需在各自配对置信区间得到支持，共同接受场景不足时判为未确认。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_frozen_conditional_readout.py" --device cuda
+```
+
+默认运行两项冻结诊断。可在 --device 前指定 readout 或 relation 独立运行；--smoke 仅做单景检查。结果写入 test_result/e2_frozen_mechanisms_v3。它们用于决定是否需要后续训练。
