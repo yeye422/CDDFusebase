@@ -159,3 +159,15 @@ B 的输出位于 test_result/e2_e16_base_factors_v1。对照各组的 paired_co
 - 替代初筛把 Qabf 的“不明显回撤”定义为差值不低于 −0.005。正确选区还须在 CC、SSIM 或 MS-SSIM 至少一项上有相对打乱对照的正向配对证据。该标准用于筛选冻结探针。
 
 输出写入 test_result/e2_frozen_mechanisms_v1，每阶段单独归档。任一阶段可单独运行，将 all 换为 audit、decoder、relation 或 substitute。各入口的 --smoke 只检查一个场景，完整批量推理或掩码统计由上面的 CMD 启动。
+
+## 冻结机制诊断复查
+
+初版 relation_val32 中 R3 的几何输入取自高频 Detail 的二次 Haar LL，实际接近零。修复版以 LWPD 之前的共享特征构造几何描述，仍在原半分辨率网格上使用原匹配、搜索、拒配与负对照。Rold 继续使用原 LWPD Detail 的 Haar 高频描述。逐景保存双源共享特征与 Detail 的输入和四个子带 RMS、描述子 RMS、0–3 网格像素位移的覆盖与 EPE。仓库默认 ROI 来自对四个光学/SAR 图对的目视圈选，10 个弱标注框覆盖点、线和散斑纹理，统计用于探索性诊断。经复核后的 ROI 可用 --roi-manifest 替换。
+
+Decoder 按原始融合成图的分源 SSIM 锁定 22 景 SAR 相似性占优、10 景光学相似性占优。分别缩放 Block1 GDFN、Block3 MDTA、Block4 MDTA 及 Block1 GDFN + Block3 MDTA 的残差分支。α 从 0 到 1 每 0.25 一档，α=1 复用归档的原图评分和边缘传递指标。两组独立统计逐景综合与分源指标、光学和 SAR 边缘传递、配对 95% CI 及 MS-SSIM 固定有效集。输入统计另列 LWPD 特征能量、三方向门控和融合特征能量。组别名称只表示基准输出的相似性关系。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_frozen_followup.py" --device cuda
+```
+
+默认依次执行关系与 Decoder 复查。两项均可单独运行，在 --device 前指定 relation 或 decoder。加 --smoke 只核查一景。输出写入 test_result/e2_frozen_mechanisms_v2。先检查修复后的 R3 接受率以及有匹配时的 EPE，再结合 Decoder 的同组配对差异判断读出干预是否改善光学边缘并守住 SAR 保真。

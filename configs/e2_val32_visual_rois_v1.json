@@ -1,0 +1,16 @@
+{
+  "coordinate_system": "original grayscale display, xyxy half-open",
+  "annotation": "Visual review of optical and SAR image pairs. Weak diagnostic labels; not georeferenced ground truth or a physical speckle mask.",
+  "rois": [
+    {"scene": "220", "label": "point", "xyxy": [207, 2, 222, 16], "note": "Compact bright SAR peak near the upper edge"},
+    {"scene": "220", "label": "line", "xyxy": [198, 26, 218, 63], "note": "Diagonal bright boundary adjoining the upper-right strip"},
+    {"scene": "220", "label": "speckle", "xyxy": [36, 110, 88, 158], "note": "Open-field texture away from the prominent boundary"},
+    {"scene": "837", "label": "point", "xyxy": [43, 20, 54, 33], "note": "Isolated bright scatterer in the upper-left quadrant"},
+    {"scene": "837", "label": "line", "xyxy": [69, 159, 107, 191], "note": "Oblique edge of the central dark field"},
+    {"scene": "837", "label": "speckle", "xyxy": [157, 177, 189, 205], "note": "Granular interior of the bright field"},
+    {"scene": "1378", "label": "point", "xyxy": [105, 95, 121, 111], "note": "Compact bright peak near the building cluster"},
+    {"scene": "1378", "label": "speckle", "xyxy": [11, 174, 42, 204], "note": "Texture-dominated patch west of the buildings"},
+    {"scene": "1897", "label": "line", "xyxy": [70, 51, 100, 100], "note": "Bright linear boundary at the left side of the dark pond"},
+    {"scene": "1897", "label": "speckle", "xyxy": [162, 168, 204, 208], "note": "Granular patch southeast of the main boundary"}
+  ]
+}
