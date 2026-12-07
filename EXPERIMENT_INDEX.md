@@ -3463,6 +3463,20 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `LWPD-E2-LLCTX-V1-SEED42-TRAIN8000`：`models/lwpd_e2_llctx_v1/seed42/history.csv`；checkpoint `models/lwpd_e2_llctx_v1/seed42/epoch_012.pth`。
 
+## QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Baseline | Baseline | validation_complete | val@0 | 800 | EN=7.3303, MI=4.4360, FMI=0.6801, PSNR=13.7204, Qabf=0.8133, Nabf=0.0195, AG=18.4644, SF=43.8690, SD=52.0077, CC=0.5645, SCD=1.2787, SSIM=0.5274, MS_SSIM=0.5875, VIF=0.3896 |
+| QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Fixed075 | Fixed075 | validation_complete | val@0 | 800 | EN=7.3248, MI=3.9998, FMI=0.6428, PSNR=13.8860, Qabf=0.8101, Nabf=0.0151, AG=17.7955, SF=41.9940, SD=51.5412, CC=0.5722, SCD=1.3843, SSIM=0.5316, MS_SSIM=0.5944, VIF=0.3708 |
+| QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Adaptive | Adaptive | validation_complete | val@0 | 800 | EN=7.3239, MI=4.0639, FMI=0.6417, PSNR=13.8287, Qabf=0.8123, Nabf=0.0175, AG=17.8934, SF=42.3224, SD=51.4887, CC=0.5686, SCD=1.3639, SSIM=0.5292, MS_SSIM=0.5904, VIF=0.3733 |
+
+来源：
+
+- `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Baseline`：`test_result/e2_frozen_mechanisms_v3/readout_val800/Baseline/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Fixed075`：`test_result/e2_frozen_mechanisms_v3/readout_val800/Fixed075/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Adaptive`：`test_result/e2_frozen_mechanisms_v3/readout_val800/Adaptive/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+
 ## QXS-PDCF-P1-PREDICTABILITY-v1
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

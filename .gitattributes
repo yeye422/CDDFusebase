@@ -40,3 +40,7 @@
 # Preserve checksums for the corrected E2 relation and grouped Decoder reports.
 /test_result/e2_frozen_mechanisms_v2/**/*.csv -text
 /test_result/e2_frozen_mechanisms_v2/**/*.json -text
+
+# Preserve original bytes in the conditional readout and R3 confidence reports.
+/test_result/e2_frozen_mechanisms_v3/**/*.csv -text
+/test_result/e2_frozen_mechanisms_v3/**/*.json -text

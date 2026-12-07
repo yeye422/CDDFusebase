@@ -1,0 +1,109 @@
+{
+  "adaptive_feature": "optical_detail_rms",
+  "alpha_predicted_sar": 0.75,
+  "alpha_predicted_optical": 1.0,
+  "rule_fit": "val32 maximum balanced accuracy, ascending midpoint tie-break",
+  "classifier": {
+    "optical_detail_rms": {
+      "threshold": 0.02192599978297949,
+      "orientation": 1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "sar_detail_rms": {
+      "threshold": 0.06066717952489853,
+      "orientation": -1,
+      "val32_balanced_accuracy": 0.9772727272727273
+    },
+    "optical_gate_mean": {
+      "threshold": 0.6553876101970673,
+      "orientation": 1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "sar_gate_mean": {
+      "threshold": 0.8817946016788483,
+      "orientation": -1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "detail_ratio_os": {
+      "threshold": 0.5166813437442322,
+      "orientation": 1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "base_ratio_os": {
+      "threshold": 1.1015649576922537,
+      "orientation": 1,
+      "val32_balanced_accuracy": 0.6181818181818182
+    },
+    "optical_gate_1_mean": {
+      "threshold": 0.644810140132904,
+      "orientation": 1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "optical_gate_2_mean": {
+      "threshold": 0.67097008228302,
+      "orientation": 1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "optical_gate_3_mean": {
+      "threshold": 0.6503824591636658,
+      "orientation": 1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "sar_gate_1_mean": {
+      "threshold": 0.8694778680801392,
+      "orientation": -1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "sar_gate_2_mean": {
+      "threshold": 0.8900287449359894,
+      "orientation": -1,
+      "val32_balanced_accuracy": 1.0
+    },
+    "sar_gate_3_mean": {
+      "threshold": 0.8858875334262848,
+      "orientation": -1,
+      "val32_balanced_accuracy": 1.0
+    }
+  },
+  "development_scene_ids": [
+    "220",
+    "837",
+    "1378",
+    "1897",
+    "2690",
+    "3020",
+    "3617",
+    "4041",
+    "4628",
+    "4903",
+    "5226",
+    "5707",
+    "6339",
+    "7164",
+    "7430",
+    "8019",
+    "8372",
+    "8834",
+    "9344",
+    "10095",
+    "10754",
+    "11109",
+    "12018",
+    "12739",
+    "13418",
+    "13894",
+    "14417",
+    "15710",
+    "16439",
+    "17684",
+    "19006",
+    "19683"
+  ],
+  "checkpoint_sha256": "02c14ad063b07be4c4021aa949ce13592e3563e77430623e1c6d99181b997e6c",
+  "development_sha256": {
+    "test_result/e2_frozen_mechanisms_v2/decoder_val32/input_statistics.csv": "64e7ebec287e2f0fb7ada9d30dd072d81440fcd947748bad8ef86c62a4b3a11f",
+    "test_result/e2_frozen_mechanisms_v2/decoder_val32/frozen_groups.csv": "b1632ae7a280d3f9f724529966d8c2e31fd1671903cbc825948031f04a39d113"
+  },
+  "script_sha256": "ec1b3a46c503ffd7c56d062927d2e830bda5a5d913a54615bcaa26c30af039ed",
+  "policy_sha256": "266cf35d88740d7b31887296f4612c5732034418c68d7761eb9d0affeca12a3a"
+}

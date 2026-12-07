@@ -1,0 +1,59 @@
+{
+  "relative_against_absolute": [
+    {
+      "axis": 0,
+      "shift": 1,
+      "acceptance_scene_count": 32,
+      "accepted_epe_scene_count": 30,
+      "acceptance_delta": 0.691292830339567,
+      "accepted_epe_delta": 0.07430162926514944,
+      "both_improve": false
+    },
+    {
+      "axis": 0,
+      "shift": 2,
+      "acceptance_scene_count": 32,
+      "accepted_epe_scene_count": 30,
+      "acceptance_delta": 0.6853066096230158,
+      "accepted_epe_delta": 0.2954949975013733,
+      "both_improve": false
+    },
+    {
+      "axis": 0,
+      "shift": 3,
+      "acceptance_scene_count": 32,
+      "accepted_epe_scene_count": 30,
+      "acceptance_delta": 0.680005859375,
+      "accepted_epe_delta": 0.3926667292912801,
+      "both_improve": false
+    },
+    {
+      "axis": 1,
+      "shift": 1,
+      "acceptance_scene_count": 32,
+      "accepted_epe_scene_count": 31,
+      "acceptance_delta": 0.692625030757874,
+      "accepted_epe_delta": 0.01258548613517515,
+      "both_improve": false
+    },
+    {
+      "axis": 1,
+      "shift": 2,
+      "acceptance_scene_count": 32,
+      "accepted_epe_scene_count": 32,
+      "acceptance_delta": 0.6860506572420635,
+      "accepted_epe_delta": 0.251058142632246,
+      "both_improve": false
+    },
+    {
+      "axis": 1,
+      "shift": 3,
+      "acceptance_scene_count": 32,
+      "accepted_epe_scene_count": 31,
+      "acceptance_delta": 0.6806796875000001,
+      "accepted_epe_delta": 0.2632745389015444,
+      "both_improve": false
+    }
+  ],
+  "decision_rule": "paired 95% CI lower > 0 for coverage and upper < 0 for accepted EPE; no common scenes means inconclusive"
+}

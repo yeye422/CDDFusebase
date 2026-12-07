@@ -748,6 +748,9 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_B3_MDTA_alpha025` | `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha025`：B1_GDFN_B3_MDTA_alpha025 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 10 | QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant |
 | `test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_B3_MDTA_alpha050` | `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha050`：B1_GDFN_B3_MDTA_alpha050 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 10 | QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant |
 | `test_result/e2_frozen_mechanisms_v2/decoder_val32/optical_similarity_dominant/B1_GDFN_B3_MDTA_alpha075` | `QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant-B1_GDFN_B3_MDTA_alpha075`：B1_GDFN_B3_MDTA_alpha075 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 10 | QXS-E2-FROZEN-DECODER-INTERVENTIONS-V2-optical_similarity_dominant |
+| `test_result/e2_frozen_mechanisms_v3/readout_val800/Baseline` | `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Baseline`：Baseline | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800 |
+| `test_result/e2_frozen_mechanisms_v3/readout_val800/Fixed075` | `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Fixed075`：Fixed075 | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800 |
+| `test_result/e2_frozen_mechanisms_v3/readout_val800/Adaptive` | `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Adaptive`：Adaptive | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800 |
 
 ## 当前 SPD 主线目录
 
