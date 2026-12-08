@@ -1,0 +1,111 @@
+{
+  "passed": false,
+  "comparisons": {
+    "FrozenE2": {
+      "passed": false,
+      "deltas": {
+        "CC": -0.0001769504270621794,
+        "SCD": 0.017784210112933532,
+        "SSIM": 0.0026314712521920817,
+        "MS_SSIM": 0.0002208955896384228,
+        "PSNR": -0.0034836619464641448,
+        "Nabf": -0.001702626686242695,
+        "FMI": -0.014678127095042846,
+        "VIF": 0.005806791263923701,
+        "Qabf": -0.001132362051422529,
+        "MI": 0.10344435309371144
+      },
+      "confirmed_structure_gains": [
+        "SCD",
+        "SSIM"
+      ],
+      "information_deteriorations": [
+        "Qabf"
+      ],
+      "common_counts": {
+        "CC": 200,
+        "SCD": 200,
+        "SSIM": 200,
+        "MS_SSIM": 146,
+        "PSNR": 200,
+        "Nabf": 200,
+        "FMI": 200,
+        "VIF": 200,
+        "Qabf": 200,
+        "MI": 200
+      }
+    },
+    "Max": {
+      "passed": false,
+      "deltas": {
+        "CC": 0.0017999419394299076,
+        "SCD": 0.05005033350289303,
+        "SSIM": 0.0036699742955332445,
+        "MS_SSIM": 0.003042880413737811,
+        "PSNR": 0.10141666656017881,
+        "Nabf": -0.020935800423378472,
+        "FMI": -0.01924525695264361,
+        "VIF": 0.0035719908204432326,
+        "Qabf": -0.001500621409754347,
+        "MI": 0.01361284807600292
+      },
+      "confirmed_structure_gains": [
+        "CC",
+        "SCD",
+        "SSIM",
+        "MS_SSIM"
+      ],
+      "information_deteriorations": [
+        "Qabf"
+      ],
+      "common_counts": {
+        "CC": 200,
+        "SCD": 200,
+        "SSIM": 200,
+        "MS_SSIM": 146,
+        "PSNR": 200,
+        "Nabf": 200,
+        "FMI": 200,
+        "VIF": 200,
+        "Qabf": 200,
+        "MI": 200
+      }
+    },
+    "BoundedSAR": {
+      "passed": false,
+      "deltas": {
+        "CC": 0.0006125134657005083,
+        "SCD": 0.027657285686976767,
+        "SSIM": 0.002134519210347222,
+        "MS_SSIM": 0.000982039240122841,
+        "PSNR": 0.04497260425559093,
+        "Nabf": -0.0027235790510937706,
+        "FMI": 0.014101498143516862,
+        "VIF": 0.0012198263878763417,
+        "Qabf": -0.0014649322434852241,
+        "MI": 0.008768784672698687
+      },
+      "confirmed_structure_gains": [
+        "CC",
+        "SCD",
+        "SSIM",
+        "MS_SSIM"
+      ],
+      "information_deteriorations": [
+        "Qabf"
+      ],
+      "common_counts": {
+        "CC": 200,
+        "SCD": 200,
+        "SSIM": 200,
+        "MS_SSIM": 146,
+        "PSNR": 200,
+        "Nabf": 200,
+        "FMI": 200,
+        "VIF": 200,
+        "Qabf": 200,
+        "MI": 200
+      }
+    }
+  }
+}

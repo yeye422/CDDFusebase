@@ -1187,6 +1187,32 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `E2-GENERAL-LOSS-V1-S-SEED42-TRAIN8000`：`models/e2_general_loss_v1/s_seed42/history.csv`；checkpoint `models/e2_general_loss_v1/s_seed42/epoch_016.pth`。
 
+## QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-FrozenE2 | FrozenE2 | validation_complete | val@0 | 200 | EN=7.3289, MI=4.6065, FMI=0.7237, PSNR=13.8349, Qabf=0.8257, Nabf=0.0166, AG=18.5029, SF=43.9897, SD=52.6415, CC=0.5523, SCD=1.2330, SSIM=0.5302, MS_SSIM=0.5809, VIF=0.4080 |
+| QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-Max | Max | validation_complete | val@0 | 200 | EN=7.3406, MI=4.6963, FMI=0.7283, PSNR=13.7300, Qabf=0.8261, Nabf=0.0358, AG=18.8707, SF=44.8387, SD=53.6132, CC=0.5503, SCD=1.2007, SSIM=0.5292, MS_SSIM=0.5781, VIF=0.4102 |
+| QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-BoundedSAR | BoundedSAR | validation_complete | val@0 | 200 | EN=7.3301, MI=4.7012, FMI=0.6949, PSNR=13.7865, Qabf=0.8261, Nabf=0.0176, AG=18.4823, SF=43.9465, SD=52.7900, CC=0.5515, SCD=1.2231, SSIM=0.5307, MS_SSIM=0.5802, VIF=0.4126 |
+| QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-Coordinated | Coordinated | validation_complete | val@0 | 200 | EN=7.3225, MI=4.7100, FMI=0.7090, PSNR=13.8315, Qabf=0.8246, Nabf=0.0149, AG=18.3585, SF=43.7106, SD=52.7246, CC=0.5521, SCD=1.2508, SSIM=0.5329, MS_SSIM=0.5811, VIF=0.4138 |
+
+来源：
+
+- `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-FrozenE2`：`test_result/e2_gradient_coordination_v2/val200/FrozenE2/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-Max`：`test_result/e2_gradient_coordination_v2/val200/Max/metrics.csv`；checkpoint `test_result/e2_gradient_ownership_v1/training/Max/checkpoint.pth`。
+- `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-BoundedSAR`：`test_result/e2_gradient_coordination_v2/val200/BoundedSAR/metrics.csv`；checkpoint `test_result/e2_gradient_ownership_v1/training/BoundedSAR/checkpoint.pth`。
+- `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-Coordinated`：`test_result/e2_gradient_coordination_v2/val200/Coordinated/metrics.csv`；checkpoint `test_result/e2_gradient_coordination_v2/training/checkpoint.pth`。
+
+## QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-TRAIN
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-TRAIN | Coordinated | training_complete | train@0 | 1024 | loss=2.1263 |
+
+来源：
+
+- `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-TRAIN`：`test_result/e2_gradient_coordination_v2/training/run_metadata.json`；checkpoint `test_result/e2_gradient_coordination_v2/training/checkpoint.pth`。
+
 ## QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

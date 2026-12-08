@@ -763,6 +763,11 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_gradient_ownership_v1/training/Balanced` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Balanced`：Balanced | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Balanced |
 | `test_result/e2_gradient_ownership_v1/val200/BoundedSAR` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-BoundedSAR`：BoundedSAR | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b |
 | `test_result/e2_gradient_ownership_v1/training/BoundedSAR` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-BoundedSAR`：BoundedSAR | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-BoundedSAR |
+| `test_result/e2_gradient_coordination_v2/val200/FrozenE2` | `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-FrozenE2`：FrozenE2 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e |
+| `test_result/e2_gradient_coordination_v2/val200/Max` | `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-Max`：Max | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e |
+| `test_result/e2_gradient_coordination_v2/val200/BoundedSAR` | `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-BoundedSAR`：BoundedSAR | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e |
+| `test_result/e2_gradient_coordination_v2/val200/Coordinated` | `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-Coordinated`：Coordinated | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e |
+| `test_result/e2_gradient_coordination_v2/training` | `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-TRAIN`：Coordinated | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-TRAIN |
 
 ## 当前 SPD 主线目录
 
