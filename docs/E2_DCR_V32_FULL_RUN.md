@@ -195,3 +195,17 @@ R3 在原 val32 保持描述子、软互惠、半径 1、空间一致性和二�
 ```
 
 Baseline、Fixed075、Adaptive 和 ReverseAdaptive 各保存 800 张评分用的灰度融合图。每景计算原始和固定 0.75 两种成图与指标，再按冻结规则分配到两个 Adaptive 组。逐景验证分组输入、旧策略选择、三组原有综合/分源分数和反向组的离线重组分数。报告用四组共同有限场景做配对统计，并列出固定 MS-SSIM 有效集上的新增无效场景。结果在 test_result/e2_frozen_mechanisms_v4/reverse_readout_val800，--smoke 只检查一景。是否进入双源独立残差原型，依据重放结果决定。
+
+## LMDM、D³R 与来源梯度的冻结诊断
+
+本轮复用真实双源诊断所用 Optical Base E2 Epoch 16、固定 val32、val200 与 val800 清单。P0 逐项校验原有 val32 综合和分源分数。模型保持冻结，评分采用 reference_v2_candidate_with_paper_fmi、FP32 前向和 clamp + uint8。
+
+- P1 在 Decoder 入口、第二个块后、第四个块后比较来源 Detail 扰动。扰动经同一个 Decoder 投影进入共同通道空间，并沿基线到相应注入点的计算路径做中心差分传递。同一景在所有位置和两源使用相同绝对 RMS，设为该景 Decoder 入口有效区 RMS 的 3%。打乱对照在有效区内置换整像素的通道向量，因此保持各通道能量。报告输入/输出 RMS、输出增益、双源边缘传递差、响应方向余弦、伪影及逐景综合/分源保真。
+- P2 用固定种子从 train8000 先选 32 景，每景最多抽 512 个有效像素，闭式拟合带截距的 1×1 岭回归头。岭系数为训练协方差平均对角线的 0.001 倍。两个 Decoder 入口坐标系下的来源头从相同融合特征预测，保存系数、训练场景和采样量，val32 只用于评分。用光学结构、SAR 强散射、共有边缘和 SAR 纹理代理统计残差比例，并比较光学结构、SAR 强散射和 SAR 纹理残差在同期三处的等 RMS 读出。纹理代理用于排查噪声放大，其区域另记高通 RMS 变化。
+- P3 使用冻结 checkpoint 中的原始强度、梯度及辅助重建系数。原训练口径仍用 SAR > 0 判定有效区，强度与梯度误差依各源对最大目标的归属分配，平局各半。P0–P2 的区域诊断使用几何掩码。逐景验证光学加 SAR 恢复原目标，再测共享融合、光学投影、SAR 投影、Decoder 和重建头的梯度范数、余弦和来源范数比。只求梯度，不执行更新。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_lmdm_d3r_diagnostics.py" --device cuda
+```
+
+默认依次执行 P0–P3，可在 --device 前指定 P0、P1、P2 或 P3 单独运行。--smoke 仅做单景计算，P2 使用合成系数。正式 P2 会拟合并保存训练集预测头。各阶段写入 test_result/e2_frozen_lmdm_d3r_v1，报告按各机制对照的共同有限场景计算配对差和置信区间。LMDM、D³R 的可训练原型根据这批机制结果决定。
