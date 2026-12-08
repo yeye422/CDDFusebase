@@ -209,3 +209,15 @@ Baseline、Fixed075、Adaptive 和 ReverseAdaptive 各保存 800 张评分用的
 ```
 
 默认依次执行 P0–P3，可在 --device 前指定 P0、P1、P2 或 P3 单独运行。--smoke 仅做单景计算，P2 使用合成系数。正式 P2 会拟合并保存训练集预测头。各阶段写入 test_result/e2_frozen_lmdm_d3r_v1，报告按各机制对照的共同有限场景计算配对差和置信区间。LMDM、D³R 的可训练原型根据这批机制结果决定。
+
+## Post 低剂量、SAR 方向与梯度尺度复查
+
+- P1-B 使用固定 val32，在最后一个 Decoder Transformer 后比较光学 Detail 的 0.5%、1%、2%、3% 注入。剂量以每景 Decoder 入口有效区 RMS 为基准，来源方向与同剂量空间打乱逐档配对。3% 沿用已归档的原 P1 分数和剂量记录。
+- P2-B 冻结原来仅在训练集拟合的两个 Ridge 头。相同 val32 上，比较全域 SAR 残差的正负方向，沿用强散射区和纹理代理对照。所有注入均在 Post 使用入口有效区 RMS 的 3%。正负组在同一位置施加等幅反向的特征向量。检测 SAR 边缘响应有向余弦、边缘传递、纹理高通 RMS 及图像保真。区域对照复用原 P2，散斑区域仍是统计代理。
+- P3-B 在原固定 val200 重新计算两源原损失分项及其总和，在五个原有参数组分别报告梯度范数、余弦、负余弦占比和 95% CI。val200 包含旧 val32，因此这一步扩大覆盖范围。计算梯度只用于诊断，模型不更新。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_post_readout_followup.py" --device cuda
+```
+
+默认运行三个冻结复查；可在 --device 前指定 P1-B、P2-B 或 P3-B 分开运行。--smoke 仅检查单景，复现原剂量和原区域对照的归档分数。结果写入 test_result/e2_frozen_lmdm_d3r_v2，逐景分数及配对报告按各项共同有限场景统计。
