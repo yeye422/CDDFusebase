@@ -56,3 +56,7 @@
 # Preserve byte checksums for the Post and gradient-scale follow-up reports.
 /test_result/e2_frozen_lmdm_d3r_v2/**/*.csv -text
 /test_result/e2_frozen_lmdm_d3r_v2/**/*.json -text
+
+# Preserve byte checksums for the frozen RATSS probe reports.
+/test_result/e2_frozen_ratss_probe_v1/**/*.csv -text
+/test_result/e2_frozen_ratss_probe_v1/**/*.json -text

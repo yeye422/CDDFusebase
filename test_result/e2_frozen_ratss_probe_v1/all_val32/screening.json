@@ -1,0 +1,585 @@
+{
+  "panels": [
+    {
+      "mode": "calibration",
+      "area": 0.05,
+      "candidate": "LocalGain",
+      "matched_scene_ids": [
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "1378",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "1897",
+        "19006",
+        "19683",
+        "220",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "837",
+        "8372",
+        "8834",
+        "9344"
+      ],
+      "new_invalid_by_metric": {
+        "MS_SSIM": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        },
+        "MS_SSIM_O": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        },
+        "MS_SSIM_S": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        }
+      },
+      "checks": {
+        "CC": false,
+        "SCD": false,
+        "SSIM": false,
+        "MS_SSIM": false,
+        "MI": true,
+        "FMI": true,
+        "VIF": false,
+        "Nabf": false,
+        "Qabf": true,
+        "PSNR": false,
+        "MI_S": true,
+        "VIF_S": true,
+        "added_invalid_ms": true,
+        "optical_edge_over_shuffle": true,
+        "optical_edge_over_static": false
+      },
+      "passed": false
+    },
+    {
+      "mode": "substitution",
+      "area": 0.05,
+      "candidate": "CausalSub",
+      "matched_scene_ids": [
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "1378",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "1897",
+        "19006",
+        "19683",
+        "220",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "837",
+        "8372",
+        "8834",
+        "9344"
+      ],
+      "new_invalid_by_metric": {
+        "MS_SSIM": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        },
+        "MS_SSIM_O": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        },
+        "MS_SSIM_S": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        }
+      },
+      "checks": {
+        "CC": false,
+        "SCD": false,
+        "SSIM": false,
+        "MS_SSIM": false,
+        "MI": true,
+        "FMI": true,
+        "VIF": false,
+        "Nabf": false,
+        "Qabf": true,
+        "PSNR": false,
+        "MI_S": true,
+        "VIF_S": true,
+        "added_invalid_ms": true,
+        "optical_edge_over_shuffle": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "calibration",
+      "area": 0.1,
+      "candidate": "LocalGain",
+      "matched_scene_ids": [
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "1378",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "1897",
+        "19006",
+        "19683",
+        "220",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "837",
+        "8372",
+        "8834",
+        "9344"
+      ],
+      "new_invalid_by_metric": {
+        "MS_SSIM": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        },
+        "MS_SSIM_O": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        },
+        "MS_SSIM_S": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        }
+      },
+      "checks": {
+        "CC": false,
+        "SCD": false,
+        "SSIM": false,
+        "MS_SSIM": false,
+        "MI": true,
+        "FMI": true,
+        "VIF": false,
+        "Nabf": false,
+        "Qabf": true,
+        "PSNR": false,
+        "MI_S": true,
+        "VIF_S": true,
+        "added_invalid_ms": true,
+        "optical_edge_over_shuffle": true,
+        "optical_edge_over_static": false
+      },
+      "passed": false
+    },
+    {
+      "mode": "substitution",
+      "area": 0.1,
+      "candidate": "CausalSub",
+      "matched_scene_ids": [
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "1378",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "1897",
+        "19006",
+        "19683",
+        "220",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "837",
+        "8372",
+        "8834",
+        "9344"
+      ],
+      "new_invalid_by_metric": {
+        "MS_SSIM": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        },
+        "MS_SSIM_O": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        },
+        "MS_SSIM_S": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        }
+      },
+      "checks": {
+        "CC": false,
+        "SCD": false,
+        "SSIM": false,
+        "MS_SSIM": false,
+        "MI": true,
+        "FMI": true,
+        "VIF": false,
+        "Nabf": false,
+        "Qabf": true,
+        "PSNR": false,
+        "MI_S": false,
+        "VIF_S": true,
+        "added_invalid_ms": true,
+        "optical_edge_over_shuffle": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "calibration",
+      "area": 0.15,
+      "candidate": "LocalGain",
+      "matched_scene_ids": [
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "1378",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "1897",
+        "19006",
+        "19683",
+        "220",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "837",
+        "8372",
+        "8834",
+        "9344"
+      ],
+      "new_invalid_by_metric": {
+        "MS_SSIM": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        },
+        "MS_SSIM_O": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        },
+        "MS_SSIM_S": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        }
+      },
+      "checks": {
+        "CC": false,
+        "SCD": false,
+        "SSIM": false,
+        "MS_SSIM": false,
+        "MI": true,
+        "FMI": true,
+        "VIF": false,
+        "Nabf": false,
+        "Qabf": true,
+        "PSNR": false,
+        "MI_S": false,
+        "VIF_S": true,
+        "added_invalid_ms": true,
+        "optical_edge_over_shuffle": true,
+        "optical_edge_over_static": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "substitution",
+      "area": 0.15,
+      "candidate": "CausalSub",
+      "matched_scene_ids": [
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "1378",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "1897",
+        "19006",
+        "19683",
+        "220",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "837",
+        "8372",
+        "8834",
+        "9344"
+      ],
+      "new_invalid_by_metric": {
+        "MS_SSIM": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        },
+        "MS_SSIM_O": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        },
+        "MS_SSIM_S": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        }
+      },
+      "checks": {
+        "CC": false,
+        "SCD": false,
+        "SSIM": false,
+        "MS_SSIM": false,
+        "MI": true,
+        "FMI": true,
+        "VIF": false,
+        "Nabf": false,
+        "Qabf": true,
+        "PSNR": false,
+        "MI_S": false,
+        "VIF_S": false,
+        "added_invalid_ms": true,
+        "optical_edge_over_shuffle": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "calibration",
+      "area": 0.2,
+      "candidate": "LocalGain",
+      "matched_scene_ids": [
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "1378",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "1897",
+        "19006",
+        "19683",
+        "220",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "837",
+        "8372",
+        "8834",
+        "9344"
+      ],
+      "new_invalid_by_metric": {
+        "MS_SSIM": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        },
+        "MS_SSIM_O": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        },
+        "MS_SSIM_S": {
+          "StaticGain": 0,
+          "LocalGain": 0,
+          "ShuffledGain": 0
+        }
+      },
+      "checks": {
+        "CC": false,
+        "SCD": false,
+        "SSIM": false,
+        "MS_SSIM": false,
+        "MI": true,
+        "FMI": true,
+        "VIF": false,
+        "Nabf": false,
+        "Qabf": true,
+        "PSNR": false,
+        "MI_S": false,
+        "VIF_S": true,
+        "added_invalid_ms": true,
+        "optical_edge_over_shuffle": true,
+        "optical_edge_over_static": true
+      },
+      "passed": false
+    },
+    {
+      "mode": "substitution",
+      "area": 0.2,
+      "candidate": "CausalSub",
+      "matched_scene_ids": [
+        "10095",
+        "10754",
+        "11109",
+        "12018",
+        "12739",
+        "13418",
+        "1378",
+        "13894",
+        "14417",
+        "15710",
+        "16439",
+        "17684",
+        "1897",
+        "19006",
+        "19683",
+        "220",
+        "2690",
+        "3020",
+        "3617",
+        "4041",
+        "4628",
+        "4903",
+        "5226",
+        "5707",
+        "6339",
+        "7164",
+        "7430",
+        "8019",
+        "837",
+        "8372",
+        "8834",
+        "9344"
+      ],
+      "new_invalid_by_metric": {
+        "MS_SSIM": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        },
+        "MS_SSIM_O": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        },
+        "MS_SSIM_S": {
+          "CausalSub": 0,
+          "ShuffledSub": 0
+        }
+      },
+      "checks": {
+        "CC": false,
+        "SCD": false,
+        "SSIM": false,
+        "MS_SSIM": false,
+        "MI": true,
+        "FMI": true,
+        "VIF": false,
+        "Nabf": false,
+        "Qabf": true,
+        "PSNR": false,
+        "MI_S": false,
+        "VIF_S": false,
+        "added_invalid_ms": true,
+        "optical_edge_over_shuffle": true
+      },
+      "passed": false
+    }
+  ],
+  "evaluated_modes": [
+    "calibration",
+    "substitution"
+  ],
+  "guidance": "frozen configuration screen; input-only state proxies; no training authorization"
+}
