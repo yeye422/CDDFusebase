@@ -1,0 +1,6 @@
+﻿arm,scenes,joint_scenes
+Baseline,32,32
+B1_SAR_positive,32,32
+B2_SAR_negative,32,32
+B3_SAR_scatter,32,32
+B4_SAR_texture,32,32

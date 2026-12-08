@@ -52,3 +52,7 @@
 # Preserve original bytes of frozen LMDM, D3R and gradient diagnostics.
 /test_result/e2_frozen_lmdm_d3r_v1/**/*.csv -text
 /test_result/e2_frozen_lmdm_d3r_v1/**/*.json -text
+
+# Preserve byte checksums for the Post and gradient-scale follow-up reports.
+/test_result/e2_frozen_lmdm_d3r_v2/**/*.csv -text
+/test_result/e2_frozen_lmdm_d3r_v2/**/*.json -text
