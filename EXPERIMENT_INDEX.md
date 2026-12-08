@@ -1213,6 +1213,42 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-TRAIN`：`test_result/e2_gradient_coordination_v2/training/run_metadata.json`；checkpoint `test_result/e2_gradient_coordination_v2/training/checkpoint.pth`。
 
+## QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-FrozenE2 | FrozenE2 | validation_complete | val@0 | 200 | EN=7.3289, MI=4.6065, FMI=0.7237, PSNR=13.8349, Qabf=0.8257, Nabf=0.0166, AG=18.5029, SF=43.9897, SD=52.6415, CC=0.5523, SCD=1.2330, SSIM=0.5302, MS_SSIM=0.5817, VIF=0.4080 |
+| QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-Max | Max | validation_complete | val@0 | 200 | EN=7.3406, MI=4.6963, FMI=0.7283, PSNR=13.7300, Qabf=0.8261, Nabf=0.0358, AG=18.8707, SF=44.8387, SD=53.6132, CC=0.5503, SCD=1.2007, SSIM=0.5292, MS_SSIM=0.5789, VIF=0.4102 |
+| QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-V2 | V2 | validation_complete | val@0 | 200 | EN=7.3225, MI=4.7100, FMI=0.7090, PSNR=13.8315, Qabf=0.8246, Nabf=0.0149, AG=18.3585, SF=43.7106, SD=52.7246, CC=0.5521, SCD=1.2508, SSIM=0.5329, MS_SSIM=0.5819, VIF=0.4138 |
+| QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-V3 | V3 | validation_complete | val@0 | 200 | EN=7.3266, MI=4.6954, FMI=0.6920, PSNR=13.7698, Qabf=0.8251, Nabf=0.0288, AG=18.6577, SF=44.4015, SD=53.2328, CC=0.5487, SCD=1.1388, SSIM=0.5303, MS_SSIM=0.5792, VIF=0.4107 |
+
+来源：
+
+- `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-FrozenE2`：`test_result/e2_gradient_coordination_v3/val200/FrozenE2/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-Max`：`test_result/e2_gradient_coordination_v3/val200/Max/metrics.csv`；checkpoint `test_result/e2_gradient_ownership_v1/training/Max/checkpoint.pth`。
+- `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-V2`：`test_result/e2_gradient_coordination_v3/val200/V2/metrics.csv`；checkpoint `test_result/e2_gradient_coordination_v2/training/checkpoint.pth`。
+- `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-V3`：`test_result/e2_gradient_coordination_v3/val200/V3/metrics.csv`；checkpoint `test_result/e2_gradient_coordination_v3/training/checkpoint.pth`。
+
+## QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-TRAIN
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-TRAIN | V3 | training_complete | train@0 | 1024 | loss=2.1253, global_clipped_update_fraction=1.0000 |
+
+来源：
+
+- `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-TRAIN`：`test_result/e2_gradient_coordination_v3/training/run_metadata.json`；checkpoint `test_result/e2_gradient_coordination_v3/training/checkpoint.pth`。
+
+## QXS-E2-GRADIENT-COORDINATION-V3-AUDIT32-e58ebdaed22d
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-COORDINATION-V3-AUDIT32-e58ebdaed22d | V3 | diagnostic_fixed_subset | val@0 | 32 | shared_fusion=32.0000, decoder=32.0000 |
+
+来源：
+
+- `QXS-E2-GRADIENT-COORDINATION-V3-AUDIT32-e58ebdaed22d`：`test_result/e2_gradient_coordination_v3/audit32/decision.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+
 ## QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

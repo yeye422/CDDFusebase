@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "conflict_counts": {
+    "shared_fusion": 32,
+    "decoder": 32
+  }
+}

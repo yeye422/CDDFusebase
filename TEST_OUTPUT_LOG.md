@@ -768,6 +768,12 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_gradient_coordination_v2/val200/BoundedSAR` | `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-BoundedSAR`：BoundedSAR | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e |
 | `test_result/e2_gradient_coordination_v2/val200/Coordinated` | `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-Coordinated`：Coordinated | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e |
 | `test_result/e2_gradient_coordination_v2/training` | `QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-TRAIN`：Coordinated | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-COORDINATION-V2-cceb3e0d4d0e-TRAIN |
+| `test_result/e2_gradient_coordination_v3/audit32` | `QXS-E2-GRADIENT-COORDINATION-V3-AUDIT32-e58ebdaed22d`：V3 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-E2-GRADIENT-COORDINATION-V3-AUDIT32-e58ebdaed22d |
+| `test_result/e2_gradient_coordination_v3/val200/FrozenE2` | `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-FrozenE2`：FrozenE2 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba |
+| `test_result/e2_gradient_coordination_v3/val200/Max` | `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-Max`：Max | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba |
+| `test_result/e2_gradient_coordination_v3/val200/V2` | `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-V2`：V2 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba |
+| `test_result/e2_gradient_coordination_v3/val200/V3` | `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-V3`：V3 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba |
+| `test_result/e2_gradient_coordination_v3/training` | `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-TRAIN`：V3 | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-TRAIN |
 
 ## 当前 SPD 主线目录
 

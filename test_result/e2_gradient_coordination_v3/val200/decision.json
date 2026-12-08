@@ -1,0 +1,118 @@
+{
+  "passed": false,
+  "comparisons": {
+    "FrozenE2": {
+      "deltas": {
+        "CC": -0.0035816094325548742,
+        "SCD": -0.09425354155133471,
+        "SSIM": 0.00010307080260216179,
+        "MS_SSIM": -0.002505116100886153,
+        "PSNR": -0.06511237861019956,
+        "Nabf": 0.012228468519081406,
+        "FMI": -0.03170200480105729,
+        "VIF": 0.0027222497929450394,
+        "Qabf": -0.000632002694272445,
+        "MI": 0.08887989362666332
+      },
+      "common_counts": {
+        "CC": 200,
+        "SCD": 200,
+        "SSIM": 200,
+        "MS_SSIM": 144,
+        "PSNR": 200,
+        "Nabf": 200,
+        "FMI": 200,
+        "VIF": 200,
+        "Qabf": 200,
+        "MI": 200
+      },
+      "supported_gains": [
+        "MI",
+        "Nabf",
+        "VIF"
+      ],
+      "information_deteriorations": [
+        "Qabf",
+        "FMI"
+      ],
+      "structure_gate": false,
+      "passed": false
+    },
+    "Max": {
+      "deltas": {
+        "CC": -0.001604717066062787,
+        "SCD": -0.061987418161375214,
+        "SSIM": 0.001141573845943324,
+        "MS_SSIM": 0.000260704264419981,
+        "PSNR": 0.03978794989644339,
+        "Nabf": -0.007004705218054372,
+        "FMI": -0.03626913465865805,
+        "VIF": 0.0004874493494645693,
+        "Qabf": -0.0010002620526042628,
+        "MI": -0.0009516113910451996
+      },
+      "common_counts": {
+        "CC": 200,
+        "SCD": 200,
+        "SSIM": 200,
+        "MS_SSIM": 144,
+        "PSNR": 200,
+        "Nabf": 200,
+        "FMI": 200,
+        "VIF": 200,
+        "Qabf": 200,
+        "MI": 200
+      },
+      "supported_gains": [
+        "PSNR",
+        "SSIM"
+      ],
+      "information_deteriorations": [
+        "Qabf",
+        "FMI"
+      ],
+      "structure_gate": false,
+      "passed": false
+    },
+    "V2": {
+      "deltas": {
+        "CC": -0.0034046590054926953,
+        "SCD": -0.11203775166426824,
+        "SSIM": -0.0025284004495899205,
+        "MS_SSIM": -0.002735175542388332,
+        "PSNR": -0.0616287166637354,
+        "Nabf": 0.013931095205324102,
+        "FMI": -0.017023877706014448,
+        "VIF": -0.0030845414709786616,
+        "Qabf": 0.0005003593571500842,
+        "MI": -0.014564459467048119
+      },
+      "common_counts": {
+        "CC": 200,
+        "SCD": 200,
+        "SSIM": 200,
+        "MS_SSIM": 144,
+        "PSNR": 200,
+        "Nabf": 200,
+        "FMI": 200,
+        "VIF": 200,
+        "Qabf": 200,
+        "MI": 200
+      },
+      "supported_gains": [
+        "Nabf",
+        "Qabf"
+      ],
+      "information_deteriorations": [
+        "FMI",
+        "VIF"
+      ],
+      "structure_gate": false,
+      "passed": false
+    }
+  },
+  "v2_supported_recovery": {
+    "Qabf": true,
+    "FMI": false
+  }
+}
