@@ -2085,6 +2085,40 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `E2-MATCHED-NO-PAC-V1-SEED42-TRAIN8000`：`models/e2_matched_no_pac_v1/seed42/history.csv`；checkpoint `models/e2_matched_no_pac_v1/seed42/epoch_012.pth`。
 
+## QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-FrozenE2 | FrozenE2 | validation_complete | val@0 | 200 | EN=7.3289, MI=4.6065, FMI=0.7237, PSNR=13.8349, Qabf=0.8257, Nabf=0.0166, AG=18.5029, SF=43.9897, SD=52.6415, CC=0.5523, SCD=1.2330, SSIM=0.5302, MS_SSIM=0.5805, VIF=0.4080 |
+| QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-Max | Max | validation_complete | val@0 | 200 | EN=7.3406, MI=4.6963, FMI=0.7283, PSNR=13.7300, Qabf=0.8261, Nabf=0.0358, AG=18.8707, SF=44.8387, SD=53.6132, CC=0.5503, SCD=1.2007, SSIM=0.5292, MS_SSIM=0.5778, VIF=0.4102 |
+| QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-Max-SARCap | Max-SARCap | validation_complete | val@0 | 200 | EN=7.3387, MI=4.5805, FMI=0.7095, PSNR=13.8058, Qabf=0.8257, Nabf=0.0343, AG=18.8838, SF=44.7565, SD=53.2690, CC=0.5522, SCD=1.2167, SSIM=0.5263, MS_SSIM=0.5795, VIF=0.4059 |
+
+来源：
+
+- `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-FrozenE2`：`test_result/e2_max_sar_norm_cap_v1/val200/FrozenE2/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-Max`：`test_result/e2_max_sar_norm_cap_v1/val200/Max/metrics.csv`；checkpoint `test_result/e2_gradient_ownership_v1/training/Max/checkpoint.pth`。
+- `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-Max-SARCap`：`test_result/e2_max_sar_norm_cap_v1/val200/Max-SARCap/metrics.csv`；checkpoint `test_result/e2_max_sar_norm_cap_v1/training/checkpoint.pth`。
+
+## QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-TRAIN
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-TRAIN | Max-SARCap | training_complete | train@0 | 1024 | loss=0.8098, global_clipped_update_fraction=1.0000, shared_fusion_cap_fraction=0.0078, decoder_cap_fraction=0.0078 |
+
+来源：
+
+- `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-TRAIN`：`test_result/e2_max_sar_norm_cap_v1/training/run_metadata.json`；checkpoint `test_result/e2_max_sar_norm_cap_v1/training/checkpoint.pth`。
+
+## QXS-E2-MAX-SAR-NORM-CAP-V1-CALIBRATION-e479cd01f3de
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-MAX-SAR-NORM-CAP-V1-CALIBRATION-e479cd01f3de | Max-SARCap | diagnostic_fixed_subset | train@0 | 32 | shared_fusion=19.4199, decoder=13.7825 |
+
+来源：
+
+- `QXS-E2-MAX-SAR-NORM-CAP-V1-CALIBRATION-e479cd01f3de`：`test_result/e2_max_sar_norm_cap_v1/calibration/thresholds.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+
 ## QXS-E2-MCRL-V1-SEED42-EPOCH_002-VAL200
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |

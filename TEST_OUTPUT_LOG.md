@@ -774,6 +774,11 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_gradient_coordination_v3/val200/V2` | `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-V2`：V2 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba |
 | `test_result/e2_gradient_coordination_v3/val200/V3` | `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-V3`：V3 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba |
 | `test_result/e2_gradient_coordination_v3/training` | `QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-TRAIN`：V3 | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-COORDINATION-V3-66cfe295adba-TRAIN |
+| `test_result/e2_max_sar_norm_cap_v1/calibration` | `QXS-E2-MAX-SAR-NORM-CAP-V1-CALIBRATION-e479cd01f3de`：Max-SARCap | diagnostic_fixed_subset | QXS-SAROPT / train@0 | 32 | QXS-E2-MAX-SAR-NORM-CAP-V1-CALIBRATION-e479cd01f3de |
+| `test_result/e2_max_sar_norm_cap_v1/val200/FrozenE2` | `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-FrozenE2`：FrozenE2 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f |
+| `test_result/e2_max_sar_norm_cap_v1/val200/Max` | `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-Max`：Max | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f |
+| `test_result/e2_max_sar_norm_cap_v1/val200/Max-SARCap` | `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-Max-SARCap`：Max-SARCap | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f |
+| `test_result/e2_max_sar_norm_cap_v1/training` | `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-TRAIN`：Max-SARCap | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-TRAIN |
 
 ## 当前 SPD 主线目录
 
