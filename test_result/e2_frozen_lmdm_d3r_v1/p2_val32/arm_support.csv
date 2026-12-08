@@ -1,0 +1,11 @@
+﻿arm,scenes
+Baseline,32
+Mid-O_structure-source,32
+Mid-S_scatter-source,32
+Mid-S_texture_control-source,32
+Post-O_structure-source,32
+Post-S_scatter-source,32
+Post-S_texture_control-source,32
+Pre-O_structure-source,32
+Pre-S_scatter-source,32
+Pre-S_texture_control-source,32
