@@ -1187,6 +1187,52 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `E2-GENERAL-LOSS-V1-S-SEED42-TRAIN8000`：`models/e2_general_loss_v1/s_seed42/history.csv`；checkpoint `models/e2_general_loss_v1/s_seed42/epoch_016.pth`。
 
+## QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-FrozenE2 | FrozenE2 | validation_complete | val@0 | 200 | EN=7.3289, MI=4.6065, FMI=0.7237, PSNR=13.8349, Qabf=0.8257, Nabf=0.0166, AG=18.5029, SF=43.9897, SD=52.6415, CC=0.5523, SCD=1.2330, SSIM=0.5302, MS_SSIM=0.5814, VIF=0.4080 |
+| QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-Max | Max | validation_complete | val@0 | 200 | EN=7.3406, MI=4.6963, FMI=0.7283, PSNR=13.7300, Qabf=0.8261, Nabf=0.0358, AG=18.8707, SF=44.8387, SD=53.6132, CC=0.5503, SCD=1.2007, SSIM=0.5292, MS_SSIM=0.5785, VIF=0.4102 |
+| QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-Balanced | Balanced | validation_complete | val@0 | 200 | EN=7.0530, MI=4.2189, FMI=0.3207, PSNR=13.6348, Qabf=0.5788, Nabf=0.0065, AG=11.5558, SF=30.5544, SD=41.9946, CC=0.5964, SCD=1.3124, SSIM=0.5237, MS_SSIM=0.5918, VIF=0.3167 |
+| QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-BoundedSAR | BoundedSAR | validation_complete | val@0 | 200 | EN=7.3301, MI=4.7012, FMI=0.6949, PSNR=13.7865, Qabf=0.8261, Nabf=0.0176, AG=18.4823, SF=43.9465, SD=52.7900, CC=0.5515, SCD=1.2231, SSIM=0.5307, MS_SSIM=0.5808, VIF=0.4126 |
+
+来源：
+
+- `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-FrozenE2`：`test_result/e2_gradient_ownership_v1/val200/FrozenE2/metrics.csv`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-Max`：`test_result/e2_gradient_ownership_v1/val200/Max/metrics.csv`；checkpoint `test_result/e2_gradient_ownership_v1/training/Max/checkpoint.pth`。
+- `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-Balanced`：`test_result/e2_gradient_ownership_v1/val200/Balanced/metrics.csv`；checkpoint `test_result/e2_gradient_ownership_v1/training/Balanced/checkpoint.pth`。
+- `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-BoundedSAR`：`test_result/e2_gradient_ownership_v1/val200/BoundedSAR/metrics.csv`；checkpoint `test_result/e2_gradient_ownership_v1/training/BoundedSAR/checkpoint.pth`。
+
+## QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Balanced
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Balanced | Balanced | training_complete | train@0 | 1024 | loss=3.7182, intensity=0.0286, gradient=0.3688, reconstruction=0.0165, sar_gradient_ownership=0.5000 |
+
+来源：
+
+- `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Balanced`：`test_result/e2_gradient_ownership_v1/training/Balanced/run_metadata.json`；checkpoint `test_result/e2_gradient_ownership_v1/training/Balanced/checkpoint.pth`。
+
+## QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-BoundedSAR
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-BoundedSAR | BoundedSAR | training_complete | train@0 | 1024 | loss=2.1153, intensity=0.0881, gradient=0.2026, reconstruction=0.0118, sar_gradient_ownership=0.5604 |
+
+来源：
+
+- `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-BoundedSAR`：`test_result/e2_gradient_ownership_v1/training/BoundedSAR/run_metadata.json`；checkpoint `test_result/e2_gradient_ownership_v1/training/BoundedSAR/checkpoint.pth`。
+
+## QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Max
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Max | Max | training_complete | train@0 | 1024 | loss=0.8053, intensity=0.0983, gradient=0.0706, reconstruction=0.0117, sar_gradient_ownership=0.7471 |
+
+来源：
+
+- `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Max`：`test_result/e2_gradient_ownership_v1/training/Max/run_metadata.json`；checkpoint `test_result/e2_gradient_ownership_v1/training/Max/checkpoint.pth`。
+
 ## QXS-E2-GRADIENT-TOLERANCE-3167A6B1A78A-rms_0.005-G0_vs_G1
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

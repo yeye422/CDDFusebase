@@ -756,6 +756,13 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/Adaptive` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-Adaptive`：Adaptive | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
 | `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/ReverseAdaptive` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-ReverseAdaptive`：ReverseAdaptive | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
 | `test_result/e2_cp_prs_v12/stage0_val32` | `QXS-OPTICAL-BASE-E2-CP-PRS-V12-stage0_val32-1a309d0e54e2`：CP-PRS V1.2 PRESS | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-OPTICAL-BASE-E2-CP-PRS-V12-stage0_val32-1a309d0e54e2 |
+| `test_result/e2_gradient_ownership_v1/val200/FrozenE2` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-FrozenE2`：FrozenE2 | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b |
+| `test_result/e2_gradient_ownership_v1/val200/Max` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-Max`：Max | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b |
+| `test_result/e2_gradient_ownership_v1/training/Max` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Max`：Max | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Max |
+| `test_result/e2_gradient_ownership_v1/val200/Balanced` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-Balanced`：Balanced | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b |
+| `test_result/e2_gradient_ownership_v1/training/Balanced` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Balanced`：Balanced | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-Balanced |
+| `test_result/e2_gradient_ownership_v1/val200/BoundedSAR` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-BoundedSAR`：BoundedSAR | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b |
+| `test_result/e2_gradient_ownership_v1/training/BoundedSAR` | `QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-BoundedSAR`：BoundedSAR | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-GRADIENT-OWNERSHIP-PILOT-V1-bded37edaa2b-TRAIN-BoundedSAR |
 
 ## 当前 SPD 主线目录
 

@@ -1,0 +1,135 @@
+{
+  "Balanced": {
+    "passed": false,
+    "comparisons": {
+      "Max": {
+        "passed": false,
+        "structure_deltas": {
+          "CC": 0.046089234912466415,
+          "SCD": 0.11169899586493454,
+          "SSIM": -0.005476529628807205,
+          "MS_SSIM": 0.013318089036448225,
+          "PSNR": -0.09526291138227211
+        },
+        "confirmed_gains": [
+          "CC",
+          "SCD",
+          "MS_SSIM"
+        ],
+        "guard_deteriorations": [
+          "FMI",
+          "VIF",
+          "Qabf",
+          "MI"
+        ],
+        "common_counts": {
+          "CC": 200,
+          "SCD": 200,
+          "SSIM": 200,
+          "MS_SSIM": 140,
+          "PSNR": 200,
+          "Nabf": 200,
+          "FMI": 200,
+          "VIF": 200,
+          "Qabf": 200,
+          "MI": 200
+        }
+      },
+      "FrozenE2": {
+        "passed": false,
+        "structure_deltas": {
+          "CC": 0.044112342545974334,
+          "SCD": 0.07943287247497505,
+          "SSIM": -0.006515032672148368,
+          "MS_SSIM": 0.010358853113845396,
+          "PSNR": -0.20016323988891507
+        },
+        "confirmed_gains": [
+          "CC",
+          "SCD",
+          "MS_SSIM"
+        ],
+        "guard_deteriorations": [
+          "FMI",
+          "VIF",
+          "Qabf",
+          "MI"
+        ],
+        "common_counts": {
+          "CC": 200,
+          "SCD": 200,
+          "SSIM": 200,
+          "MS_SSIM": 140,
+          "PSNR": 200,
+          "Nabf": 200,
+          "FMI": 200,
+          "VIF": 200,
+          "Qabf": 200,
+          "MI": 200
+        }
+      }
+    }
+  },
+  "BoundedSAR": {
+    "passed": false,
+    "comparisons": {
+      "Max": {
+        "passed": false,
+        "structure_deltas": {
+          "CC": 0.0011874284737293996,
+          "SCD": 0.022393047815916257,
+          "SSIM": 0.0015354550851860219,
+          "MS_SSIM": 0.00233599348349392,
+          "PSNR": 0.056444062304587865
+        },
+        "confirmed_gains": [
+          "SCD",
+          "SSIM",
+          "MS_SSIM",
+          "PSNR"
+        ],
+        "guard_deteriorations": [
+          "FMI"
+        ],
+        "common_counts": {
+          "CC": 200,
+          "SCD": 200,
+          "SSIM": 200,
+          "MS_SSIM": 140,
+          "PSNR": 200,
+          "Nabf": 200,
+          "FMI": 200,
+          "VIF": 200,
+          "Qabf": 200,
+          "MI": 200
+        }
+      },
+      "FrozenE2": {
+        "passed": false,
+        "structure_deltas": {
+          "CC": -0.0007894638927626877,
+          "SCD": -0.009873075574043232,
+          "SSIM": 0.0004969520418448598,
+          "MS_SSIM": -0.0006232424391089072,
+          "PSNR": -0.04845626620205508
+        },
+        "confirmed_gains": [],
+        "guard_deteriorations": [
+          "FMI"
+        ],
+        "common_counts": {
+          "CC": 200,
+          "SCD": 200,
+          "SSIM": 200,
+          "MS_SSIM": 140,
+          "PSNR": 200,
+          "Nabf": 200,
+          "FMI": 200,
+          "VIF": 200,
+          "Qabf": 200,
+          "MI": 200
+        }
+      }
+    }
+  }
+}

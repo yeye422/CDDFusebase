@@ -1,0 +1,16 @@
+﻿arm,group,count,median_sar_to_optical_norm
+Max,shared_fusion,16,19.548684688617342
+Max,optical_readout,16,3.171063990579383
+Max,sar_readout,16,17.656931347911637
+Max,decoder,16,11.931066878437523
+Max,reconstruction_head,16,9.946267726645871
+Balanced,shared_fusion,16,0.8869722296654992
+Balanced,optical_readout,16,0.8031937594604688
+Balanced,sar_readout,16,0.7916689146571194
+Balanced,decoder,16,0.876551800837462
+Balanced,reconstruction_head,16,1.4518743314877156
+BoundedSAR,shared_fusion,16,2.3975417990453836
+BoundedSAR,optical_readout,16,2.06034138872662
+BoundedSAR,sar_readout,16,2.5718935541713224
+BoundedSAR,decoder,16,2.5229452676239656
+BoundedSAR,reconstruction_head,16,3.934664008304503
