@@ -221,3 +221,19 @@ Baseline、Fixed075、Adaptive 和 ReverseAdaptive 各保存 800 张评分用的
 ```
 
 默认运行三个冻结复查；可在 --device 前指定 P1-B、P2-B 或 P3-B 分开运行。--smoke 仅检查单景，复现原剂量和原区域对照的归档分数。结果写入 test_result/e2_frozen_lmdm_d3r_v2，逐景分数及配对报告按各项共同有限场景统计。
+
+## RATSS 的冻结前置验证
+
+锁定 Optical Base E2 Epoch 16 和现有评分协议。默认复用固定 val32 的原始逐景分数，也可在得到初步方向后指定 --cohort val200。两项对照独立运行。
+
+- 读出校准在最后一个 Decoder Transformer 后比较静态通道增益、局部结构条件增益和同面积打乱。通道增益由冻结入口投影的 Base/Detail 滤波器范数比给出，作为末端通道增益的固定代理。局部条件只改变相同增益的作用区域。
+- CSSF 冻结探针在 Decoder 入口只替换 Detail 投影中沿光学私有方向的分量。这个方向与当前像素的 SAR Detail 投影正交。Base、共有结构、SAR 强散射和独有结构候选、几何无效区及方向冲突代理区沿用原融合激活。输出仍经过原 Decoder。另记录保护区在输出图上的 RMS 变化，以检查 Decoder 的空间传播。
+- 两项对照都用输入端统计产生空间条件。光学候选结合梯度强度和双源投影的条件响应；冲突区使用强边缘方向不一致的代理，未建立真实位移场。面积上限依次为 5%、10%、15%、20%。打乱组在相同安全域内使用与实际光学处理相同的像素数。
+- 每个区域剂量面板的各干预按实际成图 RMS 配平，同时将特征 RMS 限制在对应 Decoder 状态有效区 RMS 的 0.5%。不可配平的场景单独记录。评分保留全量逐景指标、每项共同有限场景数及配对 95% CI。
+- 初筛沿用历史冻结探针的保真容差，包括 MI 和 FMI 相对降幅上限 2% 和 1.5%、Qabf 下限 −0.005、SAR 侧 MI 和 VIF 容差 −0.05 和 −0.01。校准局部条件分别与静态和打乱对照比较光学边缘传递。报告也列出结构收益、VIF、Nabf、PSNR 与 MS-SSIM 覆盖的判断。
+
+```cmd
+"D:\anaconda\envs\lightglue_env\python.exe" "D:\#imageInfusion\CDDFuse\run_e2_frozen_ratss_probe.py" --device cuda
+```
+
+默认同时运行两项冻结验证。可单独指定 calibration 或 substitution；--smoke 只检查一个场景。结果写入 test_result/e2_frozen_ratss_probe_v1。优先查看 paired_comparison.csv、screening.json、state_and_area_coverage.csv 和 intervention_dose.csv。
