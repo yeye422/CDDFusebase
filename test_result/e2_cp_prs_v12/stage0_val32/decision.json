@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "selected_method": null,
+  "eligible_by_method": {
+    "R3_ridge": false,
+    "R4_ridge": false
+  },
+  "g4_loo_advantage": false
+}

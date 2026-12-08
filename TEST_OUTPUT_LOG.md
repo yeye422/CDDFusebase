@@ -755,6 +755,7 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/Fixed075` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-Fixed075`：Fixed075 | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
 | `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/Adaptive` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-Adaptive`：Adaptive | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
 | `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/ReverseAdaptive` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-ReverseAdaptive`：ReverseAdaptive | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
+| `test_result/e2_cp_prs_v12/stage0_val32` | `QXS-OPTICAL-BASE-E2-CP-PRS-V12-stage0_val32-1a309d0e54e2`：CP-PRS V1.2 PRESS | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 32 | QXS-OPTICAL-BASE-E2-CP-PRS-V12-stage0_val32-1a309d0e54e2 |
 
 ## 当前 SPD 主线目录
 
