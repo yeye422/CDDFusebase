@@ -1,6 +1,6 @@
 # 测试输出目录记录
 
-更新时间：2026-12-07  
+更新时间：2026-12-08  
 来源：`EXPERIMENT_REGISTRY.json`（自动生成，请勿手工修改表格）
 
 ## 维护规则
@@ -751,6 +751,10 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_frozen_mechanisms_v3/readout_val800/Baseline` | `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Baseline`：Baseline | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800 |
 | `test_result/e2_frozen_mechanisms_v3/readout_val800/Fixed075` | `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Fixed075`：Fixed075 | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800 |
 | `test_result/e2_frozen_mechanisms_v3/readout_val800/Adaptive` | `QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800-Adaptive`：Adaptive | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800 |
+| `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/Baseline` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-Baseline`：Baseline | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
+| `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/Fixed075` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-Fixed075`：Fixed075 | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
+| `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/Adaptive` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-Adaptive`：Adaptive | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
+| `test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/ReverseAdaptive` | `QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800-ReverseAdaptive`：ReverseAdaptive | validation_complete | QXS-SAROPT / val@0 | 800 | QXS-OPTICAL-BASE-E2-B1-GDFN-REVERSE-REPLAY-V1-VAL800 |
 
 ## 当前 SPD 主线目录
 

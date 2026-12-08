@@ -1,0 +1,70 @@
+{
+  "Baseline": {
+    "MS_SSIM": {
+      "reference_count": 615,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 642,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 773,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "Fixed075": {
+    "MS_SSIM": {
+      "reference_count": 615,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 642,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 773,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "Adaptive": {
+    "MS_SSIM": {
+      "reference_count": 615,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 642,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 773,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  },
+  "ReverseAdaptive": {
+    "MS_SSIM": {
+      "reference_count": 615,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_O": {
+      "reference_count": 642,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    },
+    "MS_SSIM_S": {
+      "reference_count": 773,
+      "newly_invalid_count": 0,
+      "newly_invalid_scene_ids": []
+    }
+  }
+}

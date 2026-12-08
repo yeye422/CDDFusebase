@@ -1,0 +1,7 @@
+{
+  "scenes": 800,
+  "reverse_075": 303,
+  "reverse_1": 497,
+  "selection_basis": "frozen_val32_optical_gate_mean",
+  "evaluation_scope": "formal_replay_on_already_inspected_val800"
+}

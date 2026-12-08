@@ -44,3 +44,7 @@
 # Preserve original bytes in the conditional readout and R3 confidence reports.
 /test_result/e2_frozen_mechanisms_v3/**/*.csv -text
 /test_result/e2_frozen_mechanisms_v3/**/*.json -text
+
+# Preserve byte checksums for the reverse E2 readout replay.
+/test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/**/*.csv -text
+/test_result/e2_frozen_mechanisms_v4/reverse_readout_val800/**/*.json -text
