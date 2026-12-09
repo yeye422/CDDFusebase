@@ -54,8 +54,12 @@ def training_args(arm):
         return train_OS.parse_args()
 
 
+def final_checkpoint(arm):
+    return MODEL_ROOT / arm / f"epoch_{TRAIN['epochs']:03d}.pth"
+
+
 def checkpoint_info(arm):
-    path = MODEL_ROOT / arm / f"epoch_{TRAIN['epochs']:03d}.pth"
+    path = final_checkpoint(arm)
     config_path = path.parent / "config.json"
     if not path.is_file():
         raise FileNotFoundError(f"Missing matched {arm} checkpoint: {path}")
@@ -84,7 +88,7 @@ def checkpoint_info(arm):
 
 
 def train(arm):
-    path = MODEL_ROOT / arm / f"epoch_{TRAIN['epochs']:03d}.pth"
+    path = final_checkpoint(arm)
     if not path.is_file():
         with patch.object(sys, "argv", argv(arm)):
             train_OS.main()
@@ -129,6 +133,19 @@ def validation_entries(record):
 
 
 def validate(pairs, device):
+    missing = [arm for arm in VARIANTS if not final_checkpoint(arm).is_file()]
+    if missing:
+        lines = ["配对评测需要两个组的第 16 轮权重。"]
+        for arm in VARIANTS:
+            status = "已就绪" if arm not in missing else "缺少"
+            lines.append(f"  {status} {arm}  {final_checkpoint(arm)}")
+        for arm in missing:
+            path = final_checkpoint(arm)
+            if path.parent.is_dir() and any(path.parent.iterdir()):
+                lines.append(f"{arm} 已有训练产物。请先确认训练是否仍在运行，或处理该组的中断后再评测。")
+            else:
+                lines.append(f'"{sys.executable}" {Path(__file__).name} train --arm {arm} --device cuda')
+        raise SystemExit("\n".join(lines))
     checkpoints = {arm: checkpoint_info(arm) for arm in VARIANTS}
     ids = [pair[0].stem for pair in pairs]
     protocol = dict(checkpoints=checkpoints, split_manifest=MANIFEST.as_posix(), split_manifest_sha256=sha256_file(MANIFEST),
