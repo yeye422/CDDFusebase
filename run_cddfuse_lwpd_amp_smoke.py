@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import torch
 
+from cddfuse_lwpd_amp import FP32Losses, fp32_cc
 from e2_frozen_mechanism_inputs import cached_report, publish
 from run_cddfuse_lwpd_full import ACCUMULATION, FullImageDataset, IMAGE_SIZE, training_args
 from run_dcfd_frozen import device_identity
@@ -20,30 +21,10 @@ import train_OS
 from utils.dataset_os import manifest_pairs
 
 
-OUTPUT = Path("test_result/cddfuse_lwpd_replacement_train8000_fullimage_v1/amp_smoke_v1")
+OUTPUT = Path("test_result/cddfuse_lwpd_replacement_train8000_fullimage_v1/amp_smoke_v2")
 SOURCES = (Path(__file__).name, "run_cddfuse_lwpd_full.py", "train_OS.py", "cddfuse_lwpd_encoder.py",
-           "net.py", "lwpd.py", "utils/loss.py", "utils/dataset_os.py", "utils/legacy_dssim.py")
+           "cddfuse_lwpd_amp.py", "net.py", "lwpd.py", "utils/loss.py", "utils/dataset_os.py", "utils/legacy_dssim.py")
 INITIAL_SCALE = 1024.
-original_cc = train_OS.cc
-
-
-def fp32_cc(optical, sar):
-    with torch.autocast("cuda", enabled=False):
-        return original_cc(optical.float(), sar.float())
-
-
-class FP32Losses(train_OS.OpticalSARLosses):
-    def reconstruction(self, source, reconstructed, mask=None):
-        with torch.autocast("cuda", enabled=False):
-            return super().reconstruction(source.float(), reconstructed.float(), mask)
-
-    def optical_gradient(self, optical, reconstructed):
-        with torch.autocast("cuda", enabled=False):
-            return super().optical_gradient(optical.float(), reconstructed.float())
-
-    def fusion_old(self, optical, sar, generated, sar_valid, stage2_gradient_weight):
-        with torch.autocast("cuda", enabled=False):
-            return super().fusion_old(optical.float(), sar.float(), generated.float(), sar_valid, stage2_gradient_weight)
 
 
 def measure(images, device, phase, amp):
