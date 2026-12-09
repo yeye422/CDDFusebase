@@ -19,7 +19,8 @@ from net import (
     Restormer_Decoder,
     Restormer_Encoder,
 )
-from train_OS import build_models, load_model_weights
+from cddfuse_lwpd_encoder import LWPD_REPLACEMENT_VARIANT
+from train_OS import build_models, encode_source_pair, load_model_weights
 from direct_fusion import DirectFusionCDDFuse
 from e2_local_correction import LocalCorrectionE2
 from e2_local_correction_v2 import LocalCorrectionV2
@@ -80,6 +81,7 @@ def parse_args():
         choices=(
             "auto",
             "original",
+            LWPD_REPLACEMENT_VARIANT,
             "demand_only",
             "residual_only",
             "frequency_matched_baseline",
@@ -224,6 +226,7 @@ def resolve_variant(checkpoint, requested):
         *DIRECT_MODEL_TYPES,
         *PAC_MODEL_TYPES,
     ) or checkpoint_variant in (
+        LWPD_REPLACEMENT_VARIANT,
         "frequency_matched_baseline",
         "frequency_minimax_baseline",
         "base_optical_detail",
@@ -273,6 +276,7 @@ def load_variant_models(checkpoint_path: Path, device: str, requested="auto"):
     build_variant = (
         variant
         if variant in (
+            LWPD_REPLACEMENT_VARIANT,
             "demand_only",
             "residual_only",
             "frequency_matched_baseline",
@@ -341,16 +345,9 @@ def forward_variant(
         return fused, details["stats"]
     if variant in (*DirectFusionCDDFuse.VARIANTS, *DIRECT_MODEL_TYPES):
         return models["direct"](optical_tensor, sar_tensor), {}
-    if variant == "e1_dual_stem":
-        optical_base, optical_detail, _ = models["encoder"](
-            optical_tensor, "optical"
-        )
-        sar_base, sar_detail, _ = models["encoder"](
-            sar_tensor, "sar"
-        )
-    else:
-        optical_base, optical_detail, _ = models["encoder"](optical_tensor)
-        sar_base, sar_detail, _ = models["encoder"](sar_tensor)
+    optical_base, optical_detail, sar_base, sar_detail = encode_source_pair(
+        models["encoder"], optical_tensor, sar_tensor
+    )
     diagnostics = {}
     if variant == "c1_base_adapter":
         sar_base, diagnostics = models["c1_adapter"](optical_base, sar_base)

@@ -17,6 +17,7 @@ import torch.nn.functional as F
 from torch.cuda.amp import GradScaler, autocast
 from torch.utils.data import DataLoader
 
+from cddfuse_lwpd_encoder import LWPD_REPLACEMENT_VARIANT, LWPDReplacementEncoder
 from net import (
     BaseFeatureExtraction,
     DetailFeatureExtraction,
@@ -113,6 +114,7 @@ def parse_args():
         "--variant",
         choices=(
             "old_baseline",
+            LWPD_REPLACEMENT_VARIANT,
             "loss_matched_baseline",
             "loss_matched_baseline_v2",
             "loss_matched_baseline_v3",
@@ -135,6 +137,7 @@ def parse_args():
         default="old_baseline",
         help=(
             "old_baseline keeps the original max-intensity/max-gradient loss; "
+            "old_baseline_lwpd_e2 replaces only the encoder decomposition; "
             "loss_matched_baseline preserves the failed B1-v1 for reproducibility; "
             "loss_matched_baseline_v2 preserves the first anti-collapse pilot; "
             "loss_matched_baseline_v3 uses constrained Optical fidelity and "
@@ -510,7 +513,24 @@ def build_models(device, variant="old_baseline"):
         models["c1_adapter"] = ModalityDifferenceAdapter().to(device)
     else:
         models["detail_fuse"] = DetailFeatureExtraction(num_layers=1).to(device)
+    if variant == LWPD_REPLACEMENT_VARIANT:
+        # Build the shared modules and both original fusion heads in the same
+        # RNG order as old_baseline, then discard the original decomposition.
+        with torch.random.fork_rng(devices=[]):
+            models["encoder"] = LWPDReplacementEncoder(models["encoder"]).to(device)
     return models
+
+
+def encode_source_pair(encoder, optical, sar):
+    if isinstance(encoder, LWPDReplacementEncoder):
+        return encoder(optical, sar)
+    if isinstance(encoder, E1DualStemEncoder):
+        optical_base, optical_detail, _ = encoder(optical, "optical")
+        sar_base, sar_detail, _ = encoder(sar, "sar")
+    else:
+        optical_base, optical_detail, _ = encoder(optical)
+        sar_base, sar_detail, _ = encoder(sar)
+    return optical_base, optical_detail, sar_base, sar_detail
 
 
 def load_model_weights(models, checkpoint):
@@ -670,7 +690,12 @@ def srr_reliability_anchor_loss(
 class OpticalSARLosses(nn.Module):
     def __init__(self):
         super().__init__()
-        self.ssim = kornia.losses.SSIM(11, reduction="none")
+        legacy_ssim = getattr(kornia.losses, "SSIM", None)
+        if legacy_ssim is not None:
+            self.ssim = legacy_ssim(11, reduction="none")
+        else:
+            from utils.legacy_dssim import LegacyDSSIM
+            self.ssim = LegacyDSSIM(11)
         self.spatial_gradient = kornia.filters.SpatialGradient()
         self.sobel = Sobelxy()
 
@@ -1326,12 +1351,7 @@ def forward_loss(models, losses, optical, sar, mask, phase, args):
     detail_router = models.get("detail_router")
     detail_modulator = models.get("detail_modulator")
 
-    if args.variant == "e1_dual_stem":
-        optical_base, optical_detail, optical_hidden = encoder(optical, "optical")
-        sar_base, sar_detail, sar_hidden = encoder(sar, "sar")
-    else:
-        optical_base, optical_detail, _ = encoder(optical)
-        sar_base, sar_detail, _ = encoder(sar)
+    optical_base, optical_detail, sar_base, sar_detail = encode_source_pair(encoder, optical, sar)
     base_correlation = cc(optical_base, sar_base)
     detail_correlation = cc(optical_detail, sar_detail)
     decomposition = detail_correlation.square() / (1.01 + base_correlation)
