@@ -133657,6 +133657,255 @@
         "optical_HF_retention": 0.5516432038923926,
         "sar_HF_retention": 0.8638688471123556
       }
+    },
+    {
+      "id": "QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-unchanged",
+      "comparable_group": "QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4",
+      "method": "LWPD-E2 未干预",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": null,
+      "sample_count": 4,
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210",
+      "metadata_path": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json",
+      "raw_metrics": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/intervention_scores.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth",
+      "checkpoint_sha256": "fdf91d849fa7820a063e107b6895e6cb13b72d8373f073ae9e175b8b9ae1921b",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "selected_scene_ids": [
+        "4666",
+        "11109",
+        "16797",
+        "17157"
+      ],
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json",
+        "paths": {
+          "PSNR": [
+            "intervention_summary",
+            "optical",
+            "PSNR",
+            "baseline_mean"
+          ],
+          "Qabf": [
+            "intervention_summary",
+            "optical",
+            "Qabf",
+            "baseline_mean"
+          ],
+          "Nabf": [
+            "intervention_summary",
+            "optical",
+            "Nabf",
+            "baseline_mean"
+          ],
+          "SSIM": [
+            "intervention_summary",
+            "optical",
+            "SSIM",
+            "baseline_mean"
+          ],
+          "FMI": [
+            "intervention_summary",
+            "optical",
+            "FMI",
+            "baseline_mean"
+          ],
+          "optical_strong_edge_quality": [
+            "intervention_summary",
+            "optical",
+            "optical_strong_edge_quality",
+            "baseline_mean"
+          ],
+          "sar_strong_edge_quality": [
+            "intervention_summary",
+            "optical",
+            "sar_strong_edge_quality",
+            "baseline_mean"
+          ]
+        }
+      },
+      "metrics": {
+        "PSNR": 13.414456867737687,
+        "Qabf": 0.8058082995042813,
+        "Nabf": 0.020491914626121953,
+        "SSIM": 0.5290521867049126,
+        "FMI": 0.5866954692709575,
+        "optical_strong_edge_quality": 0.4392886175953122,
+        "sar_strong_edge_quality": 0.7661052949698511
+      }
+    },
+    {
+      "id": "QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-optical",
+      "comparable_group": "QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4",
+      "method": "仅放宽光学高频门控",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": null,
+      "sample_count": 4,
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210",
+      "metadata_path": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json",
+      "raw_metrics": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/intervention_scores.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth",
+      "checkpoint_sha256": "fdf91d849fa7820a063e107b6895e6cb13b72d8373f073ae9e175b8b9ae1921b",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "selected_scene_ids": [
+        "4666",
+        "11109",
+        "16797",
+        "17157"
+      ],
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json",
+        "paths": {
+          "Delta_PSNR": [
+            "intervention_summary",
+            "optical",
+            "PSNR",
+            "delta_mean"
+          ],
+          "Delta_Qabf": [
+            "intervention_summary",
+            "optical",
+            "Qabf",
+            "delta_mean"
+          ],
+          "Delta_Nabf": [
+            "intervention_summary",
+            "optical",
+            "Nabf",
+            "delta_mean"
+          ],
+          "Delta_SSIM": [
+            "intervention_summary",
+            "optical",
+            "SSIM",
+            "delta_mean"
+          ],
+          "Delta_FMI": [
+            "intervention_summary",
+            "optical",
+            "FMI",
+            "delta_mean"
+          ],
+          "Delta_optical_strong_edge_quality": [
+            "intervention_summary",
+            "optical",
+            "optical_strong_edge_quality",
+            "delta_mean"
+          ],
+          "Delta_sar_strong_edge_quality": [
+            "intervention_summary",
+            "optical",
+            "sar_strong_edge_quality",
+            "delta_mean"
+          ]
+        }
+      },
+      "metrics": {
+        "Delta_PSNR": -0.0008442241056214606,
+        "Delta_Qabf": 7.030919868905583e-05,
+        "Delta_Nabf": 0.0003815655392922733,
+        "Delta_SSIM": 2.771193298364838e-05,
+        "Delta_FMI": 0.0001295242624611212,
+        "Delta_optical_strong_edge_quality": 0.000671529367802879,
+        "Delta_sar_strong_edge_quality": -0.0007515775407811037
+      }
+    },
+    {
+      "id": "QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-sar",
+      "comparable_group": "QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4",
+      "method": "仅放宽 SAR 高频门控",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": null,
+      "sample_count": 4,
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210",
+      "metadata_path": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json",
+      "raw_metrics": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/intervention_scores.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth",
+      "checkpoint_sha256": "fdf91d849fa7820a063e107b6895e6cb13b72d8373f073ae9e175b8b9ae1921b",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "reference_v2_candidate_with_paper_fmi",
+      "output_policy": "clamp_then_uint8",
+      "selected_scene_ids": [
+        "4666",
+        "11109",
+        "16797",
+        "17157"
+      ],
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json",
+        "paths": {
+          "Delta_PSNR": [
+            "intervention_summary",
+            "sar",
+            "PSNR",
+            "delta_mean"
+          ],
+          "Delta_Qabf": [
+            "intervention_summary",
+            "sar",
+            "Qabf",
+            "delta_mean"
+          ],
+          "Delta_Nabf": [
+            "intervention_summary",
+            "sar",
+            "Nabf",
+            "delta_mean"
+          ],
+          "Delta_SSIM": [
+            "intervention_summary",
+            "sar",
+            "SSIM",
+            "delta_mean"
+          ],
+          "Delta_FMI": [
+            "intervention_summary",
+            "sar",
+            "FMI",
+            "delta_mean"
+          ],
+          "Delta_optical_strong_edge_quality": [
+            "intervention_summary",
+            "sar",
+            "optical_strong_edge_quality",
+            "delta_mean"
+          ],
+          "Delta_sar_strong_edge_quality": [
+            "intervention_summary",
+            "sar",
+            "sar_strong_edge_quality",
+            "delta_mean"
+          ]
+        }
+      },
+      "metrics": {
+        "Delta_PSNR": -0.001536384631384724,
+        "Delta_Qabf": -4.979048854650281e-05,
+        "Delta_Nabf": 0.0002061213866307904,
+        "Delta_SSIM": -8.19103382846964e-05,
+        "Delta_FMI": 0.0005093638035635686,
+        "Delta_optical_strong_edge_quality": -0.0001384064674667812,
+        "Delta_sar_strong_edge_quality": 0.00010651224144547777
+      }
     }
   ]
 }

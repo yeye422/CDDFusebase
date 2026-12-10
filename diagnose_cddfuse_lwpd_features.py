@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path, WindowsPath
 from statistics import fmean, pstdev
 
+import cv2
 import numpy as np
 from PIL import Image
 import torch
@@ -14,13 +15,14 @@ import torch
 from lwpd import HaarDWT2D
 from cddfuse_lwpd_encoder import LWPD_REPLACEMENT_VARIANT
 from run_cddfuse_lwpd_ablation import DATA, MANIFEST, OUTPUT, final_checkpoint
-from run_dcfd_frozen import device_identity, source_pair
+from run_dcfd_frozen import device_identity, quantize, source_pair
 from run_e2_iccr_validation import cuda_device
 from run_e2_mcrl_pilot import pending
 from run_qxs_reference_test1000 import read_json, write_json
 from test_OS import load_variant_models
 from train_direct_fusion import sha256_file
 from utils.dataset_os import manifest_pairs
+from utils.fusion_metrics import DEFAULT_PROFILE, FusionEvaluator
 
 
 DIRECTIONS = ("LH", "HL", "HH")
@@ -28,6 +30,9 @@ MODALITIES = ("optical", "sar")
 VARIANTS = {"control": "original", "lwpd": LWPD_REPLACEMENT_VARIANT}
 EPS = 1e-12
 GATE_STEP = 0.10
+EDGE_QUANTILE = 0.90
+GATE_CASES = ("unchanged", *MODALITIES)
+FUSION_METRICS = ("PSNR", "Qabf", "Nabf", "SSIM", "FMI")
 OUTPUT_ROOT = Path("test_result/cddfuse_lwpd_feature_diagnosis_v1")
 
 
@@ -93,6 +98,33 @@ def save_map(directory, name, values, scale=1.):
     Image.fromarray(pixels.astype(np.uint8)).save(directory / f"{name}.png")
 
 
+def edge_regions(directory, optical, sar):
+    valid = cv2.erode((sar > 0).astype(np.uint8), np.ones((3, 3), np.uint8),
+                      borderType=cv2.BORDER_CONSTANT, borderValue=0).astype(bool)
+    regions = {}
+    for modality, source in zip(MODALITIES, (optical, sar)):
+        magnitude, angle = FusionEvaluator.Qabf_getArray(source.astype(float))
+        supported = valid & (magnitude > 0)
+        mask = supported.copy()
+        if supported.any():
+            mask &= magnitude >= np.quantile(magnitude[supported], EDGE_QUANTILE)
+        Image.fromarray(mask.astype(np.uint8) * 255).save(directory / f"{modality}_strong_edges.png")
+        regions[modality] = (magnitude, angle, mask)
+    return regions
+
+
+def output_scores(image, optical, sar, regions):
+    values = {name: float(getattr(FusionEvaluator, name)(image, optical, sar))
+              for name in FUSION_METRICS}
+    out_magnitude, out_angle = FusionEvaluator.Qabf_getArray(image.astype(float))
+    for modality, (magnitude, angle, mask) in regions.items():
+        values[f"{modality}_strong_edge_pixels"] = int(mask.sum())
+        quality = FusionEvaluator.Qabf_getQabf(angle, magnitude, out_angle, out_magnitude)
+        values[f"{modality}_strong_edge_quality"] = float(quality[mask].mean()) if mask.any() else None
+    return {name: value if value is not None and math.isfinite(value) else None
+            for name, value in values.items()}
+
+
 def preview(directory, arm, models, optical, sar, source_features, parts, haar, fused, base,
             wavelets, gates):
     directory.mkdir(parents=True)
@@ -106,7 +138,7 @@ def preview(directory, arm, models, optical, sar, source_features, parts, haar, 
         for modality, value in zip(MODALITIES, maps):
             save_map(directory, f"{modality}_{kind}_rms", value, scale)
     if arm == "control":
-        return []
+        return [], []
 
     ll_maps = [spatial_rms(bands[0])[0] for bands, _ in wavelets]
     ll_scale = max(value.max().item() for value in ll_maps)
@@ -124,6 +156,10 @@ def preview(directory, arm, models, optical, sar, source_features, parts, haar, 
 
     rows = []
     deltas = []
+    optical_u8, sar_u8 = quantize(optical), quantize(sar)
+    baseline = quantize(fused)
+    regions = edge_regions(directory, optical_u8, sar_u8)
+    scores = [dict(case="unchanged", **output_scores(baseline, optical_u8, sar_u8, regions))]
     for index, modality in enumerate(MODALITIES):
         bands, size = wavelets[index]
         _, coefficients = gates[index]
@@ -135,15 +171,19 @@ def preview(directory, arm, models, optical, sar, source_features, parts, haar, 
         detail = models["detail_fuse"](parts[1] + parts[3] + delta_detail)
         changed, _ = models["decoder"](optical, base, detail)
         delta = changed - fused
+        changed_u8 = quantize(changed)
+        scores.append(dict(case=modality, **output_scores(changed_u8, optical_u8, sar_u8, regions)))
         deltas.append(delta[0, 0].abs())
         rows.append(dict(modality=modality, gate_step=GATE_STEP, mean_delta=delta.mean().item(),
                          mae=delta.abs().mean().item(), rms=delta.square().mean().sqrt().item(),
-                         max_abs=delta.abs().max().item()))
+                         max_abs=delta.abs().max().item(),
+                         detail_dose_rms=delta_detail.square().mean().sqrt().item(),
+                         uint8_changed_fraction=float(np.mean(changed_u8 != baseline))))
         save_map(directory, f"fused_{modality}_gate_relaxed", changed[0, 0])
     scale = max(value.max().item() for value in deltas)
     for modality, value in zip(MODALITIES, deltas):
         save_map(directory, f"delta_abs_{modality}", value, scale)
-    return rows
+    return rows, scores
 
 
 def diagnose(arm, models, optical, sar, directory):
@@ -214,10 +254,11 @@ def diagnose(arm, models, optical, sar, directory):
     interface.append(dict(position="Decoder_concat", **interface_stats(torch.cat((base, detail), dim=1))))
     fused, reduced = models["decoder"](optical, base, detail)
     interface.append(dict(position="Decoder_reduce_channel", **interface_stats(reduced)))
-    interventions = preview(directory, arm, models, optical, sar, sources, parts, haar, fused,
-                            base, wavelets, gates) if directory is not None else []
+    interventions, scores = preview(
+        directory, arm, models, optical, sar, sources, parts, haar, fused, base, wavelets, gates,
+    ) if directory is not None else ([], [])
     return dict(input_features=input_rows, subband_gates=subband_rows, base_detail=part_rows,
-                fusion_interface=interface, gate_intervention=interventions)
+                fusion_interface=interface, gate_intervention=interventions, intervention_scores=scores)
 
 
 def write_csv(path, rows):
@@ -260,7 +301,36 @@ def summarize(rows, dimensions):
     return summary
 
 
-def write_report(path, summary, ids):
+def summarize_interventions(rows):
+    metrics = (*FUSION_METRICS, *(f"{modality}_strong_edge_quality" for modality in MODALITIES))
+    scenes = defaultdict(dict)
+    for row in rows:
+        scenes[row["scene_id"]][row["case"]] = row
+    summary = {}
+    deltas = []
+    for scene, cases in scenes.items():
+        for case in MODALITIES:
+            row = dict(scene_id=scene, case=case)
+            for name in metrics:
+                values = [cases[key][name] for key in GATE_CASES]
+                row[name] = cases[case][name] - values[0] if None not in values else None
+            deltas.append(row)
+    for case in MODALITIES:
+        summary[case] = {}
+        for name in metrics:
+            selected = [row for row in deltas if row["case"] == case and row[name] is not None]
+            values = [row[name] for row in selected]
+            summary[case][name] = dict(
+                n=len(values), baseline_mean=fmean(scenes[row["scene_id"]]["unchanged"][name]
+                                                for row in selected) if values else None,
+                delta_mean=fmean(values) if values else None,
+                delta_std=pstdev(values) if values else None,
+                increased=sum(value > 0 for value in values), decreased=sum(value < 0 for value in values),
+            )
+    return summary if rows else {}, deltas
+
+
+def write_report(path, summary, ids, gate_summary):
     lines = [
         "# LWPD-E2 特征分解诊断", "",
         f"QXS-SAROPT 固定 val64 中的 {len(ids)} 景，配对使用两组第 16 轮权重。"
@@ -298,6 +368,26 @@ def write_report(path, summary, ids):
         "若运行了指定景，门控干预按 G′ = G + 0.1(1 − G) 分别放宽两种模态的高频门控。"
         "差分图对两种干预使用共同尺度，逐景 CSV 保留浮点输出的绝对变化。", "",
     ))
+    if gate_summary:
+        lines.extend((
+            "## 冻结 LWPD-E2 的单模态门控干预", "",
+            "整图指标使用仓库统一评测协议。两种强边缘分数分别对各自源图的正梯度取最高约一成，"
+            "评估同一位置上融合图的梯度幅值与方向传递质量。"
+            "边缘统计只纳入 SAR 的 3×3 邻域均非零的位置，两种源图的边缘掩码允许重叠。"
+            "每个指标使用三种输出都有有限值的共同场景。", "",
+            "| 指标 | 未干预均值 | 光学门控 Δ | SAR 门控 Δ | 共同景数 |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ))
+        for name, optical in gate_summary["optical"].items():
+            sar = gate_summary["sar"][name]
+            if optical["n"]:
+                lines.append(f'| {name} | {optical["baseline_mean"]:.6g} | '
+                             f'{optical["delta_mean"]:+.6g} | {sar["delta_mean"]:+.6g} | {optical["n"]} |')
+            else:
+                lines.append(f"| {name} | — | — | — | 0 |")
+        lines.extend(("", "Δ 为干预后减去同一景的未干预结果。相同门控步长可产生不同的特征扰动，"
+                      "逐景 gate_intervention.csv 同时记录实际注入的 Detail RMS。"
+                      "Nabf 的变化反映伪影指标变化，具体结构或斑点需对照源图与差分图。", ""))
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -342,17 +432,22 @@ def main():
             _, _, _, (optical, sar) = source_pair(pair, device)
             directory = work / "visualizations" / scene_id / arm if args.scene_ids else None
             for name, rows in diagnose(arm, models, optical, sar, directory).items():
-                tables[name].extend(dict(arm=arm, scene_id=scene_id, **row) for row in rows)
+                tables.setdefault(name, []).extend(dict(arm=arm, scene_id=scene_id, **row) for row in rows)
             if index == 1 or index % 16 == 0 or index == len(ids):
                 print(f"{arm}: {index}/{len(ids)}", flush=True)
         del models
 
+    score_rows = tables.pop("intervention_scores")
+    gate_summary, score_deltas = summarize_interventions(score_rows)
+    if score_rows:
+        write_csv(work / "intervention_scores.csv", score_rows)
+        write_csv(work / "intervention_deltas.csv", score_deltas)
     summary = {}
     for table, rows in tables.items():
         if rows:
             write_csv(work / f"{table}.csv", rows)
         summary[table] = summarize(rows, dimensions[table])
-    write_report(work / "diagnosis.md", summary, ids)
+    write_report(work / "diagnosis.md", summary, ids, gate_summary)
     write_json(work / "diagnosis.json", dict(
         dataset="QXS-SAROPT", split="val64", split_manifest=MANIFEST.as_posix(),
         split_manifest_sha256=manifest_hash, checkpoints=checkpoints,
@@ -361,6 +456,10 @@ def main():
                       for scene, (o, s) in zip(ids, pairs)],
         inference_precision="fp32_no_tf32", inference_size="native", device=device_identity(device),
         preview_scene_ids=args.scene_ids or [], gate_step=GATE_STEP if args.scene_ids else None,
+        intervention_metric_profile=DEFAULT_PROFILE if args.scene_ids else None,
+        intervention_output_policy="clamp_then_uint8" if args.scene_ids else None,
+        strong_edge_quantile=EDGE_QUANTILE if args.scene_ids else None,
+        intervention_summary=gate_summary,
         script_sha256=sha256_file(Path(__file__)), summary=summary,
     ))
     if args.output_dir.exists():

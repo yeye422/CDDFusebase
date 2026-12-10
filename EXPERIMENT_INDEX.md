@@ -297,6 +297,20 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-lwpd`：`test_result/cddfuse_lwpd_replacement_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
 - `QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-optical_base`：`test_result/cddfuse_lwpd_replacement_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
 
+## QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-unchanged | LWPD-E2 未干预 | diagnostic_fixed_subset | val | 4 | PSNR=13.4145, Qabf=0.8058, Nabf=0.0205, SSIM=0.5291, FMI=0.5867, optical_strong_edge_quality=0.4393, sar_strong_edge_quality=0.7661 |
+| QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-optical | 仅放宽光学高频门控 | diagnostic_fixed_subset | val | 4 | Delta_PSNR=-0.0008, Delta_Qabf=0.0001, Delta_Nabf=0.0004, Delta_SSIM=0.0000, Delta_FMI=0.0001, Delta_optical_strong_edge_quality=0.0007, Delta_sar_strong_edge_quality=-0.0008 |
+| QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-sar | 仅放宽 SAR 高频门控 | diagnostic_fixed_subset | val | 4 | Delta_PSNR=-0.0015, Delta_Qabf=-0.0000, Delta_Nabf=0.0002, Delta_SSIM=-0.0001, Delta_FMI=0.0005, Delta_optical_strong_edge_quality=-0.0001, Delta_sar_strong_edge_quality=0.0001 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-unchanged`：`test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-optical`：`test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-sar`：`test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+
 ## QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

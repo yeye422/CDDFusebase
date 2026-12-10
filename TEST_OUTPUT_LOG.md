@@ -833,6 +833,7 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/lwpd_joint_train8000_u2560_v1/val64_paper/joint1024` | `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint1024`：联合求解，训练池 1,024 对 | development_validation | QXS-SAROPT / val@0 | 64 | QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER |
 | `test_result/lwpd_joint_train8000_u2560_v1/val64_paper/joint8000` | `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint8000`：联合求解，训练池 8,000 对 | development_validation | QXS-SAROPT / val@0 | 64 | QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER |
 | `test_result/cddfuse_lwpd_feature_diagnosis_v1/val64_20261210` | `QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64-control`：原始 CDDFuse<br>`QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64-lwpd`：CDDFuse + LWPD-E2 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 64 | QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64 |
+| `test_result/cddfuse_lwpd_feature_diagnosis_v1/gate_val4_20261210` | `QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-unchanged`：LWPD-E2 未干预<br>`QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-optical`：仅放宽光学高频门控<br>`QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4-sar`：仅放宽 SAR 高频门控 | diagnostic_fixed_subset | QXS-SAROPT / val | 4 | QXS-CDDFUSE-LWPD-E2-GATE-INTERVENTION-V1-VAL4 |
 
 ## 当前 SPD 主线目录
 
