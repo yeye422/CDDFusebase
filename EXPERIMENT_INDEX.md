@@ -297,6 +297,18 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-lwpd`：`test_result/cddfuse_lwpd_replacement_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
 - `QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-optical_base`：`test_result/cddfuse_lwpd_replacement_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
 
+## QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64-control | 原始 CDDFuse | diagnostic_fixed_subset | val@0 | 64 | Optical_SAR_input_RMS_ratio=1.3467, Base_Pearson=0.1707, Detail_Pearson=0.6141, DetailFuse_RMS_gain=0.6715, DetailFuse_spatial_Pearson=0.9038 |
+| QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64-lwpd | CDDFuse + LWPD-E2 | diagnostic_fixed_subset | val@0 | 64 | Optical_SAR_input_RMS_ratio=1.1143, Base_Pearson=0.2046, Detail_Pearson=0.0029, DetailFuse_RMS_gain=1.1159, DetailFuse_spatial_Pearson=0.9059, optical_HF_retention=0.5516, sar_HF_retention=0.8639 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64-control`：`test_result/cddfuse_lwpd_feature_diagnosis_v1/val64_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-FEATURE-DIAGNOSIS-V1-VAL64-lwpd`：`test_result/cddfuse_lwpd_feature_diagnosis_v1/val64_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+
 ## QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
