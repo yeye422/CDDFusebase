@@ -3763,6 +3763,26 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-G50`：`test_result/lwpd_e2_gradient_weight_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G50/epoch_001.pth`。
 - `QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-VAL200-OFFSET200-E2-G20`：`test_result/lwpd_e2_gradient_weight_v1/val200/offset200/registry_metrics.json`；checkpoint `models/lwpd_e2_gradient_weight_v1/seed42/E2-G20/epoch_001.pth`。
 
+## QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH1-TRAIN8000-VAL64-CONTROL
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH1-TRAIN8000-VAL64-CONTROL | 原版 CDDFuse | diagnostic_fixed_subset | val@0 | 64 | shared_Base_location_recall=0.7827, shared_Base_location_precision=0.9254, shared_Base_continuous_location_recall=0.6971, shared_Base_direction_similarity=0.8779, optical_private_optical_Detail_recall=0.8380, optical_private_sar_Detail_recall=0.4023, sar_private_optical_Detail_recall=0.2998, sar_private_sar_Detail_recall=0.7242 |
+
+来源：
+
+- `QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH1-TRAIN8000-VAL64-CONTROL`：`test_result/lwpd_e2_information_attribution_v1/train8000_val64_20261212/registry_metrics.json`；checkpoint `models/cddfuse_control_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH1-TRAIN8000-VAL64-LWPD
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH1-TRAIN8000-VAL64-LWPD | CDDFuse + LWPD-E2 | diagnostic_fixed_subset | val@0 | 64 | shared_Base_location_recall=0.9052, shared_Base_location_precision=0.9731, shared_Base_continuous_location_recall=0.8450, shared_Base_direction_similarity=0.9619, optical_private_optical_Detail_recall=0.6644, optical_private_sar_Detail_recall=0.3530, sar_private_optical_Detail_recall=0.2800, sar_private_sar_Detail_recall=0.7009 |
+
+来源：
+
+- `QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH1-TRAIN8000-VAL64-LWPD`：`test_result/lwpd_e2_information_attribution_v1/train8000_val64_20261212/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
 ## QXS-LWPD-E2-LLCTX-V1-SMOKE
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

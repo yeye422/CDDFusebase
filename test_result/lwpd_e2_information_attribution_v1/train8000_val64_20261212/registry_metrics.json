@@ -1,0 +1,22 @@
+{
+  "control": {
+    "shared_Base_location_recall": 0.7827495390058677,
+    "shared_Base_location_precision": 0.9253673295610947,
+    "shared_Base_continuous_location_recall": 0.6970740461937005,
+    "shared_Base_direction_similarity": 0.8779494820668113,
+    "optical_private_optical_Detail_recall": 0.8380242507789163,
+    "optical_private_sar_Detail_recall": 0.4023247581753258,
+    "sar_private_optical_Detail_recall": 0.2997669716027152,
+    "sar_private_sar_Detail_recall": 0.7241810166982685
+  },
+  "lwpd": {
+    "shared_Base_location_recall": 0.905184173063376,
+    "shared_Base_location_precision": 0.9730947479694223,
+    "shared_Base_continuous_location_recall": 0.8449759121351244,
+    "shared_Base_direction_similarity": 0.9619293342408852,
+    "optical_private_optical_Detail_recall": 0.6644310892373987,
+    "optical_private_sar_Detail_recall": 0.35304126365519745,
+    "sar_private_optical_Detail_recall": 0.2800480378536708,
+    "sar_private_sar_Detail_recall": 0.700928772296377
+  }
+}
