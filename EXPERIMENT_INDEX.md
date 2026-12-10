@@ -3783,6 +3783,40 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `LWPD-E2-LLCTX-V1-SEED42-TRAIN8000`：`models/lwpd_e2_llctx_v1/seed42/history.csv`；checkpoint `models/lwpd_e2_llctx_v1/seed42/epoch_012.pth`。
 
+## QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-CONTROL
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-CONTROL-E0 | 原版 CDDFuse | diagnostic_fixed_subset | val@0 | 64 | EN=7.3556, MI=4.7736, FMI=0.7419, PSNR=13.9157, Qabf=0.7367, Nabf=0.0762, AG=24.7752, SF=44.5527, SD=51.5103, CC=0.5542, SCD=1.2496, SSIM=0.5261, MS_SSIM=0.5622, VIF=0.4000, optical_strong_edge_quality=0.3693, sar_strong_edge_quality=0.8841 |
+
+来源：
+
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-CONTROL-E0`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_control_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E0 | LWPD-E2 原始门控 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3763, MI=4.6871, FMI=0.6841, PSNR=13.9630, Qabf=0.7336, Nabf=0.1175, AG=24.9363, SF=44.6299, SD=51.8446, CC=0.5580, SCD=1.2630, SSIM=0.5270, MS_SSIM=0.5634, VIF=0.3942, optical_strong_edge_quality=0.3673, sar_strong_edge_quality=0.8841 |
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E1 | LWPD-E2 仅光学 Self | diagnostic_fixed_subset | val@0 | 64 | EN=7.3793, MI=4.3580, FMI=0.6757, PSNR=13.9746, Qabf=0.7238, Nabf=0.1148, AG=25.0976, SF=44.8848, SD=51.8788, CC=0.5601, SCD=1.3093, SSIM=0.5306, MS_SSIM=0.5654, VIF=0.3831, optical_strong_edge_quality=0.3714, sar_strong_edge_quality=0.8671 |
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E2 | LWPD-E2 仅 SAR Self | diagnostic_fixed_subset | val@0 | 64 | EN=7.3776, MI=4.6455, FMI=0.6819, PSNR=13.9739, Qabf=0.7315, Nabf=0.1120, AG=25.0016, SF=44.6766, SD=51.8234, CC=0.5583, SCD=1.2628, SSIM=0.5261, MS_SSIM=0.5633, VIF=0.3920, optical_strong_edge_quality=0.3640, sar_strong_edge_quality=0.8868 |
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E3 | LWPD-E2 仅光学 Cross | diagnostic_fixed_subset | val@0 | 64 | EN=7.3706, MI=4.6151, FMI=0.6849, PSNR=13.9666, Qabf=0.7316, Nabf=0.1068, AG=24.5839, SF=44.0214, SD=51.6965, CC=0.5582, SCD=1.2675, SSIM=0.5265, MS_SSIM=0.5634, VIF=0.3913, optical_strong_edge_quality=0.3629, sar_strong_edge_quality=0.8869 |
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E4 | LWPD-E2 仅 SAR Cross | diagnostic_fixed_subset | val@0 | 64 | EN=7.3561, MI=3.5691, FMI=0.5876, PSNR=14.0872, Qabf=0.7081, Nabf=0.0622, AG=21.8280, SF=39.1604, SD=50.3535, CC=0.5572, SCD=1.2133, SSIM=0.5284, MS_SSIM=0.5641, VIF=0.3294, optical_strong_edge_quality=0.3740, sar_strong_edge_quality=0.8660 |
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-base_bypass | LWPD-E2 旁路低频调制 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3671, MI=4.2045, FMI=0.6935, PSNR=14.0355, Qabf=0.7302, Nabf=0.0882, AG=24.8189, SF=44.3908, SD=50.6764, CC=0.5588, SCD=1.2631, SSIM=0.5274, MS_SSIM=0.5646, VIF=0.3856, optical_strong_edge_quality=0.3694, sar_strong_edge_quality=0.8797 |
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-detail_bypass | LWPD-E2 旁路高频门控 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3939, MI=4.0855, FMI=0.6657, PSNR=13.9495, Qabf=0.7177, Nabf=0.1431, AG=26.1166, SF=46.5379, SD=52.2848, CC=0.5601, SCD=1.3057, SSIM=0.5278, MS_SSIM=0.5647, VIF=0.3725, optical_strong_edge_quality=0.3677, sar_strong_edge_quality=0.8670 |
+| QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-both_bypass | LWPD-E2 同时旁路低频调制和高频门控 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3886, MI=3.7607, FMI=0.6742, PSNR=14.0195, Qabf=0.7131, Nabf=0.1275, AG=26.0368, SF=46.3529, SD=51.1444, CC=0.5607, SCD=1.2999, SSIM=0.5280, MS_SSIM=0.5656, VIF=0.3595, optical_strong_edge_quality=0.3704, sar_strong_edge_quality=0.8616 |
+
+来源：
+
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E0`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E1`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E2`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E3`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E4`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-base_bypass`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-detail_bypass`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-both_bypass`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
 ## QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

@@ -136136,6 +136136,1869 @@
         "optical_strong_edge_quality": 0.3325491476241092,
         "sar_strong_edge_quality": 0.8792446593119119
       }
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-CONTROL-E0",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-CONTROL",
+      "method": "原版 CDDFuse",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_control_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "f37184095f2ced2d7e20c555369392eb50d39bf1b1fd5d742f4da94429fdc0b9",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.355633977155007,
+        "MI": 4.773609192085238,
+        "FMI": 0.7418975754456091,
+        "PSNR": 13.91568106017915,
+        "Qabf": 0.7367307731762052,
+        "Nabf": 0.07619462632180475,
+        "AG": 24.77519489911753,
+        "SF": 44.55268055496507,
+        "SD": 51.51025555900748,
+        "CC": 0.5541859728128358,
+        "SCD": 1.2495690258703245,
+        "SSIM": 0.5260665217916364,
+        "MS_SSIM": 0.5621881577934769,
+        "VIF": 0.3999694467929647,
+        "optical_strong_edge_quality": 0.3693011435153534,
+        "sar_strong_edge_quality": 0.8841049680082866
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "control",
+            "E0",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "control",
+            "E0",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "control",
+            "E0",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "control",
+            "E0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "control",
+            "E0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "control",
+            "E0",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "control",
+            "E0",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "control",
+            "E0",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "control",
+            "E0",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "control",
+            "E0",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "control",
+            "E0",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "control",
+            "E0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "control",
+            "E0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "control",
+            "E0",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "control",
+            "E0",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "control",
+            "E0",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E0",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD",
+      "method": "LWPD-E2 原始门控",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.37626806091442,
+        "MI": 4.687053188466044,
+        "FMI": 0.684069109632255,
+        "PSNR": 13.963002356564967,
+        "Qabf": 0.7336423097457134,
+        "Nabf": 0.11753146195056408,
+        "AG": 24.93627777944107,
+        "SF": 44.629932360180064,
+        "SD": 51.84458479221494,
+        "CC": 0.5580272966906974,
+        "SCD": 1.2630024243550746,
+        "SSIM": 0.5269721333227225,
+        "MS_SSIM": 0.5633693162796706,
+        "VIF": 0.3941646363597933,
+        "optical_strong_edge_quality": 0.3672610694805923,
+        "sar_strong_edge_quality": 0.8841433204212689
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "lwpd",
+            "E0",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "lwpd",
+            "E0",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "lwpd",
+            "E0",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "lwpd",
+            "E0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "lwpd",
+            "E0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "lwpd",
+            "E0",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "lwpd",
+            "E0",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "lwpd",
+            "E0",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "lwpd",
+            "E0",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "lwpd",
+            "E0",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "lwpd",
+            "E0",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "lwpd",
+            "E0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "lwpd",
+            "E0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "lwpd",
+            "E0",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E0",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E0",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E1",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD",
+      "method": "LWPD-E2 仅光学 Self",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.379255580047201,
+        "MI": 4.358016806915663,
+        "FMI": 0.6756514167415545,
+        "PSNR": 13.974566839417012,
+        "Qabf": 0.7238299631455207,
+        "Nabf": 0.11475256042083769,
+        "AG": 25.097593678321676,
+        "SF": 44.884805171141345,
+        "SD": 51.87879642941239,
+        "CC": 0.5601159322731827,
+        "SCD": 1.3092934320706389,
+        "SSIM": 0.5306111587617023,
+        "MS_SSIM": 0.565417204266734,
+        "VIF": 0.38314833792197966,
+        "optical_strong_edge_quality": 0.3714251618656813,
+        "sar_strong_edge_quality": 0.8671169422507404
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "lwpd",
+            "E1",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "lwpd",
+            "E1",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "lwpd",
+            "E1",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "lwpd",
+            "E1",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "lwpd",
+            "E1",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "lwpd",
+            "E1",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "lwpd",
+            "E1",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "lwpd",
+            "E1",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "lwpd",
+            "E1",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "lwpd",
+            "E1",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "lwpd",
+            "E1",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "lwpd",
+            "E1",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "lwpd",
+            "E1",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "lwpd",
+            "E1",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E1",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E1",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E2",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD",
+      "method": "LWPD-E2 仅 SAR Self",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.377625186150125,
+        "MI": 4.645470617763804,
+        "FMI": 0.6818570433211391,
+        "PSNR": 13.973947984873249,
+        "Qabf": 0.7314641019883528,
+        "Nabf": 0.11201206924990142,
+        "AG": 25.001591979500205,
+        "SF": 44.676638767763045,
+        "SD": 51.823392092078386,
+        "CC": 0.5583294535225358,
+        "SCD": 1.2627949744566929,
+        "SSIM": 0.5260978729820882,
+        "MS_SSIM": 0.5632720730856763,
+        "VIF": 0.3919707005649495,
+        "optical_strong_edge_quality": 0.3639783531283987,
+        "sar_strong_edge_quality": 0.886821130123554
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "lwpd",
+            "E2",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "lwpd",
+            "E2",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "lwpd",
+            "E2",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "lwpd",
+            "E2",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "lwpd",
+            "E2",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "lwpd",
+            "E2",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "lwpd",
+            "E2",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "lwpd",
+            "E2",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "lwpd",
+            "E2",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "lwpd",
+            "E2",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "lwpd",
+            "E2",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "lwpd",
+            "E2",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "lwpd",
+            "E2",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "lwpd",
+            "E2",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E2",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E2",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E3",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD",
+      "method": "LWPD-E2 仅光学 Cross",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.370609998235974,
+        "MI": 4.615058902548221,
+        "FMI": 0.6848920296868287,
+        "PSNR": 13.966606211085043,
+        "Qabf": 0.7315613807992997,
+        "Nabf": 0.10676886697912942,
+        "AG": 24.583916628041226,
+        "SF": 44.0214064693061,
+        "SD": 51.696462860015046,
+        "CC": 0.5581765938673098,
+        "SCD": 1.2674844810384314,
+        "SSIM": 0.5264589254004279,
+        "MS_SSIM": 0.5634415982010802,
+        "VIF": 0.3913120144120293,
+        "optical_strong_edge_quality": 0.36288658173616867,
+        "sar_strong_edge_quality": 0.8869119903493946
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "lwpd",
+            "E3",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "lwpd",
+            "E3",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "lwpd",
+            "E3",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "lwpd",
+            "E3",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "lwpd",
+            "E3",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "lwpd",
+            "E3",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "lwpd",
+            "E3",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "lwpd",
+            "E3",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "lwpd",
+            "E3",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "lwpd",
+            "E3",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "lwpd",
+            "E3",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "lwpd",
+            "E3",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "lwpd",
+            "E3",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "lwpd",
+            "E3",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E3",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E3",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-E4",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD",
+      "method": "LWPD-E2 仅 SAR Cross",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.356098050486388,
+        "MI": 3.5690645519628554,
+        "FMI": 0.5876164514232437,
+        "PSNR": 14.087231525450665,
+        "Qabf": 0.708076067808087,
+        "Nabf": 0.062221272192852194,
+        "AG": 21.82797211881398,
+        "SF": 39.160375439627096,
+        "SD": 50.35345523166014,
+        "CC": 0.5572153544831163,
+        "SCD": 1.2133334689642414,
+        "SSIM": 0.5284040850975016,
+        "MS_SSIM": 0.5641027404763034,
+        "VIF": 0.3294115919149238,
+        "optical_strong_edge_quality": 0.3739517698196578,
+        "sar_strong_edge_quality": 0.8659669226252107
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "lwpd",
+            "E4",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "lwpd",
+            "E4",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "lwpd",
+            "E4",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "lwpd",
+            "E4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "lwpd",
+            "E4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "lwpd",
+            "E4",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "lwpd",
+            "E4",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "lwpd",
+            "E4",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "lwpd",
+            "E4",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "lwpd",
+            "E4",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "lwpd",
+            "E4",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "lwpd",
+            "E4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "lwpd",
+            "E4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "lwpd",
+            "E4",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E4",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "E4",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-base_bypass",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD",
+      "method": "LWPD-E2 旁路低频调制",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.367128574145428,
+        "MI": 4.204532718245227,
+        "FMI": 0.6935449470765022,
+        "PSNR": 14.035472781865948,
+        "Qabf": 0.7302164678949866,
+        "Nabf": 0.08818914338677225,
+        "AG": 24.818928302650523,
+        "SF": 44.39080364706284,
+        "SD": 50.67644183453518,
+        "CC": 0.5587896069326465,
+        "SCD": 1.263083158373615,
+        "SSIM": 0.527393016838591,
+        "MS_SSIM": 0.5645885061856132,
+        "VIF": 0.3856132490430842,
+        "optical_strong_edge_quality": 0.36938197659074923,
+        "sar_strong_edge_quality": 0.8797361958014229
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "base_bypass",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-detail_bypass",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD",
+      "method": "LWPD-E2 旁路高频门控",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.393865861934247,
+        "MI": 4.085533873174498,
+        "FMI": 0.6656610398729459,
+        "PSNR": 13.949453057725377,
+        "Qabf": 0.717668859981387,
+        "Nabf": 0.1431151502934841,
+        "AG": 26.116624340132685,
+        "SF": 46.537909839098376,
+        "SD": 52.28484855611668,
+        "CC": 0.5600558942457391,
+        "SCD": 1.305745873654754,
+        "SSIM": 0.5277679504040472,
+        "MS_SSIM": 0.5647041868976611,
+        "VIF": 0.37246992910188886,
+        "optical_strong_edge_quality": 0.3677255498253213,
+        "sar_strong_edge_quality": 0.8669900431436026
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "detail_bypass",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-both_bypass",
+      "comparable_group": "QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD",
+      "method": "LWPD-E2 同时旁路低频调制和高频门控",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211",
+      "metadata_path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/counterfactual.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.388574526239899,
+        "MI": 3.7606906013264796,
+        "FMI": 0.6742184855205232,
+        "PSNR": 14.019540846911397,
+        "Qabf": 0.7131065459627062,
+        "Nabf": 0.12749125001101042,
+        "AG": 26.03675055398859,
+        "SF": 46.35286489872877,
+        "SD": 51.14437078138599,
+        "CC": 0.5607273857167637,
+        "SCD": 1.2999154185575683,
+        "SSIM": 0.5280139590964383,
+        "MS_SSIM": 0.5656274059365749,
+        "VIF": 0.3594542690683678,
+        "optical_strong_edge_quality": 0.37041159581406513,
+        "sar_strong_edge_quality": 0.861624571473925
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "VIF"
+          ],
+          "optical_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "optical_strong_edge_quality"
+          ],
+          "sar_strong_edge_quality": [
+            "means",
+            "lwpd",
+            "both_bypass",
+            "sar_strong_edge_quality"
+          ]
+        }
+      },
+      "notes": "结构代理诊断；同模型反事实配对差值保存在 counterfactual_deltas.csv。"
     }
   ]
 }

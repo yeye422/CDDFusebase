@@ -1,0 +1,129 @@
+{
+  "dataset": "QXS-SAROPT",
+  "split": "val64",
+  "scene_ids": [
+    "211",
+    "546",
+    "814",
+    "1017",
+    "1276",
+    "1431",
+    "1677",
+    "1985",
+    "2327",
+    "2565",
+    "2914",
+    "3215",
+    "3513",
+    "3819",
+    "4127",
+    "4413",
+    "4666",
+    "4880",
+    "5106",
+    "5500",
+    "5730",
+    "6136",
+    "6417",
+    "6886",
+    "7179",
+    "7371",
+    "7728",
+    "8216",
+    "8456",
+    "8748",
+    "9137",
+    "9488",
+    "9809",
+    "10095",
+    "10413",
+    "10620",
+    "10792",
+    "11109",
+    "11437",
+    "11794",
+    "12107",
+    "12542",
+    "12931",
+    "13299",
+    "13511",
+    "13785",
+    "13989",
+    "14299",
+    "14550",
+    "14879",
+    "15288",
+    "15710",
+    "16045",
+    "16439",
+    "16797",
+    "17157",
+    "17603",
+    "17902",
+    "18316",
+    "18626",
+    "18983",
+    "19266",
+    "19674",
+    "19885"
+  ],
+  "checkpoints": {
+    "control": {
+      "checkpoint": "models/cddfuse_control_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "f37184095f2ced2d7e20c555369392eb50d39bf1b1fd5d742f4da94429fdc0b9"
+    },
+    "lwpd": {
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f"
+    }
+  },
+  "val_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+  "val_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+  "training_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+  "training_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+  "metric_profile": "paper",
+  "output_policy": "saved_rgb_uint8_then_y",
+  "precision": "fp32_no_tf32",
+  "reused_scores": {
+    "path": "test_result/lwpd_e2_gate_causality_v1/train8000_val64_focused_20261211/fusion.csv",
+    "sha256": "b1f6a0e3853dedff62bb5ec6417c266bcaa278ac7a0e3a180394f104e0753d2b"
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "capability": [
+      8,
+      9
+    ],
+    "total_memory": 17175150592,
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "cases": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "base_bypass",
+    "detail_bypass",
+    "both_bypass"
+  ],
+  "structure_reference": {
+    "gradient_sigmas": [
+      0.7,
+      1.6
+    ],
+    "tensor_sigma": 1.5,
+    "edge_quantile": 0.9,
+    "coherence_min": 0.5,
+    "shared_direction_abs_cosine_min": 0.8,
+    "sar_nonzero_support": 11
+  },
+  "preview_scene_ids": [
+    "4666",
+    "11109",
+    "16797",
+    "17157"
+  ],
+  "script_sha256": "798efbba1a039126b7af7bd69bb81204a1657d4f59a580c344a59757ab76aed5"
+}
