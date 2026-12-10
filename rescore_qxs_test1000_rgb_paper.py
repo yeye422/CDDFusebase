@@ -35,17 +35,23 @@ MATCHED_MODELS = {
     "lwpd": "cddfuse_lwpd_replacement_train8000_fullimage_amp_v1",
 }
 MATCHED_LABELS = {"control": "原版 CDDFuse，train8000", "lwpd": "CDDFuse 仅替换 LWPD 分解，train8000"}
+OPTICAL_BASE_OUTPUT = ROOT / "test_result/qxs_optical_base_lwpd_e2_rgb_paper_test1000_v1"
+OPTICAL_BASE_ARCHIVES = {
+    "optical_base": ROOT / "test_result/qxs_reference_v2_candidate_test1000_v1/lwpd_e2_scratch/rgb",
+}
+OPTICAL_BASE_MODELS = {"optical_base": "e2_scratch_base_anchor_v1"}
+OPTICAL_BASE_LABELS = {"optical_base": "LWPD-E2 光学 Base 锚定版，train8000"}
 POLICY = "saved_rgb_uint8_then_y"
 
 
-def matched_checkpoints(ids, manifest_hash):
+def verify_checkpoints(archives, models, ids, manifest_hash):
     checkpoints = {}
-    for name, folder in MATCHED_ARCHIVES.items():
-        archive_root = folder.parent if name == "control" else folder.parent.parent
+    for name, folder in archives.items():
+        archive_root = folder.parent.parent if name == "lwpd" else folder.parent
         meta = read_json(archive_root / "run_metadata.json")
-        checkpoint = Path("models") / MATCHED_MODELS[name] / "seed42/epoch_016.pth"
+        checkpoint = Path("models") / models[name] / "seed42/epoch_016.pth"
         digest = sha256_file(ROOT / checkpoint)
-        saved_ids = meta.get("selected_scene_ids") if name == "control" else meta.get("scene_ids")
+        saved_ids = meta.get("selected_scene_ids", meta.get("scene_ids"))
         if (saved_ids, meta.get("split_manifest_sha256"), meta.get("checkpoint_sha256")) != (
             ids, manifest_hash, digest
         ):
@@ -66,20 +72,19 @@ def write_matched_table(work, means, ids):
     write_csv(work / "comparison.csv", ("metric", "common_count", "control", "lwpd", "lwpd_minus_control"), rows)
 
 
-def register_matched(output, ids, manifest_hash, checkpoints, means):
+def register_results(output, ids, manifest_hash, checkpoints, means, group, labels):
     relative = output.relative_to(ROOT)
-    group = "QXS-CDDFUSE-LWPD-MATCHED-RGB-PAPER-TEST1000-V1"
     summary = (relative / "summary.json").as_posix()
     register_many_safely([
         dict(
-            id=f"{group}-{name}", comparable_group=group, method=MATCHED_LABELS[name],
+            id=f"{group}-{name}", comparable_group=group, method=labels[name],
             task="fusion", status="archived_test_comparison", dataset="QXS-SAROPT", split="test", offset=0,
             sample_count=len(ids), selected_scene_ids=ids, split_manifest=MANIFEST.as_posix(),
             split_manifest_sha256=manifest_hash, **checkpoints[name], metric_profile="paper", output_policy=POLICY,
             metadata_path=(relative / "run_metadata.json").as_posix(), result_dir=(relative / name).as_posix(),
             raw_metrics=(relative / name / "metrics.csv").as_posix(), metrics=means[name],
             metric_source=dict(type="json_paths", path=summary, paths={metric: [name, metric] for metric in means[name]}),
-        ) for name in MATCHED_ARCHIVES
+        ) for name in checkpoints
     ])
 
 
@@ -107,7 +112,9 @@ def score(pairs, archives):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--matched", action="store_true", help="Compare the two matched train8000 checkpoints")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--matched", action="store_true", help="Compare the two matched train8000 checkpoints")
+    mode.add_argument("--optical-base", action="store_true", help="Rescore the archived optical Base LWPD-E2")
     parser.add_argument("--smoke", action="store_true", help="Score one scene without writing results")
     args = parser.parse_args()
     manifest_path = (ROOT / MANIFEST).resolve()
@@ -117,18 +124,22 @@ def main():
     ids = [optical.stem for optical, _ in pairs]
     if len(ids) != 1000 or ids != manifest["splits"]["test"]:
         raise ValueError("Expected the fixed QXS test1000 scene list")
-    archives = MATCHED_ARCHIVES if args.matched else ARCHIVES
+    archives, models, default_output = ARCHIVES, {}, OUTPUT
+    if args.matched:
+        archives, models, default_output = MATCHED_ARCHIVES, MATCHED_MODELS, MATCHED_OUTPUT
+    elif args.optical_base:
+        archives, models, default_output = OPTICAL_BASE_ARCHIVES, OPTICAL_BASE_MODELS, OPTICAL_BASE_OUTPUT
     for name, folder in archives.items():
         missing = set(ids) - {path.stem for path in folder.glob("*.png")}
         if missing:
             raise ValueError(f"{name}: {len(missing)} missing RGB PNGs in {folder}")
     manifest_hash = sha256_file(manifest_path)
-    checkpoints = matched_checkpoints(ids, manifest_hash) if args.matched else {}
+    checkpoints = verify_checkpoints(archives, models, ids, manifest_hash) if models else {}
     if args.smoke:
         score(pairs[:1], archives)
         return
 
-    output = (args.output_dir or (MATCHED_OUTPUT if args.matched else OUTPUT)).resolve()
+    output = (args.output_dir or default_output).resolve()
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
     work = output.with_name(f".{output.name}.pending-{uuid4().hex}")
@@ -149,7 +160,11 @@ def main():
         write_matched_table(work, means, ids)
     work.rename(output)
     if args.matched and output == MATCHED_OUTPUT:
-        register_matched(output, ids, manifest_hash, checkpoints, means)
+        register_results(output, ids, manifest_hash, checkpoints, means,
+                         "QXS-CDDFUSE-LWPD-MATCHED-RGB-PAPER-TEST1000-V1", MATCHED_LABELS)
+    elif args.optical_base and output == OPTICAL_BASE_OUTPUT:
+        register_results(output, ids, manifest_hash, checkpoints, means,
+                         "QXS-OPTICAL-BASE-LWPD-E2-RGB-PAPER-TEST1000-V1", OPTICAL_BASE_LABELS)
     print(output)
 
 
