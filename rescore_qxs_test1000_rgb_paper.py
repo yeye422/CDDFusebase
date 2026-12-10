@@ -1,14 +1,15 @@
-"""Rescore the eight QXS comparison methods from their saved RGB PNGs."""
+"""Rescore QXS comparison methods from their saved RGB PNGs."""
 
 import argparse
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 import cv2
 import numpy as np
 
-from run_e2_aspr_pilot import summarize
-from run_qxs_reference_test1000 import DATA, MANIFEST, read_image, write_json
+from run_e2_aspr_pilot import summarize, write_csv
+from run_e2_drpr_pilot import register_many_safely
+from run_qxs_reference_test1000 import DATA, MANIFEST, read_image, read_json, write_json
 from train_direct_fusion import sha256_file
 from utils.dataset_os import manifest_pairs, validate_manifest_splits
 from utils.Evaluator import PaperEvaluator
@@ -24,6 +25,62 @@ ARCHIVES = {
     "lwpd_e2": ROOT / "test_result/lwpd_qxs_full_v1/e2_seed42_test1000/rgb",
 }
 OUTPUT = ROOT / "test_result/qxs_test1000_rgb_paper_v1"
+MATCHED_OUTPUT = ROOT / "test_result/qxs_cddfuse_lwpd_matched_rgb_paper_test1000_v1"
+MATCHED_ARCHIVES = {
+    "control": ROOT / "test_result/cddfuse_control_train8000_fullimage_amp_v1/test1000_rgb_archive_v1/control/rgb",
+    "lwpd": ROOT / "test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000/lwpd/rgb",
+}
+MATCHED_MODELS = {
+    "control": "cddfuse_control_train8000_fullimage_amp_v1",
+    "lwpd": "cddfuse_lwpd_replacement_train8000_fullimage_amp_v1",
+}
+MATCHED_LABELS = {"control": "原版 CDDFuse，train8000", "lwpd": "CDDFuse 仅替换 LWPD 分解，train8000"}
+POLICY = "saved_rgb_uint8_then_y"
+
+
+def matched_checkpoints(ids, manifest_hash):
+    checkpoints = {}
+    for name, folder in MATCHED_ARCHIVES.items():
+        archive_root = folder.parent if name == "control" else folder.parent.parent
+        meta = read_json(archive_root / "run_metadata.json")
+        checkpoint = Path("models") / MATCHED_MODELS[name] / "seed42/epoch_016.pth"
+        digest = sha256_file(ROOT / checkpoint)
+        saved_ids = meta.get("selected_scene_ids") if name == "control" else meta.get("scene_ids")
+        if (saved_ids, meta.get("split_manifest_sha256"), meta.get("checkpoint_sha256")) != (
+            ids, manifest_hash, digest
+        ):
+            raise ValueError(f"RGB archive metadata differs from the locked split or checkpoint: {archive_root}")
+        checkpoints[name] = {"checkpoint": checkpoint.as_posix(), "checkpoint_sha256": digest}
+    return checkpoints
+
+
+def write_matched_table(work, means, ids):
+    excluded = read_json(work / "excluded_scene_ids.json")
+    rows = []
+    for metric in PaperEvaluator.METRIC_NAMES:
+        count = len(ids) - len(excluded[metric])
+        control = means["control"].get(metric)
+        lwpd = means["lwpd"].get(metric)
+        delta = lwpd - control if count else None
+        rows.append((metric, count, control, lwpd, delta))
+    write_csv(work / "comparison.csv", ("metric", "common_count", "control", "lwpd", "lwpd_minus_control"), rows)
+
+
+def register_matched(output, ids, manifest_hash, checkpoints, means):
+    relative = output.relative_to(ROOT)
+    group = "QXS-CDDFUSE-LWPD-MATCHED-RGB-PAPER-TEST1000-V1"
+    summary = (relative / "summary.json").as_posix()
+    register_many_safely([
+        dict(
+            id=f"{group}-{name}", comparable_group=group, method=MATCHED_LABELS[name],
+            task="fusion", status="archived_test_comparison", dataset="QXS-SAROPT", split="test", offset=0,
+            sample_count=len(ids), selected_scene_ids=ids, split_manifest=MANIFEST.as_posix(),
+            split_manifest_sha256=manifest_hash, **checkpoints[name], metric_profile="paper", output_policy=POLICY,
+            metadata_path=(relative / "run_metadata.json").as_posix(), result_dir=(relative / name).as_posix(),
+            raw_metrics=(relative / name / "metrics.csv").as_posix(), metrics=means[name],
+            metric_source=dict(type="json_paths", path=summary, paths={metric: [name, metric] for metric in means[name]}),
+        ) for name in MATCHED_ARCHIVES
+    ])
 
 
 def rgb_y(path):
@@ -49,7 +106,8 @@ def score(pairs, archives):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--matched", action="store_true", help="Compare the two matched train8000 checkpoints")
     parser.add_argument("--smoke", action="store_true", help="Score one scene without writing results")
     args = parser.parse_args()
     manifest_path = (ROOT / MANIFEST).resolve()
@@ -59,33 +117,39 @@ def main():
     ids = [optical.stem for optical, _ in pairs]
     if len(ids) != 1000 or ids != manifest["splits"]["test"]:
         raise ValueError("Expected the fixed QXS test1000 scene list")
-    for name, folder in ARCHIVES.items():
+    archives = MATCHED_ARCHIVES if args.matched else ARCHIVES
+    for name, folder in archives.items():
         missing = set(ids) - {path.stem for path in folder.glob("*.png")}
         if missing:
             raise ValueError(f"{name}: {len(missing)} missing RGB PNGs in {folder}")
+    manifest_hash = sha256_file(manifest_path)
+    checkpoints = matched_checkpoints(ids, manifest_hash) if args.matched else {}
     if args.smoke:
-        score(pairs[:1], ARCHIVES)
+        score(pairs[:1], archives)
         return
 
-    output = args.output_dir.resolve()
+    output = (args.output_dir or (MATCHED_OUTPUT if args.matched else OUTPUT)).resolve()
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(prefix=".rgb-paper-", dir=output.parent) as stage:
-        work = Path(stage) / "result"
-        work.mkdir()
-        for name in ARCHIVES:
-            (work / name).mkdir()
-        rows = score(pairs, ARCHIVES)
-        means = summarize(work, ids, rows, [], diagnostic_fields=(), source_metrics=())
-        write_json(work / "summary.json", means)
-        write_json(work / "run_metadata.json", {
-            "split": "test", "scene_ids": ids, "split_manifest": manifest_path.as_posix(),
-            "split_manifest_sha256": sha256_file(manifest_path), "metric_profile": "paper",
-            "output_policy": "saved_rgb_uint8_then_y", "conversion": "cv2.COLOR_BGR2YCrCb[:, :, 0]",
-            "rgb_archives": {name: folder.as_posix() for name, folder in ARCHIVES.items()},
-        })
-        work.rename(output)
+    work = output.with_name(f".{output.name}.pending-{uuid4().hex}")
+    work.mkdir(parents=True)
+    for name in archives:
+        (work / name).mkdir()
+    rows = score(pairs, archives)
+    means = summarize(work, ids, rows, [], diagnostic_fields=(), source_metrics=())
+    write_json(work / "summary.json", means)
+    write_json(work / "run_metadata.json", {
+        "split": "test", "scene_ids": ids, "split_manifest": manifest_path.as_posix(),
+        "split_manifest_sha256": manifest_hash, "metric_profile": "paper",
+        "output_policy": POLICY, "conversion": "cv2.COLOR_BGR2YCrCb[:, :, 0]",
+        "rgb_archives": {name: folder.as_posix() for name, folder in archives.items()},
+        "checkpoints": checkpoints,
+    })
+    if args.matched:
+        write_matched_table(work, means, ids)
+    work.rename(output)
+    if args.matched and output == MATCHED_OUTPUT:
+        register_matched(output, ids, manifest_hash, checkpoints, means)
     print(output)
 
 
