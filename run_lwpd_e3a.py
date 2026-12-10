@@ -3,6 +3,7 @@
 import argparse
 import csv
 import random
+import time
 from collections import defaultdict
 from pathlib import Path, WindowsPath
 
@@ -162,7 +163,23 @@ def train(args, parent, splits, device, previous):
                                   parent_manifest_sha256=previous["training_manifest_sha256"],
                                   splits=dict(train=[o.stem for o, _ in pairs], val=[], test=[])))
     history, updates = [], []
+    completed_epochs = 0
+    last_complete = None
+    stopped = False
+    filename = None
+
+    def save_weights(name, epoch, step, complete):
+        target = work / name
+        temporary = target.with_suffix(".saving")
+        torch.save(dict(format=FORMAT, arm=args.arm, epoch=epoch, epoch_step=step, epoch_complete=complete,
+                        parent=parent, stage_a=adapter.state_dict(), optimizer=optimizer.state_dict(),
+                        scheduler=scheduler.state_dict(), scaler=scaler.state_dict()), temporary)
+        temporary.replace(target)
+
     for epoch in range(1, args.epochs + 1):
+        if args.deadline_unix is not None and time.time() >= args.deadline_unix:
+            stopped = True
+            break
         random.seed(args.seed + epoch - 1)
         adapter.train()
         aggregate = defaultdict(list)
@@ -177,7 +194,8 @@ def train(args, parent, splits, device, previous):
                 raise FloatingPointError(f"Non-finite loss at epoch {epoch}, image {scene_ids[0]}")
             window_size = min(ACCUM, len(loader) - ((step-1) // ACCUM)*ACCUM)
             scaler.scale(loss / window_size).backward()
-            if step % ACCUM == 0 or step == len(loader):
+            at_update = step % ACCUM == 0 or step == len(loader)
+            if at_update:
                 scaler.unscale_(optimizer)
                 norm = torch.nn.utils.clip_grad_norm_(adapter.parameters(), CLIP)
                 before = scaler.get_scale()
@@ -194,22 +212,42 @@ def train(args, parent, splits, device, previous):
                 aggregate[name].append(value.item())
             if step == 1 or step % 64 == 0 or step == len(loader):
                 print(f"epoch {epoch}  {step}/{len(loader)}  loss={loss.item():.5f}", flush=True)
+            if at_update:
+                if args.checkpoint_every_updates and successful and okay and successful % args.checkpoint_every_updates == 0:
+                    save_weights("latest_budget.pth", epoch, step, step == len(loader))
+                if args.deadline_unix is not None and time.time() >= args.deadline_unix:
+                    stopped = True
+                    break
         if not successful:
+            if stopped and last_complete:
+                print("Budget expired before a successful new update; retaining the last complete epoch.", flush=True)
+                break
             raise RuntimeError("All optimizer updates in the epoch were skipped")
         row = {name: float(np.mean(values)) for name, values in aggregate.items()}
-        history.append(dict(epoch=epoch, successful_updates=successful, skipped_updates=skipped, **row))
-        scheduler.step()
-        for group in optimizer.param_groups:
-            group["lr"] = max(group["lr"], 1e-6)
-        filename = f"epoch_{epoch:03d}.pth"
-        torch.save(dict(format=FORMAT, arm=args.arm, epoch=epoch, parent=parent, stage_a=adapter.state_dict(),
-                        optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(), scaler=scaler.state_dict()),
-                   work / filename)
+        complete = step == len(loader)
+        history.append(dict(epoch=epoch, samples_seen=step, epoch_complete=int(complete),
+                            successful_updates=successful, skipped_updates=skipped, **row))
+        if complete:
+            completed_epochs += 1
+            scheduler.step()
+            for group in optimizer.param_groups:
+                group["lr"] = max(group["lr"], 1e-6)
+            filename = last_complete = f"epoch_{epoch:03d}.pth"
+        else:
+            filename = f"epoch_{epoch:03d}_partial.pth"
+        save_weights(filename, epoch, step, complete)
         write_rows(work / "history.csv", history)
         write_rows(work / "updates.csv", updates)
+        if stopped:
+            print(f"Time budget reached at safe accumulation boundary: epoch {epoch}, {step}/{len(loader)}", flush=True)
+            break
+    if filename is None:
+        raise RuntimeError("The budget expired before any optimizer update; no trained checkpoint was published")
     write_json(work / "run_metadata.json", dict(
         format=FORMAT, arm=args.arm, parent=parent, frozen=list(models), train_set=args.train_set, train_pairs=len(pairs),
-        epochs=args.epochs, seed=args.seed, shuffle_seed=args.seed, augmentation_epoch_seed="seed + epoch - 1",
+        epochs=args.epochs, completed_epochs=completed_epochs, budget_stop=stopped,
+        last_complete_checkpoint=last_complete, final_epoch_samples_seen=history[-1]["samples_seen"],
+        seed=args.seed, shuffle_seed=args.seed, augmentation_epoch_seed="seed + epoch - 1",
         loss=LOSS, lr=LR, gradient_clip=CLIP, accumulation_steps=ACCUM,
         training_list_sha256=sha256_file(train_manifest), training_manifest=previous["training_manifest"],
         training_manifest_sha256=previous["training_manifest_sha256"], dtype="fp16_amp_fp32_matching_and_loss",
@@ -217,8 +255,9 @@ def train(args, parent, splits, device, previous):
         source_sha256=source_hashes(),
     ))
     work.rename(args.output_dir)
-    register_many_safely([ledger(args.output_dir, args.output_dir / filename, args.output_dir / train_manifest.name,
-                                len(pairs), args.output_dir / "run_metadata.json", "training", arm=args.arm)])
+    if last_complete:
+        register_many_safely([ledger(args.output_dir, args.output_dir / last_complete, args.output_dir / train_manifest.name,
+                                    len(pairs), args.output_dir / "run_metadata.json", "training", arm=args.arm)])
     print(args.output_dir / filename)
 
 
@@ -341,9 +380,15 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--checkpoint", type=Path, action="append")
     parser.add_argument("--confidence-all", action="store_true")
+    parser.add_argument("--deadline-unix", type=float, help="Stop training at the first accumulation boundary after this Unix time")
+    parser.add_argument("--checkpoint-every-updates", type=int, default=0,
+                        help="Atomically refresh latest_budget.pth every N successful updates")
     args = parser.parse_args()
     if args.epochs < 1 or (args.stage != "smoke" and args.output_dir is None):
         parser.error("Use a positive epoch count and a new --output-dir for train/eval")
+    if args.checkpoint_every_updates < 0 or (args.stage != "train" and
+                                            (args.deadline_unix is not None or args.checkpoint_every_updates)):
+        parser.error("Deadline and periodic checkpointing are training options")
     if args.stage == "eval" and not args.checkpoint:
         parser.error("eval requires at least one --checkpoint")
     seed_everything(args.seed)
