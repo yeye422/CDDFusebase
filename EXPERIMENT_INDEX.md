@@ -283,6 +283,20 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-BISHIP-F1A-VAL64-A0128EAB50EAFC55-B3`：`test_result/biship_v1/f1a_seed42/val64/B3/metrics.csv`；checkpoint `test_result/biship_v1/f1a_seed42/heads/B3/head.pth`。
 - `QXS-BISHIP-F1A-VAL64-A0128EAB50EAFC55-B7`：`test_result/biship_v1/f1a_seed42/val64/B7/metrics.csv`；checkpoint `test_result/biship_v1/f1a_seed42/heads/B7/head.pth`。
 
+## QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-control | 原版 CDDFuse（从头训练） | archived_test_comparison | test@0 | 1000 | 0.6597 | 0.7855 | 0.0327 | 0.5286 | 0.5933 | 0.3571 |
+| QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-lwpd | CDDFuse＋仅替换 LWPD-E2 分解 | archived_test_comparison | test@0 | 1000 | 0.6471 | 0.7898 | 0.0252 | 0.5355 | 0.5968 | 0.3513 |
+| QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-optical_base | LWPD-E2 光学 Base 锚定版 | archived_test_comparison | test@0 | 1000 | 0.6783 | 0.8130 | 0.0196 | 0.5267 | 0.5875 | 0.3909 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-control`：`test_result/cddfuse_lwpd_replacement_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-lwpd`：`test_result/cddfuse_lwpd_replacement_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-ANCHOR-ARCHIVES-TEST1000-V1-optical_base`：`test_result/cddfuse_lwpd_replacement_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+
 ## QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
@@ -296,6 +310,94 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-control`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
 - `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-lwpd`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
 - `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-optical_base`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+
+## QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1-b0 | 原版 CDDFuse B0（IVF 初始化，8,000 对） | archived_test_comparison | test@0 | 1000 | 0.6946 | 0.7138 | 0.1145 | 0.5312 | 0.5737 | 0.3948 |
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1-lwpd | CDDFuse＋仅替换 LWPD-E2 分解（8,000 对整图 AMP） | archived_test_comparison | test@0 | 1000 | 0.6709 | 0.7243 | 0.1211 | 0.5251 | 0.5708 | 0.3934 |
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1-optical_base | LWPD-E2 光学 Base 锚定版（8,000 对） | archived_test_comparison | test@0 | 1000 | 0.6783 | 0.7276 | 0.0623 | 0.5267 | 0.5713 | 0.3909 |
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1-control | 原版 CDDFuse（从头训练，1,024 对） | archived_test_comparison | test@0 | 1000 | 0.6597 | 0.6971 | 0.1157 | 0.5286 | 0.5750 | 0.3571 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1-b0`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_four_arm_paper_v1/registry_metrics.json`；checkpoint `models/qxslab_saropt_from_ivf/CDDFuse_OS_20260924_012025/best.pth`。
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1-lwpd`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_four_arm_paper_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1-optical_base`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_four_arm_paper_v1/registry_metrics.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-PAPER-V1-control`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_four_arm_paper_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
+
+## QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1-b0 | 原版 CDDFuse B0（IVF 初始化，8,000 对） | archived_test_comparison | test@0 | 1000 | 0.6946 | 0.7999 | 0.0348 | 0.5312 | 0.5902 | 0.3948 |
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1-lwpd | CDDFuse＋仅替换 LWPD-E2 分解（8,000 对整图 AMP） | archived_test_comparison | test@0 | 1000 | 0.6709 | 0.8095 | 0.0370 | 0.5251 | 0.5872 | 0.3934 |
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1-optical_base | LWPD-E2 光学 Base 锚定版（8,000 对） | archived_test_comparison | test@0 | 1000 | 0.6783 | 0.8130 | 0.0196 | 0.5267 | 0.5878 | 0.3909 |
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1-control | 原版 CDDFuse（从头训练，1,024 对） | archived_test_comparison | test@0 | 1000 | 0.6597 | 0.7855 | 0.0327 | 0.5286 | 0.5936 | 0.3571 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1-b0`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_four_arm_comparison_v1/registry_metrics.json`；checkpoint `models/qxslab_saropt_from_ivf/CDDFuse_OS_20260924_012025/best.pth`。
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1-lwpd`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_four_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1-optical_base`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_four_arm_comparison_v1/registry_metrics.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-B0-ANCHOR-ARCHIVES-TEST1000-V1-control`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_four_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
+
+## QXS-CDDFUSE-LWPD-REPLACEMENT-TRAIN8000-FULLIMAGE-AMP-V1-TEST1000
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-CDDFUSE-LWPD-REPLACEMENT-TRAIN8000-FULLIMAGE-AMP-V1-TEST1000 | CDDFuse with LWPD-E2 decomposition only (train8000 full images), AMP FP16 | reference_candidate_test | test@0 | 1000 | 0.6709 | 0.8095 | 0.0370 | 0.5251 | 0.5869 | 0.3934 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-REPLACEMENT-TRAIN8000-FULLIMAGE-AMP-V1-TEST1000`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-CDDFUSE-LWPD-REPLACEMENT-TRAIN8000-FULLIMAGE-AMP-V1-TRAIN
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-CDDFUSE-LWPD-REPLACEMENT-TRAIN8000-FULLIMAGE-AMP-V1-TRAIN | CDDFuse with LWPD-E2 decomposition only (train8000 full images), AMP FP16 | training_complete | train@0 | 8000 |  |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-REPLACEMENT-TRAIN8000-FULLIMAGE-AMP-V1-TRAIN`：`models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/history.csv`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TEST1000
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TEST1000-control | Original CDDFuse (scratch) | reference_candidate_test | test@0 | 1000 | 0.6597 | 0.7855 | 0.0327 | 0.5286 | 0.5931 | 0.3571 |
+| QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TEST1000-lwpd | CDDFuse with LWPD-E2 decomposition only | reference_candidate_test | test@0 | 1000 | 0.6471 | 0.7898 | 0.0252 | 0.5355 | 0.5966 | 0.3513 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TEST1000-control`：`test_result/cddfuse_lwpd_replacement_v1/test1000/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TEST1000-lwpd`：`test_result/cddfuse_lwpd_replacement_v1/test1000/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+
+## QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TRAIN
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TRAIN-control | Original CDDFuse (scratch) | training_complete | train@0 | 1024 |  |
+| QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TRAIN-lwpd | CDDFuse with LWPD-E2 decomposition only | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TRAIN-control`：`models/cddfuse_lwpd_replacement_v1/control/history.csv`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-REPLACEMENT-V1-TRAIN-lwpd`：`models/cddfuse_lwpd_replacement_v1/lwpd/history.csv`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+
+## QXS-CDDFUSE-LWPD-REPLACEMENT-V1-VAL64
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-CDDFUSE-LWPD-REPLACEMENT-V1-VAL64-control | Original CDDFuse (scratch) | validation_complete | val@0 | 64 | EN=7.3279, MI=3.8420, FMI=0.6826, PSNR=13.9571, Qabf=0.7915, Nabf=0.0323, AG=18.9102, SF=44.5627, SD=50.4691, CC=0.5620, SCD=1.2293, SSIM=0.5299, MS_SSIM=0.5847, VIF=0.3612 |
+| QXS-CDDFUSE-LWPD-REPLACEMENT-V1-VAL64-lwpd | CDDFuse with LWPD-E2 decomposition only | validation_complete | val@0 | 64 | EN=7.3310, MI=3.7969, FMI=0.6778, PSNR=14.2147, Qabf=0.7953, Nabf=0.0247, AG=18.6215, SF=43.9741, SD=50.9956, CC=0.5662, SCD=1.3448, SSIM=0.5366, MS_SSIM=0.5878, VIF=0.3555 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-REPLACEMENT-V1-VAL64-control`：`test_result/cddfuse_lwpd_replacement_v1/val64/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-REPLACEMENT-V1-VAL64-lwpd`：`test_result/cddfuse_lwpd_replacement_v1/val64/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
 
 ## QXS-CFDR-STUDY-FROZEN-SEED42-TEST1000-EPOCH04-JOINT-REF-FMI
 
@@ -3618,6 +3720,152 @@ cd /d D:\#imageInfusion\CDDFuse
 来源：
 
 - `LWPD-E2-LLCTX-V1-SEED42-TRAIN8000`：`models/lwpd_e2_llctx_v1/seed42/history.csv`；checkpoint `models/lwpd_e2_llctx_v1/seed42/epoch_012.pth`。
+
+## QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-plain | 普通联合融合后端 | training_complete | train@0 | 1024 |  |
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-joint | 多尺度加权联合求解后端 | training_complete | train@0 | 1024 |  |
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-source | 分源证据联合成图后端 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-plain`：`models/lwpd_fusion_backends_v1/plain/history.csv`；checkpoint `models/lwpd_fusion_backends_v1/plain/epoch_004.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-joint`：`models/lwpd_fusion_backends_v1/joint/history.csv`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_004.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-source`：`models/lwpd_fusion_backends_v1/source/history.csv`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_004.pth`。
+
+## QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-EPOCH008
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-plain-EPOCH008 | 普通联合融合后端 | training_complete | train@0 | 1024 |  |
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-joint-EPOCH008 | 多尺度加权联合求解后端 | training_complete | train@0 | 1024 |  |
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-source-EPOCH008 | 分源证据联合成图后端 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-plain-EPOCH008`：`models/lwpd_fusion_backends_v1/plain/history_epoch_008.csv`；checkpoint `models/lwpd_fusion_backends_v1/plain/epoch_008.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-joint-EPOCH008`：`models/lwpd_fusion_backends_v1/joint/history_epoch_008.csv`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_008.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-source-EPOCH008`：`models/lwpd_fusion_backends_v1/source/history_epoch_008.csv`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_008.pth`。
+
+## QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-EPOCH020
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-plain-EPOCH020 | 普通联合融合后端 | training_complete | train@0 | 1024 |  |
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-joint-EPOCH020 | 多尺度加权联合求解后端 | training_complete | train@0 | 1024 |  |
+| QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-source-EPOCH020 | 分源证据联合成图后端 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-plain-EPOCH020`：`models/lwpd_fusion_backends_v1/plain/history_epoch_020.csv`；checkpoint `models/lwpd_fusion_backends_v1/plain/epoch_020.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-joint-EPOCH020`：`models/lwpd_fusion_backends_v1/joint/history_epoch_020.csv`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_020.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024-source-EPOCH020`：`models/lwpd_fusion_backends_v1/source/history_epoch_020.csv`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_020.pth`。
+
+## QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-frozen_lwpd | 仅替换 LWPD，原版融合与解码 | development_validation | val@0 | 64 | 0.6872 | 0.7340 | 0.1186 | 0.5270 | 0.5634 | 0.3982 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-plain | 普通联合融合后端 | development_validation | val@0 | 64 | 0.5052 | 0.6389 | 0.1139 | 0.3389 | 0.4333 | 0.2059 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint | 多尺度加权联合求解后端 | development_validation | val@0 | 64 | 0.5360 | 0.6471 | 0.1143 | 0.5205 | 0.5655 | 0.2404 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint_one_step | 联合后端同权重单步求解 | development_validation | val@0 | 64 | 0.5436 | 0.6324 | 0.2306 | 0.5075 | 0.5629 | 0.2389 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source | 分源证据联合成图后端 | development_validation | val@0 | 64 | 0.4549 | 0.5820 | 0.1235 | 0.4488 | 0.4887 | 0.1906 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source_no_common | 分源后端同权重关闭共有成图路径 | development_validation | val@0 | 64 | 0.1453 | 0.0900 | 0.0089 | 0.3395 | 0.2144 | 0.0911 |
+
+来源：
+
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-frozen_lwpd`：`test_result/lwpd_fusion_backends_v1/val64_paper/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-plain`：`test_result/lwpd_fusion_backends_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/plain/epoch_004.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint`：`test_result/lwpd_fusion_backends_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_004.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint_one_step`：`test_result/lwpd_fusion_backends_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_004.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source`：`test_result/lwpd_fusion_backends_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_004.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source_no_common`：`test_result/lwpd_fusion_backends_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_004.pth`。
+
+## QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-EPOCH002
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-frozen_lwpd-EPOCH002 | 仅替换 LWPD，原版融合与解码 | development_validation | val@0 | 64 | 0.6872 | 0.7340 | 0.1186 | 0.5270 | 0.5634 | 0.3982 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-plain-EPOCH002 | 普通联合融合后端 | development_validation | val@0 | 64 | 0.3860 | 0.4793 | 0.1616 | 0.3661 | 0.4206 | 0.1370 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint-EPOCH002 | 多尺度加权联合求解后端 | development_validation | val@0 | 64 | 0.2874 | 0.4017 | 0.1422 | 0.4542 | 0.5439 | 0.1494 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint_one_step-EPOCH002 | 联合后端同权重单步求解 | development_validation | val@0 | 64 | 0.3063 | 0.3890 | 0.2636 | 0.4459 | 0.5243 | 0.1505 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source-EPOCH002 | 分源证据联合成图后端 | development_validation | val@0 | 64 | 0.2191 | 0.4092 | 0.1364 | 0.3492 | 0.4104 | 0.1262 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source_no_common-EPOCH002 | 分源后端同权重关闭共有成图路径 | development_validation | val@0 | 64 | 0.0488 | 0.0368 | 0.0098 | 0.3056 | 0.2581 | 0.0615 |
+
+来源：
+
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-frozen_lwpd-EPOCH002`：`test_result/lwpd_fusion_backends_v1/epoch_002/val64_paper/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-plain-EPOCH002`：`test_result/lwpd_fusion_backends_v1/epoch_002/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/plain/epoch_002.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint-EPOCH002`：`test_result/lwpd_fusion_backends_v1/epoch_002/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_002.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint_one_step-EPOCH002`：`test_result/lwpd_fusion_backends_v1/epoch_002/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_002.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source-EPOCH002`：`test_result/lwpd_fusion_backends_v1/epoch_002/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_002.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source_no_common-EPOCH002`：`test_result/lwpd_fusion_backends_v1/epoch_002/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_002.pth`。
+
+## QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-EPOCH008
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-frozen_lwpd-EPOCH008 | 仅替换 LWPD，原版融合与解码 | development_validation | val@0 | 64 | 0.6872 | 0.7340 | 0.1186 | 0.5270 | 0.5634 | 0.3982 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-plain-EPOCH008 | 普通联合融合后端 | development_validation | val@0 | 64 | 0.5244 | 0.6663 | 0.1147 | 0.3403 | 0.4398 | 0.2408 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint-EPOCH008 | 多尺度加权联合求解后端 | development_validation | val@0 | 64 | 0.6373 | 0.6851 | 0.1132 | 0.5274 | 0.5700 | 0.3086 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint_one_step-EPOCH008 | 联合后端同权重单步求解 | development_validation | val@0 | 64 | 0.5357 | 0.6586 | 0.2077 | 0.4973 | 0.5592 | 0.2799 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source-EPOCH008 | 分源证据联合成图后端 | development_validation | val@0 | 64 | 0.6024 | 0.6705 | 0.1129 | 0.5225 | 0.5597 | 0.2817 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source_no_common-EPOCH008 | 分源后端同权重关闭共有成图路径 | development_validation | val@0 | 64 | 0.1343 | 0.0379 | 0.0039 | 0.2344 | 0.2755 | 0.1079 |
+
+来源：
+
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-frozen_lwpd-EPOCH008`：`test_result/lwpd_fusion_backends_v1/epoch_008/val64_paper/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-plain-EPOCH008`：`test_result/lwpd_fusion_backends_v1/epoch_008/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/plain/epoch_008.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint-EPOCH008`：`test_result/lwpd_fusion_backends_v1/epoch_008/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_008.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint_one_step-EPOCH008`：`test_result/lwpd_fusion_backends_v1/epoch_008/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_008.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source-EPOCH008`：`test_result/lwpd_fusion_backends_v1/epoch_008/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_008.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source_no_common-EPOCH008`：`test_result/lwpd_fusion_backends_v1/epoch_008/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_008.pth`。
+
+## QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-EPOCH020
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-frozen_lwpd-EPOCH020 | 仅替换 LWPD，原版融合与解码 | development_validation | val@0 | 64 | 0.6872 | 0.7340 | 0.1186 | 0.5270 | 0.5634 | 0.3982 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-plain-EPOCH020 | 普通联合融合后端 | development_validation | val@0 | 64 | 0.6087 | 0.6870 | 0.1027 | 0.3499 | 0.4505 | 0.2867 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint-EPOCH020 | 多尺度加权联合求解后端 | development_validation | val@0 | 64 | 0.6847 | 0.7007 | 0.0918 | 0.5321 | 0.5676 | 0.3453 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint_one_step-EPOCH020 | 联合后端同权重单步求解 | development_validation | val@0 | 64 | 0.5475 | 0.6762 | 0.1911 | 0.5011 | 0.5570 | 0.2984 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source-EPOCH020 | 分源证据联合成图后端 | development_validation | val@0 | 64 | 0.6712 | 0.6968 | 0.0901 | 0.5296 | 0.5652 | 0.3323 |
+| QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source_no_common-EPOCH020 | 分源后端同权重关闭共有成图路径 | development_validation | val@0 | 64 | 0.0948 | 0.0183 | 0.0018 | 0.1559 | 0.2634 | 0.0904 |
+
+来源：
+
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-frozen_lwpd-EPOCH020`：`test_result/lwpd_fusion_backends_v1/epoch_020/val64_paper/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-plain-EPOCH020`：`test_result/lwpd_fusion_backends_v1/epoch_020/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/plain/epoch_020.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint-EPOCH020`：`test_result/lwpd_fusion_backends_v1/epoch_020/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_020.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-joint_one_step-EPOCH020`：`test_result/lwpd_fusion_backends_v1/epoch_020/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_020.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source-EPOCH020`：`test_result/lwpd_fusion_backends_v1/epoch_020/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_020.pth`。
+- `QXS-LWPD-FUSION-BACKENDS-V1-VAL64-paper-source_no_common-EPOCH020`：`test_result/lwpd_fusion_backends_v1/epoch_020/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/source/epoch_020.pth`。
+
+## QXS-LWPD-JOINT-TRAIN8000-U2560-V1-TRAIN
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-JOINT-TRAIN8000-U2560-V1-TRAIN | 联合求解，训练池 8,000 对 | training_complete | train@0 | 8000 |  |
+
+来源：
+
+- `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-TRAIN`：`models/lwpd_joint_train8000_u2560_v1/joint/history.csv`；checkpoint `models/lwpd_joint_train8000_u2560_v1/joint/epoch_003.pth`。
+
+## QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-frozen_lwpd | 仅替换 LWPD，原版融合与解码 | development_validation | val@0 | 64 | 0.6872 | 0.7340 | 0.1186 | 0.5270 | 0.5634 | 0.3982 |
+| QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint1024 | 联合求解，训练池 1,024 对 | development_validation | val@0 | 64 | 0.6847 | 0.7007 | 0.0918 | 0.5321 | 0.5676 | 0.3453 |
+| QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint8000 | 联合求解，训练池 8,000 对 | development_validation | val@0 | 64 | 0.6863 | 0.7012 | 0.0942 | 0.5320 | 0.5678 | 0.3456 |
+
+来源：
+
+- `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-frozen_lwpd`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint1024`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_020.pth`。
+- `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint8000`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_joint_train8000_u2560_v1/joint/epoch_003.pth`。
 
 ## QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800
 

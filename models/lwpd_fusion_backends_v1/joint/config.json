@@ -1,0 +1,40 @@
+{
+  "parent": {
+    "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+    "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+    "config": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/config.json",
+    "config_sha256": "99a3ad05eaeee0402cf2e7af36f7bff3dcdb39625df4646e2b807a0a805223b8"
+  },
+  "train_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+  "train_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+  "epochs": 4,
+  "seed": 42,
+  "patch_size": 256,
+  "batch_size": 1,
+  "accumulation_steps": 8,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0,
+  "clip_grad": 0.01,
+  "gradient_weight": 10.0,
+  "loss": "max_intensity_plus_weighted_max_sobel",
+  "precision": "amp_fp16_with_fp32_loss",
+  "source_sha256": {
+    "run_lwpd_fusion_backends.py": "454f896bac62f590a1c89f26a1489f7b4cd992191755f0dca82e5d7fcfe02186",
+    "lwpd_fusion_backends.py": "516d96fbda58e0883e90dc091e6fa399766308a962f623b6b64aeddc5100fcfa",
+    "run_cddfuse_lwpd_full.py": "f075bb634e40fee2861d6a3d1747540fab5469a72fd6e481f2b8f1a8ee23c9f0",
+    "train_OS.py": "2b0298bcbe8b14e35d8f3003e41b4fbd8aa7213738c90056f80c3e6b26e20159",
+    "cddfuse_lwpd_encoder.py": "9e9de6d0424ed01e3d1094b0c8974f9cb5b8cefe3cb4087cb13ecd55da8109b5",
+    "cddfuse_lwpd_amp.py": "c166b17a0eaa04aba949283719bdfe6a9cdde6d75c27da97309a50dc250abfc2",
+    "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+    "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+    "utils/loss.py": "ece14f163541982a1f3e92a7964c5ad57670e1b0e99e1e0cb299c7e3135c9ebc",
+    "utils/dataset_os.py": "b62e3559979438f67de23a7fce8fd4e6d441ecb6dc995a79f928e4edcec7a3a8",
+    "run_dcfd_frozen.py": "6f9289c7b22e2a6bc0a9b7cee8d52ec7f402bc0564fe0242ad6737bee6954313",
+    "run_e2_aspr_pilot.py": "810e63878371c1b62e841dd6786b485f5eff59cebf6309c54e04a18887d1aab9",
+    "utils/fusion_metrics.py": "a9bd272a90a69c8162f00eb2e79cdb8e8046459b2e0dc5c17eeacf3e9be7fb74",
+    "utils/reference_metrics.py": "0503957123ddfbbafdf52b6991a0abad4eaff86e91e4fa6fc6cd98401b429a6c",
+    "utils/Evaluator.py": "061cf9d05b5698002f738f1715402ec3e7e3439516a3bebed1d1dc012afe6f83"
+  },
+  "arm": "joint",
+  "trainable_parameters": 18896
+}
