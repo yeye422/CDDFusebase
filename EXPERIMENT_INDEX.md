@@ -3891,6 +3891,26 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-detail_bypass`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
 - `QXS-LWPD-E2-MECHANISM-TRAIN8000-VAL64-PAPER-RGB-Y-LWPD-both_bypass`：`test_result/lwpd_e2_mechanism_diagnosis_v1/train8000_val64_20261211/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
 
+## QXS-LWPD-E2-ROUND3-A-TRAIN8000-VAL64-PAPER-RGB-Y
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-ROUND3-A-TRAIN8000-VAL64-PAPER-RGB-Y | LWPD-E2 Detail边界、纹理及剂量诊断 | diagnostic_fixed_subset | val@0 | 64 | SAR_proxy_hard_FMI_loss=0.0260, SAR_proxy_soft_FMI_loss=0.0268, SAR_proxy_vs_matched_local_edge_loss=0.0028, SAR_continuous_texture_equal_dose_FMI_loss=0.0023, SAR_weak_texture_equal_dose_local_edge_loss=0.0032, weak_texture_VIF_interaction_0.25=-0.0102, weak_texture_VIF_interaction_0.5=-0.0347, weak_texture_VIF_interaction_0.75=-0.0584, weak_texture_VIF_interaction_1=-0.0790 |
+
+来源：
+
+- `QXS-LWPD-E2-ROUND3-A-TRAIN8000-VAL64-PAPER-RGB-Y`：`test_result/lwpd_e2_round3_v1/train8000_val64_A_20261212/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E2-ROUND3-B-TRAIN8000-VAL64-PAPER-RGB-Y
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-ROUND3-B-TRAIN8000-VAL64-PAPER-RGB-Y | LWPD-E2 Cross空间条件诊断 | diagnostic_fixed_subset | val@0 | 64 | optical_shift1_Qabf_delta=-0.0007, optical_shift2_Qabf_delta=-0.0019, optical_block_Qabf_delta=-0.0056, optical_point_Qabf_delta=-0.0044, sar_shift1_Qabf_delta=-0.0000, sar_shift2_Qabf_delta=-0.0001, sar_block_Qabf_delta=-0.0005, sar_point_Qabf_delta=-0.0004, optical_shift1_shared_minus_private_gate_change=0.0181, sar_shift1_shared_minus_private_gate_change=0.0040 |
+
+来源：
+
+- `QXS-LWPD-E2-ROUND3-B-TRAIN8000-VAL64-PAPER-RGB-Y`：`test_result/lwpd_e2_round3_v1/train8000_val64_B_20261212/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
 ## QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

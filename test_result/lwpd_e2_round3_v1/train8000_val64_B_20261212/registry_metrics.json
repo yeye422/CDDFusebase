@@ -1,0 +1,12 @@
+{
+  "optical_shift1_Qabf_delta": -0.0006925516874887704,
+  "optical_shift2_Qabf_delta": -0.001875396181082109,
+  "optical_block_Qabf_delta": -0.005565940847037204,
+  "optical_point_Qabf_delta": -0.004365082590268571,
+  "sar_shift1_Qabf_delta": -4.928322301449295e-05,
+  "sar_shift2_Qabf_delta": -0.00014415071848509348,
+  "sar_block_Qabf_delta": -0.0005435786325510387,
+  "sar_point_Qabf_delta": -0.00042603911278645164,
+  "optical_shift1_shared_minus_private_gate_change": 0.01812998712011904,
+  "sar_shift1_shared_minus_private_gate_change": 0.004038264572737186
+}

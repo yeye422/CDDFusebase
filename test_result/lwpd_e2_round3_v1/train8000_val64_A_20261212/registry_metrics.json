@@ -1,0 +1,11 @@
+{
+  "SAR_proxy_hard_FMI_loss": 0.02595181141139989,
+  "SAR_proxy_soft_FMI_loss": 0.02683935122319478,
+  "SAR_proxy_vs_matched_local_edge_loss": 0.002799253478392485,
+  "SAR_continuous_texture_equal_dose_FMI_loss": 0.002306881428396326,
+  "SAR_weak_texture_equal_dose_local_edge_loss": 0.003200283548768619,
+  "weak_texture_VIF_interaction_0.25": -0.010197800091751474,
+  "weak_texture_VIF_interaction_0.5": -0.034650540007854676,
+  "weak_texture_VIF_interaction_0.75": -0.05838131868528114,
+  "weak_texture_VIF_interaction_1": -0.07895634801716997
+}
