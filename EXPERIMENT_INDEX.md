@@ -3681,6 +3681,42 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200-E2-shared`：`test_result/lwpd_e2_baseline_diagnostics_v1/val16/offset200/gradient/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 - `QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-VAL16-OFFSET200-E2-joint`：`test_result/lwpd_e2_baseline_diagnostics_v1/val16/offset200/gradient/registry_metrics.json`；checkpoint `models/lwpd_qxs_ablation_v1/e2_seed42/epoch_016.pth`。
 
+## QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E0 | LWPD-E2 E0 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3310, MI=3.7969, FMI=0.6778, PSNR=14.2147, Qabf=0.7098, Nabf=0.0879, AG=24.2619, SF=43.8882, SD=50.9956, CC=0.5662, SCD=1.3448, SSIM=0.5366, MS_SSIM=0.5711, VIF=0.3555, optical_strong_edge_quality=0.3309, sar_strong_edge_quality=0.8815 |
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E1 | LWPD-E2 E1 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3317, MI=3.7946, FMI=0.6777, PSNR=14.2140, Qabf=0.7096, Nabf=0.0891, AG=24.3055, SF=43.9707, SD=51.0177, CC=0.5663, SCD=1.3463, SSIM=0.5366, MS_SSIM=0.5711, VIF=0.3554, optical_strong_edge_quality=0.3317, sar_strong_edge_quality=0.8806 |
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E2 | LWPD-E2 E2 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3329, MI=3.7892, FMI=0.6774, PSNR=14.2128, Qabf=0.7093, Nabf=0.0907, AG=24.3724, SF=44.0978, SD=51.0512, CC=0.5663, SCD=1.3482, SSIM=0.5367, MS_SSIM=0.5712, VIF=0.3551, optical_strong_edge_quality=0.3328, sar_strong_edge_quality=0.8791 |
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E3 | LWPD-E2 E3 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3349, MI=3.7778, FMI=0.6772, PSNR=14.2105, Qabf=0.7086, Nabf=0.0934, AG=24.4880, SF=44.3184, SD=51.1081, CC=0.5663, SCD=1.3510, SSIM=0.5368, MS_SSIM=0.5712, VIF=0.3543, optical_strong_edge_quality=0.3346, sar_strong_edge_quality=0.8765 |
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E4 | LWPD-E2 E4 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3393, MI=3.7457, FMI=0.6756, PSNR=14.2045, Qabf=0.7064, Nabf=0.0991, AG=24.7326, SF=44.7893, SD=51.2279, CC=0.5662, SCD=1.3546, SSIM=0.5367, MS_SSIM=0.5711, VIF=0.3522, optical_strong_edge_quality=0.3376, sar_strong_edge_quality=0.8710 |
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E5 | LWPD-E2 E5 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3323, MI=3.7893, FMI=0.6789, PSNR=14.2090, Qabf=0.7097, Nabf=0.0919, AG=24.3717, SF=44.0740, SD=51.0470, CC=0.5661, SCD=1.3444, SSIM=0.5363, MS_SSIM=0.5710, VIF=0.3554, optical_strong_edge_quality=0.3306, sar_strong_edge_quality=0.8816 |
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E6 | LWPD-E2 E6 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3342, MI=3.7818, FMI=0.6786, PSNR=14.2071, Qabf=0.7092, Nabf=0.0946, AG=24.4821, SF=44.2831, SD=51.1027, CC=0.5662, SCD=1.3478, SSIM=0.5365, MS_SSIM=0.5711, VIF=0.3550, optical_strong_edge_quality=0.3325, sar_strong_edge_quality=0.8792 |
+
+来源：
+
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E0`：`test_result/lwpd_e2_gate_causality_v1/val64_dose_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E1`：`test_result/lwpd_e2_gate_causality_v1/val64_dose_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E2`：`test_result/lwpd_e2_gate_causality_v1/val64_dose_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E3`：`test_result/lwpd_e2_gate_causality_v1/val64_dose_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E4`：`test_result/lwpd_e2_gate_causality_v1/val64_dose_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E5`：`test_result/lwpd_e2_gate_causality_v1/val64_dose_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-DOSE-PAPER-NATIVE-Y-E6`：`test_result/lwpd_e2_gate_causality_v1/val64_dose_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+
+## QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-MECHANISM-PAPER-NATIVE-Y
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-MECHANISM-PAPER-NATIVE-Y-E0 | LWPD-E2 E0 | diagnostic_fixed_subset | val@0 | 64 | EN=7.3310, MI=3.7969, FMI=0.6778, PSNR=14.2147, Qabf=0.7098, Nabf=0.0879, AG=24.2619, SF=43.8882, SD=50.9956, CC=0.5662, SCD=1.3448, SSIM=0.5366, MS_SSIM=0.5711, VIF=0.3555, optical_strong_edge_quality=0.3309, sar_strong_edge_quality=0.8815 |
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-MECHANISM-PAPER-NATIVE-Y-self_only | LWPD-E2 self_only | diagnostic_fixed_subset | val@0 | 64 | EN=7.3357, MI=3.7680, FMI=0.6759, PSNR=14.2105, Qabf=0.7075, Nabf=0.0951, AG=24.5305, SF=44.4146, SD=51.1323, CC=0.5665, SCD=1.3555, SSIM=0.5371, MS_SSIM=0.5715, VIF=0.3535, optical_strong_edge_quality=0.3364, sar_strong_edge_quality=0.8731 |
+| QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-MECHANISM-PAPER-NATIVE-Y-cross_only | LWPD-E2 cross_only | diagnostic_fixed_subset | val@0 | 64 | EN=7.3230, MI=3.7508, FMI=0.6770, PSNR=14.2245, Qabf=0.7065, Nabf=0.0813, AG=23.7808, SF=43.0220, SD=50.7671, CC=0.5663, SCD=1.3402, SSIM=0.5357, MS_SSIM=0.5711, VIF=0.3522, optical_strong_edge_quality=0.3232, sar_strong_edge_quality=0.8849 |
+
+来源：
+
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-MECHANISM-PAPER-NATIVE-Y-E0`：`test_result/lwpd_e2_gate_causality_v1/val64_mechanism_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-MECHANISM-PAPER-NATIVE-Y-self_only`：`test_result/lwpd_e2_gate_causality_v1/val64_mechanism_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+- `QXS-LWPD-E2-GATE-CAUSALITY-V1-VAL64-MECHANISM-PAPER-NATIVE-Y-cross_only`：`test_result/lwpd_e2_gate_causality_v1/val64_mechanism_20261210/diagnosis.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/lwpd/epoch_016.pth`。
+
 ## QXS-LWPD-E2-GRADIENT-WEIGHT-V1-SEED42-TRAIN-E2-FT
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
