@@ -1,0 +1,20 @@
+{
+  "reviewer": "assistant_visual",
+  "human_review_completed": false,
+  "protocol": "Review only the blind optical/SAR crop around its crosshair. Record labels, confidence and notes before opening the proxy key. Join the frozen review and key by roi_id.",
+  "unit": "48x48 optical/SAR ROI pair",
+  "sampling": "40 Batch 1 proxy-stratified ROIs, 10 per proxy class",
+  "review_file": "assistant_blind_review.csv",
+  "review_sha256_lf_normalized": "8d4cc2a07cf6ae01502575a66ec19c187ddde94f00d754a68a4efaf9cecbedf9",
+  "proxy_key_file": "proxy_key.csv",
+  "proxy_key_sha256_lf_normalized": "32beabae1718b37ec2c3d10913e87f8d5a4e58911a94a41a56bfb85f6eb096b4",
+  "reviewed_n": 40,
+  "proxy_agreement_n": 10,
+  "ambiguous_n": 7,
+  "confusion_proxy_to_review": {
+    "shared": {"shared": 4, "optical_only": 6, "sar_only": 0, "uncertain_texture": 0, "ambiguous": 0},
+    "optical_only": {"shared": 2, "optical_only": 5, "sar_only": 0, "uncertain_texture": 1, "ambiguous": 2},
+    "sar_only": {"shared": 1, "optical_only": 3, "sar_only": 0, "uncertain_texture": 5, "ambiguous": 1},
+    "uncertain_texture": {"shared": 1, "optical_only": 2, "sar_only": 2, "uncertain_texture": 1, "ambiguous": 4}
+  }
+}
