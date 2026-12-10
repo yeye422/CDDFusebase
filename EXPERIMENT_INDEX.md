@@ -1,6 +1,6 @@
 # 实验数据索引
 
-更新时间：2026-12-08  
+更新时间：2026-12-10  
 Schema：v1
 
 ## 使用规则
@@ -282,6 +282,20 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-BISHIP-F1A-VAL64-A0128EAB50EAFC55-B2`：`test_result/biship_v1/f1a_seed42/val64/B2/metrics.csv`；checkpoint `test_result/biship_v1/f1a_seed42/heads/B2/head.pth`。
 - `QXS-BISHIP-F1A-VAL64-A0128EAB50EAFC55-B3`：`test_result/biship_v1/f1a_seed42/val64/B3/metrics.csv`；checkpoint `test_result/biship_v1/f1a_seed42/heads/B3/head.pth`。
 - `QXS-BISHIP-F1A-VAL64-A0128EAB50EAFC55-B7`：`test_result/biship_v1/f1a_seed42/val64/B7/metrics.csv`；checkpoint `test_result/biship_v1/f1a_seed42/heads/B7/head.pth`。
+
+## QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-control | 原版 CDDFuse（从头训练） | archived_test_comparison | test@0 | 1000 | 0.6597 | 0.7855 | 0.0327 | 0.5286 | 0.5936 | 0.3571 |
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-lwpd | CDDFuse＋仅替换 LWPD-E2 分解（8,000 对整图 AMP） | archived_test_comparison | test@0 | 1000 | 0.6709 | 0.8095 | 0.0370 | 0.5251 | 0.5872 | 0.3934 |
+| QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-optical_base | LWPD-E2 光学 Base 锚定版 | archived_test_comparison | test@0 | 1000 | 0.6783 | 0.8130 | 0.0196 | 0.5267 | 0.5878 | 0.3909 |
+
+来源：
+
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-control`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_v1/control/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-lwpd`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-optical_base`：`test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/registry_metrics.json`；checkpoint `models/e2_scratch_base_anchor_v1/seed42/epoch_016.pth`。
 
 ## QXS-CFDR-STUDY-FROZEN-SEED42-TEST1000-EPOCH04-JOINT-REF-FMI
 

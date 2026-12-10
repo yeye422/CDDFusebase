@@ -1,6 +1,6 @@
 # 测试输出目录记录
 
-更新时间：2026-12-08  
+更新时间：2026-12-10  
 来源：`EXPERIMENT_REGISTRY.json`（自动生成，请勿手工修改表格）
 
 ## 维护规则
@@ -779,6 +779,9 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/e2_max_sar_norm_cap_v1/val200/Max` | `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-Max`：Max | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f |
 | `test_result/e2_max_sar_norm_cap_v1/val200/Max-SARCap` | `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-Max-SARCap`：Max-SARCap | validation_complete | QXS-SAROPT / val@0 | 200 | QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f |
 | `test_result/e2_max_sar_norm_cap_v1/training` | `QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-TRAIN`：Max-SARCap | training_complete | QXS-SAROPT / train@0 | 1024 | QXS-E2-MAX-SAR-NORM-CAP-V1-509da116159f-TRAIN |
+| `test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/control` | `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-control`：原版 CDDFuse（从头训练） | archived_test_comparison | QXS-SAROPT / test@0 | 1000 | QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1 |
+| `test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/lwpd` | `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-lwpd`：CDDFuse＋仅替换 LWPD-E2 分解（8,000 对整图 AMP） | archived_test_comparison | QXS-SAROPT / test@0 | 1000 | QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1 |
+| `test_result/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/test1000_three_arm_comparison_v1/optical_base` | `QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1-optical_base`：LWPD-E2 光学 Base 锚定版 | archived_test_comparison | QXS-SAROPT / test@0 | 1000 | QXS-CDDFUSE-LWPD-FULLIMAGE-AMP-ANCHOR-ARCHIVES-TEST1000-V1 |
 
 ## 当前 SPD 主线目录
 
