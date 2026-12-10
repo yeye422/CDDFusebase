@@ -138269,6 +138269,4100 @@
         }
       },
       "notes": "默认区域阈值下的结构代理统计；七组阈值及逐景配对差值见 structure_statistics.csv 与 structure_paired_effects.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-E0",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 E0",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.3931260547271975,
+        "MI": 4.69374178531197,
+        "FMI": 0.6870683614134725,
+        "PSNR": 13.872357235514649,
+        "Qabf": 0.7329196756552094,
+        "Nabf": 0.11723270229168624,
+        "AG": 25.079816411567187,
+        "SF": 44.92607698894641,
+        "SD": 52.33946477859733,
+        "CC": 0.5574471047379994,
+        "SCD": 1.258192411232161,
+        "SSIM": 0.5264559829927788,
+        "MS_SSIM": 0.5617382496565034,
+        "VIF": 0.3928981721769588
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "E0",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "E0",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "E0",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "E0",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "E0",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "E0",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "E0",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "E0",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "E0",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "E0",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "E0",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "E0",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "E0",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "E0",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-detail_shared",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 detail_shared",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.393898686679667,
+        "MI": 4.650679286366773,
+        "FMI": 0.6698892242784164,
+        "PSNR": 13.87427177651734,
+        "Qabf": 0.7308231603966229,
+        "Nabf": 0.11639921537356267,
+        "AG": 25.034945042898595,
+        "SF": 44.8090972384498,
+        "SD": 52.296949275530295,
+        "CC": 0.5573888657757748,
+        "SCD": 1.247946395862852,
+        "SSIM": 0.5262194860994561,
+        "MS_SSIM": 0.5617573927159621,
+        "VIF": 0.3840726374018985
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "detail_shared",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "detail_shared",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "detail_shared",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "detail_shared",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "detail_shared",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "detail_shared",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "detail_shared",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "detail_shared",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "detail_shared",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "detail_shared",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "detail_shared",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "detail_shared",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "detail_shared",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "detail_shared",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-random_shared",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 random_shared",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.39267118425671,
+        "MI": 4.600718676308872,
+        "FMI": 0.6747919950338856,
+        "PSNR": 13.87517299070755,
+        "Qabf": 0.7303041588003322,
+        "Nabf": 0.1144683938888381,
+        "AG": 24.998353733716183,
+        "SF": 44.78734121795413,
+        "SD": 52.29462936407751,
+        "CC": 0.557382299945194,
+        "SCD": 1.249389578997456,
+        "SSIM": 0.5263465272601207,
+        "MS_SSIM": 0.5617596111656874,
+        "VIF": 0.3793493645119512
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "random_shared",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "random_shared",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "random_shared",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "random_shared",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "random_shared",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "random_shared",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "random_shared",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "random_shared",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "random_shared",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "random_shared",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "random_shared",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "random_shared",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "random_shared",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "random_shared",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-base_shared",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 base_shared",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.400528895448277,
+        "MI": 4.556984394219253,
+        "FMI": 0.599804206664378,
+        "PSNR": 13.848271157610709,
+        "Qabf": 0.7173451756384394,
+        "Nabf": 0.12356139185077704,
+        "AG": 25.35772174370979,
+        "SF": 45.63557909612856,
+        "SD": 52.21927521973328,
+        "CC": 0.5521720503046482,
+        "SCD": 1.1784757942323592,
+        "SSIM": 0.5223691652780156,
+        "MS_SSIM": 0.5593093775264878,
+        "VIF": 0.3555181244783522
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "base_shared",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "base_shared",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "base_shared",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "base_shared",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "base_shared",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "base_shared",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "base_shared",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "base_shared",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "base_shared",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "base_shared",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "base_shared",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "base_shared",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "base_shared",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "base_shared",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-both_shared",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 both_shared",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.397821373751867,
+        "MI": 4.554240285168335,
+        "FMI": 0.591516121046382,
+        "PSNR": 13.842428600973424,
+        "Qabf": 0.7162432852300148,
+        "Nabf": 0.12327253077798027,
+        "AG": 25.321903852259812,
+        "SF": 45.560134959321495,
+        "SD": 52.18076765363181,
+        "CC": 0.5513508946164527,
+        "SCD": 1.1735097369686147,
+        "SSIM": 0.5217583644889399,
+        "MS_SSIM": 0.558902427873566,
+        "VIF": 0.3537382288441479
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "both_shared",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "both_shared",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "both_shared",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "both_shared",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "both_shared",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "both_shared",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "both_shared",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "both_shared",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "both_shared",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "both_shared",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "both_shared",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "both_shared",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "both_shared",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "both_shared",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-detail_optical_only",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 detail_optical_only",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.388764820991786,
+        "MI": 4.574920040613235,
+        "FMI": 0.6819833997247368,
+        "PSNR": 13.879479342304785,
+        "Qabf": 0.728303929079134,
+        "Nabf": 0.11344112886156063,
+        "AG": 24.95111017396461,
+        "SF": 44.5643770425624,
+        "SD": 52.15631815393588,
+        "CC": 0.5575570461179616,
+        "SCD": 1.2591607464906092,
+        "SSIM": 0.5258879932601394,
+        "MS_SSIM": 0.562015626077061,
+        "VIF": 0.38488895908771265
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "detail_optical_only",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "detail_optical_only",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "detail_optical_only",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "detail_optical_only",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "detail_optical_only",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "detail_optical_only",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "detail_optical_only",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "detail_optical_only",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "detail_optical_only",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "detail_optical_only",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "detail_optical_only",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "detail_optical_only",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "detail_optical_only",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "detail_optical_only",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-random_optical_only",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 random_optical_only",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.389565218588032,
+        "MI": 4.534854273366393,
+        "FMI": 0.681887564835755,
+        "PSNR": 13.875716791305223,
+        "Qabf": 0.7264069694778131,
+        "Nabf": 0.10995619780703854,
+        "AG": 24.845135516489275,
+        "SF": 44.524959785787,
+        "SD": 52.23539671263822,
+        "CC": 0.5576137086272676,
+        "SCD": 1.2623435632817954,
+        "SSIM": 0.5259291225016475,
+        "MS_SSIM": 0.5619244733567427,
+        "VIF": 0.3840826778331181
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "random_optical_only",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "random_optical_only",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "random_optical_only",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "random_optical_only",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "random_optical_only",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "random_optical_only",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "random_optical_only",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "random_optical_only",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "random_optical_only",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "random_optical_only",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "random_optical_only",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "random_optical_only",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "random_optical_only",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "random_optical_only",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-detail_sar_only",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 detail_sar_only",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.401296662941093,
+        "MI": 4.248940409225232,
+        "FMI": 0.5762733597906998,
+        "PSNR": 13.89243970455354,
+        "Qabf": 0.7073316822906855,
+        "Nabf": 0.11586398572520334,
+        "AG": 24.51220553332162,
+        "SF": 43.56262262407181,
+        "SD": 51.826305267467916,
+        "CC": 0.5558198915760441,
+        "SCD": 1.2097766651664459,
+        "SSIM": 0.5233774035053527,
+        "MS_SSIM": 0.5617572792584545,
+        "VIF": 0.32017463129805385
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "detail_sar_only",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "detail_sar_only",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "detail_sar_only",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "detail_sar_only",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "detail_sar_only",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "detail_sar_only",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "detail_sar_only",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "detail_sar_only",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "detail_sar_only",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "detail_sar_only",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "detail_sar_only",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "detail_sar_only",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "detail_sar_only",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "detail_sar_only",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-random_sar_only",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 random_sar_only",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.3875228745785435,
+        "MI": 3.9045134260363006,
+        "FMI": 0.5998578553668146,
+        "PSNR": 13.903328903905862,
+        "Qabf": 0.705331294457805,
+        "Nabf": 0.09652124890978592,
+        "AG": 24.06232510249759,
+        "SF": 43.299609165434305,
+        "SD": 51.83799758166435,
+        "CC": 0.5561768857402956,
+        "SCD": 1.2147189282290376,
+        "SSIM": 0.5244763526476244,
+        "MS_SSIM": 0.5616789603119933,
+        "VIF": 0.3137419308796098
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "random_sar_only",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "random_sar_only",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "random_sar_only",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "random_sar_only",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "random_sar_only",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "random_sar_only",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "random_sar_only",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "random_sar_only",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "random_sar_only",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "random_sar_only",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "random_sar_only",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "random_sar_only",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "random_sar_only",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "random_sar_only",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-detail_uncertain_texture",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 detail_uncertain_texture",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.398134515605872,
+        "MI": 4.403293147467728,
+        "FMI": 0.5958061673163034,
+        "PSNR": 13.898410537260757,
+        "Qabf": 0.7115695833722705,
+        "Nabf": 0.11409726213024395,
+        "AG": 24.6133935933201,
+        "SF": 43.63632608663721,
+        "SD": 51.81019397275483,
+        "CC": 0.5560329765009916,
+        "SCD": 1.211082086245108,
+        "SSIM": 0.5243750624821276,
+        "MS_SSIM": 0.5618163697207842,
+        "VIF": 0.33229715131996224
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "detail_uncertain_texture",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "detail_uncertain_texture",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "detail_uncertain_texture",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "detail_uncertain_texture",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "detail_uncertain_texture",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "detail_uncertain_texture",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "detail_uncertain_texture",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "detail_uncertain_texture",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "detail_uncertain_texture",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "detail_uncertain_texture",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "detail_uncertain_texture",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "detail_uncertain_texture",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "detail_uncertain_texture",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "detail_uncertain_texture",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-random_uncertain_texture",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 random_uncertain_texture",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.386222129150763,
+        "MI": 4.052750268979878,
+        "FMI": 0.6164587527365548,
+        "PSNR": 13.893443743177054,
+        "Qabf": 0.7106467760290521,
+        "Nabf": 0.09733821233638279,
+        "AG": 24.29951108691091,
+        "SF": 43.65521351485535,
+        "SD": 51.94727981449788,
+        "CC": 0.55655658958204,
+        "SCD": 1.2183644026980116,
+        "SSIM": 0.5249729463177624,
+        "MS_SSIM": 0.5618452068961621,
+        "VIF": 0.3246341498089222
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "random_uncertain_texture",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "random_uncertain_texture",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "random_uncertain_texture",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "random_uncertain_texture",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "random_uncertain_texture",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "random_uncertain_texture",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "random_uncertain_texture",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "random_uncertain_texture",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "random_uncertain_texture",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "random_uncertain_texture",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "random_uncertain_texture",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "random_uncertain_texture",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "random_uncertain_texture",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "random_uncertain_texture",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-detail_weak_texture",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 detail_weak_texture",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.366422115146578,
+        "MI": 3.6259569654086654,
+        "FMI": 0.5942923940201355,
+        "PSNR": 13.902524380423829,
+        "Qabf": 0.6931467365242003,
+        "Nabf": 0.10022913717874404,
+        "AG": 23.20568814355798,
+        "SF": 43.00615375812059,
+        "SD": 51.84771815053502,
+        "CC": 0.5556861433144811,
+        "SCD": 1.2122901448075445,
+        "SSIM": 0.5220576819930512,
+        "MS_SSIM": 0.5610288099384094,
+        "VIF": 0.3042438404717872
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "detail_weak_texture",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "detail_weak_texture",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "detail_weak_texture",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "detail_weak_texture",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "detail_weak_texture",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "detail_weak_texture",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "detail_weak_texture",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "detail_weak_texture",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "detail_weak_texture",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "detail_weak_texture",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "detail_weak_texture",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "detail_weak_texture",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "detail_weak_texture",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "detail_weak_texture",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-random_weak_texture",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 random_weak_texture",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.389842839486803,
+        "MI": 3.807985788439066,
+        "FMI": 0.5761696780756382,
+        "PSNR": 13.917758516608489,
+        "Qabf": 0.6996963368411587,
+        "Nabf": 0.09563175430776252,
+        "AG": 23.977642768807115,
+        "SF": 42.96108464630506,
+        "SD": 51.6365606173229,
+        "CC": 0.5556796408148008,
+        "SCD": 1.2088920651227673,
+        "SSIM": 0.5232618430862102,
+        "MS_SSIM": 0.5616152486536057,
+        "VIF": 0.30386696849742517
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "random_weak_texture",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "random_weak_texture",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "random_weak_texture",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "random_weak_texture",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "random_weak_texture",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "random_weak_texture",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "random_weak_texture",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "random_weak_texture",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "random_weak_texture",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "random_weak_texture",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "random_weak_texture",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "random_weak_texture",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "random_weak_texture",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "random_weak_texture",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-base_weak_texture",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 base_weak_texture",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.605090490771959,
+        "MI": 2.2564183451628392,
+        "FMI": 0.327933257534447,
+        "PSNR": 13.01822338391194,
+        "Qabf": 0.5413252720637516,
+        "Nabf": 0.22926803288232078,
+        "AG": 35.658834514757515,
+        "SF": 59.89912657004249,
+        "SD": 54.870503176831285,
+        "CC": 0.48275436899032126,
+        "SCD": 0.9742345235249887,
+        "SSIM": 0.366874774289858,
+        "MS_SSIM": 0.47791218269258223,
+        "VIF": 0.13259236755067416
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "base_weak_texture",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "base_weak_texture",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "base_weak_texture",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "base_weak_texture",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "base_weak_texture",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "base_weak_texture",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "base_weak_texture",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "base_weak_texture",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "base_weak_texture",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "base_weak_texture",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "base_weak_texture",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "base_weak_texture",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "base_weak_texture",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "base_weak_texture",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-both_weak_texture",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 both_weak_texture",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.614008774741494,
+        "MI": 2.2717008487421615,
+        "FMI": 0.2902003384872258,
+        "PSNR": 12.660259106455669,
+        "Qabf": 0.5292970891875436,
+        "Nabf": 0.2260287913460985,
+        "AG": 34.818956027926085,
+        "SF": 58.833451606084246,
+        "SD": 55.87198927050941,
+        "CC": 0.4572006174553343,
+        "SCD": 0.9202628118062215,
+        "SSIM": 0.3437323413378305,
+        "MS_SSIM": 0.4610852628450376,
+        "VIF": 0.12214907167278255
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "both_weak_texture",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "both_weak_texture",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "both_weak_texture",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "both_weak_texture",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "both_weak_texture",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "both_weak_texture",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "both_weak_texture",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "both_weak_texture",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "both_weak_texture",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "both_weak_texture",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "both_weak_texture",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "both_weak_texture",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "both_weak_texture",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "both_weak_texture",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-optical_C1",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 optical_C1",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.385035461779371,
+        "MI": 4.568485841199635,
+        "FMI": 0.6863722874001392,
+        "PSNR": 13.878242807527384,
+        "Qabf": 0.7233888886921712,
+        "Nabf": 0.1050224873404166,
+        "AG": 24.544138373018612,
+        "SF": 44.39302275031276,
+        "SD": 52.18555173466145,
+        "CC": 0.5577676330534808,
+        "SCD": 1.2568071317970535,
+        "SSIM": 0.5233820535565201,
+        "MS_SSIM": 0.5616140271272304,
+        "VIF": 0.3855809137147197
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "optical_C1",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "optical_C1",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "optical_C1",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "optical_C1",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "optical_C1",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "optical_C1",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "optical_C1",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "optical_C1",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "optical_C1",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "optical_C1",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "optical_C1",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "optical_C1",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "optical_C1",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "optical_C1",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-optical_C2",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 optical_C2",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.394929681401118,
+        "MI": 4.644080778774279,
+        "FMI": 0.6857096979621786,
+        "PSNR": 13.874445119429272,
+        "Qabf": 0.7296768153363958,
+        "Nabf": 0.11998371946443069,
+        "AG": 25.21268157324315,
+        "SF": 45.00631258376904,
+        "SD": 52.33097239487935,
+        "CC": 0.5575313667023699,
+        "SCD": 1.2613465316606154,
+        "SSIM": 0.5273504430939464,
+        "MS_SSIM": 0.5619937113238754,
+        "VIF": 0.3911853172043217
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "optical_C2",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "optical_C2",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "optical_C2",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "optical_C2",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "optical_C2",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "optical_C2",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "optical_C2",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "optical_C2",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "optical_C2",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "optical_C2",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "optical_C2",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "optical_C2",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "optical_C2",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "optical_C2",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-optical_C3",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 optical_C3",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.392066633246121,
+        "MI": 4.640755163388189,
+        "FMI": 0.6906197068768447,
+        "PSNR": 13.87643235087032,
+        "Qabf": 0.7262595346054515,
+        "Nabf": 0.11815480517381503,
+        "AG": 24.992196957356207,
+        "SF": 44.9391176868761,
+        "SD": 52.3227209717891,
+        "CC": 0.5577872655586866,
+        "SCD": 1.2628587564338916,
+        "SSIM": 0.5265532436667565,
+        "MS_SSIM": 0.5620936627025118,
+        "VIF": 0.3895858429054868
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "optical_C3",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "optical_C3",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "optical_C3",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "optical_C3",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "optical_C3",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "optical_C3",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "optical_C3",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "optical_C3",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "optical_C3",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "optical_C3",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "optical_C3",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "optical_C3",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "optical_C3",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "optical_C3",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-optical_C4",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 optical_C4",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.391983943432662,
+        "MI": 4.658898847271489,
+        "FMI": 0.6921156458689097,
+        "PSNR": 13.877072535771005,
+        "Qabf": 0.7277130626966367,
+        "Nabf": 0.11697943800994233,
+        "AG": 24.99691665393094,
+        "SF": 44.951934351252625,
+        "SD": 52.33579454221018,
+        "CC": 0.5579167513235586,
+        "SCD": 1.2634575206353067,
+        "SSIM": 0.5270946764293423,
+        "MS_SSIM": 0.5621814864681025,
+        "VIF": 0.3906612388375957
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "optical_C4",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "optical_C4",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "optical_C4",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "optical_C4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "optical_C4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "optical_C4",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "optical_C4",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "optical_C4",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "optical_C4",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "optical_C4",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "optical_C4",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "optical_C4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "optical_C4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "optical_C4",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-sar_C1",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 sar_C1",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.392450419815344,
+        "MI": 4.680465489009601,
+        "FMI": 0.6872547339158234,
+        "PSNR": 13.87693407052665,
+        "Qabf": 0.7313829891298379,
+        "Nabf": 0.11565381124631505,
+        "AG": 25.177274671301983,
+        "SF": 45.10128655363658,
+        "SD": 52.36138673685861,
+        "CC": 0.5576098586725048,
+        "SCD": 1.2584046209752822,
+        "SSIM": 0.5261802549337108,
+        "MS_SSIM": 0.561687634462741,
+        "VIF": 0.39139593995608535
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "sar_C1",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "sar_C1",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "sar_C1",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "sar_C1",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "sar_C1",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "sar_C1",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "sar_C1",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "sar_C1",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "sar_C1",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "sar_C1",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "sar_C1",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "sar_C1",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "sar_C1",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "sar_C1",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-sar_C2",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 sar_C2",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.395685770062207,
+        "MI": 4.677263479688665,
+        "FMI": 0.6855663907945624,
+        "PSNR": 13.875245642294574,
+        "Qabf": 0.7321955641924396,
+        "Nabf": 0.1182091231481953,
+        "AG": 25.163665693292657,
+        "SF": 44.97996089168483,
+        "SD": 52.34846257503221,
+        "CC": 0.557743906870435,
+        "SCD": 1.2590240880338075,
+        "SSIM": 0.5256996653990624,
+        "MS_SSIM": 0.5616737694712233,
+        "VIF": 0.3920656615815843
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "sar_C2",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "sar_C2",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "sar_C2",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "sar_C2",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "sar_C2",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "sar_C2",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "sar_C2",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "sar_C2",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "sar_C2",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "sar_C2",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "sar_C2",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "sar_C2",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "sar_C2",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "sar_C2",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-sar_C3",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 sar_C3",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.3920165254665395,
+        "MI": 4.692172443809521,
+        "FMI": 0.6873225092099491,
+        "PSNR": 13.873459403675088,
+        "Qabf": 0.7323138993824327,
+        "Nabf": 0.11616181989077635,
+        "AG": 25.041043595232093,
+        "SF": 44.89956363541505,
+        "SD": 52.32308433269301,
+        "CC": 0.5574613317405362,
+        "SCD": 1.2583332966717005,
+        "SSIM": 0.5267266644008807,
+        "MS_SSIM": 0.5618136997357567,
+        "VIF": 0.39262569601458563
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "sar_C3",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "sar_C3",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "sar_C3",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "sar_C3",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "sar_C3",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "sar_C3",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "sar_C3",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "sar_C3",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "sar_C3",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "sar_C3",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "sar_C3",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "sar_C3",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "sar_C3",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "sar_C3",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
+    },
+    {
+      "id": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63-sar_C4",
+      "comparable_group": "QXS-LWPD-E2-INFORMATION-ATTRIBUTION-V1-BATCH2-TRAIN8000-PAPER-RGB-Y-COMMON63",
+      "method": "LWPD-E2 sar_C4",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 63,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212",
+      "metadata_path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/counterfactual_metrics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "EN": 7.391808012579653,
+        "MI": 4.6948488706017235,
+        "FMI": 0.6873516797322745,
+        "PSNR": 13.87354454295116,
+        "Qabf": 0.7324483243854969,
+        "Nabf": 0.11576502931059986,
+        "AG": 25.03192623400828,
+        "SF": 44.88932350709604,
+        "SD": 52.32057695716022,
+        "CC": 0.5574525617743312,
+        "SCD": 1.2583713404417756,
+        "SSIM": 0.5268054597648811,
+        "MS_SSIM": 0.5618257219798766,
+        "VIF": 0.3927340021695571
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_e2_information_attribution_v1/train8000_val64_batch2_20261212/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "means",
+            "sar_C4",
+            "EN"
+          ],
+          "MI": [
+            "means",
+            "sar_C4",
+            "MI"
+          ],
+          "FMI": [
+            "means",
+            "sar_C4",
+            "FMI"
+          ],
+          "PSNR": [
+            "means",
+            "sar_C4",
+            "PSNR"
+          ],
+          "Qabf": [
+            "means",
+            "sar_C4",
+            "Qabf"
+          ],
+          "Nabf": [
+            "means",
+            "sar_C4",
+            "Nabf"
+          ],
+          "AG": [
+            "means",
+            "sar_C4",
+            "AG"
+          ],
+          "SF": [
+            "means",
+            "sar_C4",
+            "SF"
+          ],
+          "SD": [
+            "means",
+            "sar_C4",
+            "SD"
+          ],
+          "CC": [
+            "means",
+            "sar_C4",
+            "CC"
+          ],
+          "SCD": [
+            "means",
+            "sar_C4",
+            "SCD"
+          ],
+          "SSIM": [
+            "means",
+            "sar_C4",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "means",
+            "sar_C4",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "means",
+            "sar_C4",
+            "VIF"
+          ]
+        }
+      },
+      "notes": "23 条件共同有限 63 景汇总。原始记录保留 64 景；分家族配对使用 63 或 64 景，见 paired_statistics.csv。"
     }
   ]
 }
