@@ -108,14 +108,14 @@ def edge_regions(directory, optical, sar):
         mask = supported.copy()
         if supported.any():
             mask &= magnitude >= np.quantile(magnitude[supported], EDGE_QUANTILE)
-        Image.fromarray(mask.astype(np.uint8) * 255).save(directory / f"{modality}_strong_edges.png")
+        if directory is not None:
+            Image.fromarray(mask.astype(np.uint8) * 255).save(directory / f"{modality}_strong_edges.png")
         regions[modality] = (magnitude, angle, mask)
     return regions
 
 
-def output_scores(image, optical, sar, regions):
-    values = {name: float(getattr(FusionEvaluator, name)(image, optical, sar))
-              for name in FUSION_METRICS}
+def strong_edge_scores(image, regions):
+    values = {}
     out_magnitude, out_angle = FusionEvaluator.Qabf_getArray(image.astype(float))
     for modality, (magnitude, angle, mask) in regions.items():
         values[f"{modality}_strong_edge_pixels"] = int(mask.sum())
@@ -123,6 +123,14 @@ def output_scores(image, optical, sar, regions):
         values[f"{modality}_strong_edge_quality"] = float(quality[mask].mean()) if mask.any() else None
     return {name: value if value is not None and math.isfinite(value) else None
             for name, value in values.items()}
+
+
+def output_scores(image, optical, sar, regions):
+    values = {name: float(getattr(FusionEvaluator, name)(image, optical, sar))
+              for name in FUSION_METRICS}
+    scores = {name: value if math.isfinite(value) else None for name, value in values.items()}
+    scores.update(strong_edge_scores(image, regions))
+    return scores
 
 
 def preview(directory, arm, models, optical, sar, source_features, parts, haar, fused, base,
