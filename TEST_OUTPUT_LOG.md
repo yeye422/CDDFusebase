@@ -863,6 +863,7 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_full8000_confidence_20261211-024914-446283/e3-3_zero` | `QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_zero`：LWPD-E3-A e3-3 e3-3_zero | validation_complete | QXS-SAROPT / val@0 | 64 | QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283 |
 | `test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_full8000_confidence_20261211-024914-446283/e3-3_shuffle` | `QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_shuffle`：LWPD-E3-A e3-3 e3-3_shuffle | validation_complete | QXS-SAROPT / val@0 | 64 | QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283 |
 | `test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_full8000_confidence_20261211-024914-446283/e2` | `QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e2`：LWPD-E3-A E2 e2 | validation_complete | QXS-SAROPT / val@0 | 64 | QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283 |
+| `test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212` | `QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-ASSOCIATION-TRAIN8000-VAL64`：E2 Base–Detail 关联与门控互补<br>`QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-CONTRIBUTION-TRAIN8000-VAL64`：E2 Detail 同剂量区域反事实 | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 64 | QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-ASSOCIATION-TRAIN8000-VAL64<br>QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-CONTRIBUTION-TRAIN8000-VAL64 |
 
 ## 当前 SPD 主线目录
 

@@ -144311,6 +144311,304 @@
           ]
         }
       }
+    },
+    {
+      "id": "QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-ASSOCIATION-TRAIN8000-VAL64",
+      "comparable_group": "QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-ASSOCIATION-TRAIN8000-VAL64",
+      "method": "E2 Base–Detail 关联与门控互补",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212",
+      "metadata_path": "test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212/paired_statistics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "structure_proxy",
+      "output_policy": "fp32_feature_structure_maps",
+      "metrics": {
+        "optical_fine_Base_conditioned_Detail_recall": -0.074201325363617,
+        "optical_coarse_Base_conditioned_Detail_recall": -0.062008627396327384,
+        "sar_fine_Base_conditioned_Detail_recall": 0.02146455268601377,
+        "sar_coarse_Base_conditioned_Detail_recall": 0.02891189577384302,
+        "optical_LH_Base_complement_shared_proxy": 0.03426780796928033,
+        "optical_HL_Base_complement_shared_proxy": 0.033517231465668956,
+        "optical_HH_Base_complement_shared_proxy": 0.03562705540316205,
+        "sar_LH_Base_complement_shared_proxy": 0.03701968464056619,
+        "sar_HL_Base_complement_shared_proxy": 0.037017742642178844,
+        "sar_HH_Base_complement_shared_proxy": 0.036873621301798123
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212/registry_metrics.json",
+        "paths": {
+          "optical_fine_Base_conditioned_Detail_recall": [
+            "mean",
+            "association",
+            "optical_fine_Base_conditioned_Detail_recall"
+          ],
+          "optical_coarse_Base_conditioned_Detail_recall": [
+            "mean",
+            "association",
+            "optical_coarse_Base_conditioned_Detail_recall"
+          ],
+          "sar_fine_Base_conditioned_Detail_recall": [
+            "mean",
+            "association",
+            "sar_fine_Base_conditioned_Detail_recall"
+          ],
+          "sar_coarse_Base_conditioned_Detail_recall": [
+            "mean",
+            "association",
+            "sar_coarse_Base_conditioned_Detail_recall"
+          ],
+          "optical_LH_Base_complement_shared_proxy": [
+            "mean",
+            "association",
+            "optical_LH_Base_complement_shared_proxy"
+          ],
+          "optical_HL_Base_complement_shared_proxy": [
+            "mean",
+            "association",
+            "optical_HL_Base_complement_shared_proxy"
+          ],
+          "optical_HH_Base_complement_shared_proxy": [
+            "mean",
+            "association",
+            "optical_HH_Base_complement_shared_proxy"
+          ],
+          "sar_LH_Base_complement_shared_proxy": [
+            "mean",
+            "association",
+            "sar_LH_Base_complement_shared_proxy"
+          ],
+          "sar_HL_Base_complement_shared_proxy": [
+            "mean",
+            "association",
+            "sar_HL_Base_complement_shared_proxy"
+          ],
+          "sar_HH_Base_complement_shared_proxy": [
+            "mean",
+            "association",
+            "sar_HH_Base_complement_shared_proxy"
+          ]
+        }
+      },
+      "notes": "覆盖为固定 val64；每项实际配对景数见 registry_metrics.json，完整逐景结果见原始 CSV。"
+    },
+    {
+      "id": "QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-CONTRIBUTION-TRAIN8000-VAL64",
+      "comparable_group": "QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-CONTRIBUTION-TRAIN8000-VAL64",
+      "method": "E2 Detail 同剂量区域反事实",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "selected_scene_ids": [
+        "211",
+        "546",
+        "814",
+        "1017",
+        "1276",
+        "1431",
+        "1677",
+        "1985",
+        "2327",
+        "2565",
+        "2914",
+        "3215",
+        "3513",
+        "3819",
+        "4127",
+        "4413",
+        "4666",
+        "4880",
+        "5106",
+        "5500",
+        "5730",
+        "6136",
+        "6417",
+        "6886",
+        "7179",
+        "7371",
+        "7728",
+        "8216",
+        "8456",
+        "8748",
+        "9137",
+        "9488",
+        "9809",
+        "10095",
+        "10413",
+        "10620",
+        "10792",
+        "11109",
+        "11437",
+        "11794",
+        "12107",
+        "12542",
+        "12931",
+        "13299",
+        "13511",
+        "13785",
+        "13989",
+        "14299",
+        "14550",
+        "14879",
+        "15288",
+        "15710",
+        "16045",
+        "16439",
+        "16797",
+        "17157",
+        "17603",
+        "17902",
+        "18316",
+        "18626",
+        "18983",
+        "19266",
+        "19674",
+        "19885"
+      ],
+      "task": "diagnostic",
+      "status": "diagnostic_fixed_subset",
+      "result_dir": "test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212",
+      "metadata_path": "test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212/run_metadata.json",
+      "raw_metrics": "test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212/paired_statistics.csv",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metrics": {
+        "optical_shared_matched_local_edge_loss": 0.003371113840795056,
+        "optical_own_only_matched_local_edge_loss": 0.0009640853182170522,
+        "optical_uncertain_matched_local_edge_loss": 0.001318113929027016,
+        "sar_shared_matched_local_edge_loss": 0.009625099053711846,
+        "sar_own_only_matched_local_edge_loss": 0.0031094708952612146,
+        "sar_uncertain_matched_local_edge_loss": 0.0068232601919608945,
+        "SAR_shared_minus_uncertain_matched_VIF": -0.0008363056529985327,
+        "SAR_own_only_minus_uncertain_matched_VIF": -0.0005352483355122607
+      },
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212/registry_metrics.json",
+        "paths": {
+          "optical_shared_matched_local_edge_loss": [
+            "mean",
+            "contribution",
+            "optical_shared_matched_local_edge_loss"
+          ],
+          "optical_own_only_matched_local_edge_loss": [
+            "mean",
+            "contribution",
+            "optical_own_only_matched_local_edge_loss"
+          ],
+          "optical_uncertain_matched_local_edge_loss": [
+            "mean",
+            "contribution",
+            "optical_uncertain_matched_local_edge_loss"
+          ],
+          "sar_shared_matched_local_edge_loss": [
+            "mean",
+            "contribution",
+            "sar_shared_matched_local_edge_loss"
+          ],
+          "sar_own_only_matched_local_edge_loss": [
+            "mean",
+            "contribution",
+            "sar_own_only_matched_local_edge_loss"
+          ],
+          "sar_uncertain_matched_local_edge_loss": [
+            "mean",
+            "contribution",
+            "sar_uncertain_matched_local_edge_loss"
+          ],
+          "SAR_shared_minus_uncertain_matched_VIF": [
+            "mean",
+            "contribution",
+            "SAR_shared_minus_uncertain_matched_VIF"
+          ],
+          "SAR_own_only_minus_uncertain_matched_VIF": [
+            "mean",
+            "contribution",
+            "SAR_own_only_minus_uncertain_matched_VIF"
+          ]
+        }
+      },
+      "notes": "覆盖为固定 val64；每项实际配对景数见 registry_metrics.json，完整逐景结果见原始 CSV。"
     }
   ]
 }

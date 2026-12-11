@@ -1,0 +1,50 @@
+{
+  "mean": {
+    "association": {
+      "optical_fine_Base_conditioned_Detail_recall": -0.074201325363617,
+      "optical_coarse_Base_conditioned_Detail_recall": -0.062008627396327384,
+      "sar_fine_Base_conditioned_Detail_recall": 0.02146455268601377,
+      "sar_coarse_Base_conditioned_Detail_recall": 0.02891189577384302,
+      "optical_LH_Base_complement_shared_proxy": 0.03426780796928033,
+      "optical_HL_Base_complement_shared_proxy": 0.033517231465668956,
+      "optical_HH_Base_complement_shared_proxy": 0.03562705540316205,
+      "sar_LH_Base_complement_shared_proxy": 0.03701968464056619,
+      "sar_HL_Base_complement_shared_proxy": 0.037017742642178844,
+      "sar_HH_Base_complement_shared_proxy": 0.036873621301798123
+    },
+    "contribution": {
+      "optical_shared_matched_local_edge_loss": 0.003371113840795056,
+      "optical_own_only_matched_local_edge_loss": 0.0009640853182170522,
+      "optical_uncertain_matched_local_edge_loss": 0.001318113929027016,
+      "sar_shared_matched_local_edge_loss": 0.009625099053711846,
+      "sar_own_only_matched_local_edge_loss": 0.0031094708952612146,
+      "sar_uncertain_matched_local_edge_loss": 0.0068232601919608945,
+      "SAR_shared_minus_uncertain_matched_VIF": -0.0008363056529985327,
+      "SAR_own_only_minus_uncertain_matched_VIF": -0.0005352483355122607
+    }
+  },
+  "common_counts": {
+    "association": {
+      "optical_fine_Base_conditioned_Detail_recall": 64,
+      "optical_coarse_Base_conditioned_Detail_recall": 62,
+      "sar_fine_Base_conditioned_Detail_recall": 55,
+      "sar_coarse_Base_conditioned_Detail_recall": 60,
+      "optical_LH_Base_complement_shared_proxy": 64,
+      "optical_HL_Base_complement_shared_proxy": 64,
+      "optical_HH_Base_complement_shared_proxy": 64,
+      "sar_LH_Base_complement_shared_proxy": 64,
+      "sar_HL_Base_complement_shared_proxy": 64,
+      "sar_HH_Base_complement_shared_proxy": 64
+    },
+    "contribution": {
+      "optical_shared_matched_local_edge_loss": 64,
+      "optical_own_only_matched_local_edge_loss": 64,
+      "optical_uncertain_matched_local_edge_loss": 57,
+      "sar_shared_matched_local_edge_loss": 64,
+      "sar_own_only_matched_local_edge_loss": 64,
+      "sar_uncertain_matched_local_edge_loss": 64,
+      "SAR_shared_minus_uncertain_matched_VIF": 64,
+      "SAR_own_only_minus_uncertain_matched_VIF": 64
+    }
+  }
+}

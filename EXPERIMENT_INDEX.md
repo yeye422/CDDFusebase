@@ -3651,6 +3651,26 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-LOCAL-EXCHANGE-SCALE-V1-SCENE4-pilot`：`test_result/e2_local_exchange_scale_diagnosis_v1/scene4/summary.json`；checkpoint `models/e2_scratch_local_correspondence_pilot_v1/seed42/epoch_016.pth`。
 
+## QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-ASSOCIATION-TRAIN8000-VAL64
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-ASSOCIATION-TRAIN8000-VAL64 | E2 Base–Detail 关联与门控互补 | diagnostic_fixed_subset | val@0 | 64 | optical_fine_Base_conditioned_Detail_recall=-0.0742, optical_coarse_Base_conditioned_Detail_recall=-0.0620, sar_fine_Base_conditioned_Detail_recall=0.0215, sar_coarse_Base_conditioned_Detail_recall=0.0289, optical_LH_Base_complement_shared_proxy=0.0343, optical_HL_Base_complement_shared_proxy=0.0335, optical_HH_Base_complement_shared_proxy=0.0356, sar_LH_Base_complement_shared_proxy=0.0370, sar_HL_Base_complement_shared_proxy=0.0370, sar_HH_Base_complement_shared_proxy=0.0369 |
+
+来源：
+
+- `QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-ASSOCIATION-TRAIN8000-VAL64`：`test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-CONTRIBUTION-TRAIN8000-VAL64
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-CONTRIBUTION-TRAIN8000-VAL64 | E2 Detail 同剂量区域反事实 | diagnostic_fixed_subset | val@0 | 64 | optical_shared_matched_local_edge_loss=0.0034, optical_own_only_matched_local_edge_loss=0.0010, optical_uncertain_matched_local_edge_loss=0.0013, sar_shared_matched_local_edge_loss=0.0096, sar_own_only_matched_local_edge_loss=0.0031, sar_uncertain_matched_local_edge_loss=0.0068, SAR_shared_minus_uncertain_matched_VIF=-0.0008, SAR_own_only_minus_uncertain_matched_VIF=-0.0005 |
+
+来源：
+
+- `QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-CONTRIBUTION-TRAIN8000-VAL64`：`test_result/lwpd_base_detail_guidance_v1/train8000_val64_20261212/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
 ## QXS-LWPD-E2-BASELINE-DIAGNOSTICS-V1-TEST1000-OFFSET0
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
