@@ -17,6 +17,7 @@ from cddfuse_lwpd_encoder import LWPD_REPLACEMENT_VARIANT
 from diagnose_lwpd_e2_gate_causality import compose_rgb_y
 from diagnose_lwpd_e2_information_batch2 import BATCH1
 from lwpd_e3a import CONFIDENCE_MODES, E3ADetailExchange, SPECS
+from lwpd_structure_detail import CONTRASTS as STRUCTURE_CONTRASTS, SPECS as STRUCTURE_SPECS, StructureDetailProbe
 from rescore_qxs_test1000_rgb_paper import rgb_y
 from run_cddfuse_lwpd_full import FullImageDataset
 from run_dcfd_frozen import device_identity, quantize, source_pair
@@ -38,7 +39,7 @@ LR, CLIP, ACCUM = 1e-4, .01, 8
 
 
 def source_hashes():
-    names = (Path(__file__).name, "lwpd_e3a.py", "e2_local_correspondence.py", "cddfuse_lwpd_amp.py",
+    names = (Path(__file__).name, "lwpd_e3a.py", "lwpd_structure_detail.py", "e2_local_correspondence.py", "cddfuse_lwpd_amp.py",
              "cddfuse_lwpd_encoder.py", "lwpd.py", "net.py", "train_OS.py", "utils/Evaluator.py")
     return {name: sha256_file(Path(__file__).resolve().parent / name) for name in names}
 
@@ -72,11 +73,31 @@ def backbone(checkpoint, device):
     return models
 
 
+def make_adapter(arm, device):
+    return (StructureDetailProbe(arm) if arm in STRUCTURE_SPECS else E3ADetailExchange(arm)).to(device)
+
+
+def structure_spec(arm):
+    spec = STRUCTURE_SPECS.get(arm)
+    return dict(zip(("optical_active", "sar_active", "use_base", "use_direction_gate"), spec)) if spec else None
+
+
 def predict(models, adapter, optical, sar, valid, *, mode="learned", generator=None):
+    structural = isinstance(adapter, StructureDetailProbe)
     with torch.no_grad():
-        bo, do, bs, ds = models["encoder"](optical, sar)
+        encoder = models["encoder"]
+        if structural:
+            features = [encoder.encoder_level1(encoder.patch_embed(x)) for x in (optical, sar)]
+            (bo, do, bs, ds), info = encoder.lwpd(*features, sar_image=sar, return_diagnostics=True)
+        else:
+            bo, do, bs, ds = encoder(optical, sar)
         base = models["base_fuse"](bo + bs)
-    new_o, new_s, maps = adapter(do, ds, valid, mode=mode, generator=generator)
+    if structural:
+        if mode != "learned":
+            raise ValueError("Structure probes have no confidence intervention")
+        new_o, new_s, maps = adapter((bo, do, bs, ds), info, valid)
+    else:
+        new_o, new_s, maps = adapter(do, ds, valid, mode=mode, generator=generator)
     detail = models["detail_fuse"](new_o + new_s)
     fused, _ = models["decoder"](optical, base, detail)
     return fused, (bo, new_o, bs, new_s), (do, ds), maps
@@ -96,7 +117,7 @@ def diagnostics(parts, old, maps):
     values = {}
     for name, base, detail, source, route in zip(("optical", "sar"), (bo, bs), (do, ds), old, maps):
         support = route["support"]
-        confidences = route["confidence"][support]
+        confidences = route["confidence"][support] if route["confidence"] is not None else None
         values.update({
             f"{name}_base_rms": base.float().square().mean().sqrt().item(),
             f"{name}_e2_detail_rms": source.float().square().mean().sqrt().item(),
@@ -104,14 +125,34 @@ def diagnostics(parts, old, maps):
             f"{name}_residual_rms": route["residual"].float().square().mean().sqrt().item(),
             f"{name}_lambda": route["strength"].item(),
             f"{name}_match_support_fraction": support.float().mean().item(),
-            f"{name}_confidence_mean": confidences.mean().item() if confidences.numel() else None,
+            f"{name}_confidence_mean": confidences.mean().item() if confidences is not None and confidences.numel() else None,
         })
-        if confidences.numel():
+        if confidences is not None and confidences.numel():
             p10, p50, p90 = torch.quantile(confidences, confidences.new_tensor([.1, .5, .9])).tolist()
         else:
             p10 = p50 = p90 = None
         for suffix, value in zip(("p10", "p50", "p90"), (p10, p50, p90)):
             values[f"{name}_confidence_{suffix}"] = value
+        if "base_reference" in route:
+            valid = route["base_valid"] & support
+            ref = route["base_reference"][valid]
+            if ref.numel():
+                lo, hi = torch.quantile(ref, ref.new_tensor([.33, .67]))
+                native = source.float()
+                residual = route["residual"].float()
+                dot = (native * residual).sum(1, keepdim=True)
+                energy = native.square().sum(1, keepdim=True)
+                distinct = hi > lo
+                for group, mask in (("high", valid & (route["base_reference"] >= hi) & distinct),
+                                    ("low", valid & (route["base_reference"] <= lo) & distinct)):
+                    denominator = energy[mask].sum().item()
+                    values[f"{name}_{group}_base_residual_projection"] = (
+                        dot[mask].sum().item() / denominator if denominator > 1e-12 else None)
+                    values[f"{name}_{group}_base_pixels"] = int(mask.sum())
+            else:
+                for group in ("high", "low"):
+                    values[f"{name}_{group}_base_residual_projection"] = None
+                    values[f"{name}_{group}_base_pixels"] = 0
     return values
 
 
@@ -146,7 +187,7 @@ def ledger(output, path, manifest, sample_count, meta, task, *, arm, metrics=Non
 
 
 def train(args, parent, splits, device, previous):
-    adapter = E3ADetailExchange(args.arm).to(device)
+    adapter = make_adapter(args.arm, device)
     models = backbone(parent, device)
     losses = FP32Losses().to(device)
     pairs = splits[args.train_set]
@@ -244,7 +285,8 @@ def train(args, parent, splits, device, previous):
     if filename is None:
         raise RuntimeError("The budget expired before any optimizer update; no trained checkpoint was published")
     write_json(work / "run_metadata.json", dict(
-        format=FORMAT, arm=args.arm, parent=parent, frozen=list(models), train_set=args.train_set, train_pairs=len(pairs),
+        format=FORMAT, arm=args.arm, structure_spec=structure_spec(args.arm), parent=parent,
+        frozen=list(models), train_set=args.train_set, train_pairs=len(pairs),
         epochs=args.epochs, completed_epochs=completed_epochs, budget_stop=stopped,
         last_complete_checkpoint=last_complete, final_epoch_samples_seen=history[-1]["samples_seen"],
         seed=args.seed, shuffle_seed=args.seed, augmentation_epoch_seed="seed + epoch - 1",
@@ -281,9 +323,9 @@ def evaluate(args, parent, pairs, ids, device, previous):
         if state["format"] != FORMAT or state["parent"] != parent:
             raise ValueError(f"Expected Stage A weights from the archived E2 parent: {ckpt}")
         arm = state["arm"]
-        adapter = E3ADetailExchange(arm).to(device).eval()
+        adapter = make_adapter(arm, device).eval()
         adapter.load_state_dict(state["stage_a"], strict=True)
-        modes = CONFIDENCE_MODES if args.confidence_all and SPECS[arm][1] != "none" else ("learned",)
+        modes = CONFIDENCE_MODES if args.confidence_all and arm in SPECS and SPECS[arm][1] != "none" else ("learned",)
         for mode in modes:
             name = f"{arm}_{mode}"
             if name in cases:
@@ -314,7 +356,8 @@ def evaluate(args, parent, pairs, ids, device, previous):
     for case in cases:
         if not case.endswith("_learned"):
             contrasts.append((case, case.rsplit("_", 1)[0] + "_learned"))
-    for before, after in (("e3-1", "e3-2"), ("e3-2", "e3-3"), ("match-only", "e3-3"), ("cycle-only", "e3-3")):
+    for before, after in (("e3-1", "e3-2"), ("e3-2", "e3-3"), ("match-only", "e3-3"),
+                          ("cycle-only", "e3-3"), *STRUCTURE_CONTRASTS):
         if f"{before}_learned" in cases and f"{after}_learned" in cases:
             contrasts.append((f"{before}_learned", f"{after}_learned"))
     means = summarize(work, ids, results, contrasts, diagnostic_fields=(), source_metrics=())
@@ -326,7 +369,7 @@ def evaluate(args, parent, pairs, ids, device, previous):
         output_policy="saved_rgb_uint8_then_y", baseline_csv=base_path.as_posix(),
         baseline_csv_sha256=sha256_file(base_path), device=device_identity(device),
         source_sha256=source_hashes(),
-        cases={name: dict(arm=adapter.arm, confidence=mode, checkpoint=path.as_posix(),
+        cases={name: dict(arm=adapter.arm, structure_spec=structure_spec(adapter.arm), confidence=mode, checkpoint=path.as_posix(),
                           checkpoint_sha256=sha256_file(path)) for name, (adapter, mode, path) in cases.items()},
     ))
     work.rename(args.output_dir)
@@ -340,7 +383,44 @@ def evaluate(args, parent, pairs, ids, device, previous):
     print(args.output_dir)
 
 
-def smoke(parent, pair, device):
+def structure_smoke(parent, pair, device):
+    models = backbone(parent, device)
+    _, _, _, (optical, sar) = source_pair(pair, device)
+    valid = sar > 0
+    with torch.no_grad():
+        expected, _ = forward_variant(models, LWPD_REPLACEMENT_VARIANT, optical, sar)
+    for arm in STRUCTURE_SPECS:
+        seed_everything(42)
+        adapter = make_adapter(arm, device)
+        with torch.no_grad():
+            initial, parts, old, _ = predict(models, adapter, optical, sar, valid)
+            torch.testing.assert_close(initial, expected, rtol=0, atol=0)
+            for detail, original in zip(parts[1::2], old):
+                torch.testing.assert_close(detail, original, rtol=0, atol=0)
+            for head in adapter.heads.values():
+                head[-1].bias.fill_(.01)
+            _, changed, old, routes = predict(models, adapter, optical, sar, valid)
+            for enabled, detail, previous, route in zip(adapter.active, changed[1::2], old, routes):
+                assert bool((detail != previous).any()) == enabled
+                assert torch.isfinite(route["base_reference"]).all()
+        print(f"{arm}: exact E2 initialization and intended modality isolation verified.")
+    seed_everything(42)
+    adapter = make_adapter("bg-joint", device)
+    with torch.autocast("cuda", dtype=torch.float16):
+        fused, parts, _, _ = predict(models, adapter, optical, sar, valid)
+        loss, _ = objective(FP32Losses().to(device), (optical, sar, valid.float()), fused, parts)
+    loss.backward()
+    for head in adapter.heads.values():
+        grad = head[-1].weight.grad
+        assert grad is not None and grad.isfinite().all() and grad.abs().sum() > 0
+    assert all(parameter.grad is None for model in models.values() for parameter in model.parameters())
+    print("Joint probe: finite CUDA AMP gradients in both residual heads; frozen network has no gradients.")
+
+
+def smoke(parent, pair, device, arm):
+    if arm in STRUCTURE_SPECS:
+        structure_smoke(parent, pair, device)
+        return
     models = backbone(parent, device)
     _, _, _, (optical, sar) = source_pair(pair, device)
     with torch.no_grad():
@@ -373,7 +453,7 @@ def main():
     parser.add_argument("stage", choices=("train", "eval", "smoke"))
     parser.add_argument("--device", choices=["cuda"], default="cuda")
     parser.add_argument("--metric-profile", choices=["paper"], default="paper")
-    parser.add_argument("--arm", choices=SPECS, default="e3-3")
+    parser.add_argument("--arm", choices=(*SPECS, *STRUCTURE_SPECS), default="e3-3")
     parser.add_argument("--train-set", choices=("pilot1024", "full8000"), default="pilot1024")
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--seed", type=int, default=42)
@@ -399,7 +479,7 @@ def main():
     elif args.stage == "eval":
         evaluate(args, parent, splits["val"], ids, device, previous)
     else:
-        smoke(parent, splits["val"][0], device)
+        smoke(parent, splits["val"][0], device, args.arm)
 
 
 if __name__ == "__main__":
