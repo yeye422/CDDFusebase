@@ -3931,6 +3931,26 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-LWPD-E2-ROUND3-B-TRAIN8000-VAL64-PAPER-RGB-Y`：`test_result/lwpd_e2_round3_v1/train8000_val64_B_20261212/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
 
+## QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a1_learned | LWPD-E3-A bg-a1 bg-a1_learned | validation_complete | val@0 | 64 | EN=7.3758, MI=4.6946, FMI=0.7070, PSNR=13.9880, Qabf=0.7339, Nabf=0.1159, AG=24.9215, SF=44.6304, SD=51.8846, CC=0.5578, SCD=1.2644, SSIM=0.5276, MS_SSIM=0.5633, VIF=0.3956 |
+| QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a2_learned | LWPD-E3-A bg-a2 bg-a2_learned | validation_complete | val@0 | 64 | EN=7.3757, MI=4.6975, FMI=0.7065, PSNR=13.9895, Qabf=0.7339, Nabf=0.1154, AG=24.9149, SF=44.6209, SD=51.8848, CC=0.5578, SCD=1.2645, SSIM=0.5277, MS_SSIM=0.5632, VIF=0.3958 |
+| QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a3_learned | LWPD-E3-A bg-a3 bg-a3_learned | validation_complete | val@0 | 64 | EN=7.3751, MI=4.7021, FMI=0.7032, PSNR=14.0114, Qabf=0.7340, Nabf=0.1131, AG=24.8983, SF=44.6196, SD=51.9170, CC=0.5575, SCD=1.2659, SSIM=0.5282, MS_SSIM=0.5631, VIF=0.3970 |
+| QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-dir_learned | LWPD-E3-A bg-dir bg-dir_learned | validation_complete | val@0 | 64 | EN=7.3750, MI=4.7023, FMI=0.7025, PSNR=14.0119, Qabf=0.7340, Nabf=0.1129, AG=24.8971, SF=44.6189, SD=51.9179, CC=0.5575, SCD=1.2660, SSIM=0.5283, MS_SSIM=0.5631, VIF=0.3971 |
+| QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-joint_learned | LWPD-E3-A bg-joint bg-joint_learned | validation_complete | val@0 | 64 | EN=7.3750, MI=4.7023, FMI=0.7024, PSNR=14.0119, Qabf=0.7340, Nabf=0.1129, AG=24.8972, SF=44.6191, SD=51.9179, CC=0.5575, SCD=1.2660, SSIM=0.5283, MS_SSIM=0.5631, VIF=0.3971 |
+| QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-e2 | LWPD-E3-A E2 e2 | validation_complete | val@0 | 64 | EN=7.3763, MI=4.6871, FMI=0.6841, PSNR=13.9630, Qabf=0.7336, Nabf=0.1175, AG=24.9363, SF=44.6299, SD=51.8446, CC=0.5580, SCD=1.2630, SSIM=0.5270, MS_SSIM=0.5634, VIF=0.3942 |
+
+来源：
+
+- `QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a1_learned`：`test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a2_learned`：`test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a3_learned`：`test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-dir_learned`：`test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-joint_learned`：`test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-e2`：`test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
 ## QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
@@ -3986,6 +4006,56 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-match-only_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/match-only_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
 - `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-cycle-only_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/cycle-only_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
 - `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e2`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E3A-TRAINING-bg-a1_pilot1024_seed42_2026-12-11T103112905347
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-bg-a1_pilot1024_seed42_2026-12-11T103112905347 | LWPD-E3-A bg-a1 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-bg-a1_pilot1024_seed42_2026-12-11T103112905347`：`models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/history.csv`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-bg-a2_pilot1024_seed42_2026-12-11T103112905347
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-bg-a2_pilot1024_seed42_2026-12-11T103112905347 | LWPD-E3-A bg-a2 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-bg-a2_pilot1024_seed42_2026-12-11T103112905347`：`models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/history.csv`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-bg-a3_pilot1024_seed42_2026-12-11T103112905347
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-bg-a3_pilot1024_seed42_2026-12-11T103112905347 | LWPD-E3-A bg-a3 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-bg-a3_pilot1024_seed42_2026-12-11T103112905347`：`models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347/history.csv`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-bg-dir_pilot1024_seed42_2026-12-11T103112905347
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-bg-dir_pilot1024_seed42_2026-12-11T103112905347 | LWPD-E3-A bg-dir | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-bg-dir_pilot1024_seed42_2026-12-11T103112905347`：`models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347/history.csv`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-bg-joint_pilot1024_seed42_2026-12-11T103112905347
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-bg-joint_pilot1024_seed42_2026-12-11T103112905347 | LWPD-E3-A bg-joint | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-bg-joint_pilot1024_seed42_2026-12-11T103112905347`：`models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347/history.csv`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
 
 ## QXS-LWPD-E3A-TRAINING-cycle-only_pilot1024_seed42_20261211-024914-446283
 

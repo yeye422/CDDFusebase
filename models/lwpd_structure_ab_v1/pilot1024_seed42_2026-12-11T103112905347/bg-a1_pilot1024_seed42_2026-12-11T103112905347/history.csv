@@ -1,0 +1,2 @@
+epoch,samples_seen,epoch_complete,successful_updates,skipped_updates,loss,intensity,gradient,decomp
+1,1024,1,128,0,0.7455735556286527,0.09540206405654317,0.0650121746421064,2.4872730960407144e-05

@@ -144609,6 +144609,689 @@
         }
       },
       "notes": "覆盖为固定 val64；每项实际配对景数见 registry_metrics.json，完整逐景结果见原始 CSV。"
+    },
+    {
+      "id": "QXS-LWPD-E3A-TRAINING-bg-a1_pilot1024_seed42_2026-12-11T103112905347",
+      "comparable_group": "QXS-LWPD-E3A-TRAINING-bg-a1_pilot1024_seed42_2026-12-11T103112905347",
+      "method": "LWPD-E3-A bg-a1",
+      "task": "training",
+      "status": "training_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "train",
+      "offset": 0,
+      "sample_count": 1024,
+      "split_manifest": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/train_manifest.json",
+      "split_manifest_sha256": "2844f2bc4e4c3bbcbcd1cd5f394d9ab265b49540cc037323a5b6b8433dc1adab",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "b793b23fb0a7490d4a24025e201ac7107eabd4f8e08a3213994b2455ac5ed2cc",
+      "metadata_path": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/run_metadata.json",
+      "result_dir": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347",
+      "raw_metrics": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/history.csv",
+      "metrics": {}
+    },
+    {
+      "id": "QXS-LWPD-E3A-TRAINING-bg-a2_pilot1024_seed42_2026-12-11T103112905347",
+      "comparable_group": "QXS-LWPD-E3A-TRAINING-bg-a2_pilot1024_seed42_2026-12-11T103112905347",
+      "method": "LWPD-E3-A bg-a2",
+      "task": "training",
+      "status": "training_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "train",
+      "offset": 0,
+      "sample_count": 1024,
+      "split_manifest": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/train_manifest.json",
+      "split_manifest_sha256": "2844f2bc4e4c3bbcbcd1cd5f394d9ab265b49540cc037323a5b6b8433dc1adab",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "1d6bf72b6649b96d5033851a634253f40b7ac32c2e51e8de2f5f24930715f230",
+      "metadata_path": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/run_metadata.json",
+      "result_dir": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347",
+      "raw_metrics": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/history.csv",
+      "metrics": {}
+    },
+    {
+      "id": "QXS-LWPD-E3A-TRAINING-bg-a3_pilot1024_seed42_2026-12-11T103112905347",
+      "comparable_group": "QXS-LWPD-E3A-TRAINING-bg-a3_pilot1024_seed42_2026-12-11T103112905347",
+      "method": "LWPD-E3-A bg-a3",
+      "task": "training",
+      "status": "training_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "train",
+      "offset": 0,
+      "sample_count": 1024,
+      "split_manifest": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347/train_manifest.json",
+      "split_manifest_sha256": "2844f2bc4e4c3bbcbcd1cd5f394d9ab265b49540cc037323a5b6b8433dc1adab",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "ad1271cfdd5bdc9d055daa6887d9ac30325243c007aa17b31c95f581c8be64de",
+      "metadata_path": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347/run_metadata.json",
+      "result_dir": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347",
+      "raw_metrics": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347/history.csv",
+      "metrics": {}
+    },
+    {
+      "id": "QXS-LWPD-E3A-TRAINING-bg-dir_pilot1024_seed42_2026-12-11T103112905347",
+      "comparable_group": "QXS-LWPD-E3A-TRAINING-bg-dir_pilot1024_seed42_2026-12-11T103112905347",
+      "method": "LWPD-E3-A bg-dir",
+      "task": "training",
+      "status": "training_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "train",
+      "offset": 0,
+      "sample_count": 1024,
+      "split_manifest": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347/train_manifest.json",
+      "split_manifest_sha256": "2844f2bc4e4c3bbcbcd1cd5f394d9ab265b49540cc037323a5b6b8433dc1adab",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "9ad566aaffa7c64382bff1a4a3707975b57943921d5b6ad0edd0008ae23de456",
+      "metadata_path": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347/run_metadata.json",
+      "result_dir": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347",
+      "raw_metrics": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347/history.csv",
+      "metrics": {}
+    },
+    {
+      "id": "QXS-LWPD-E3A-TRAINING-bg-joint_pilot1024_seed42_2026-12-11T103112905347",
+      "comparable_group": "QXS-LWPD-E3A-TRAINING-bg-joint_pilot1024_seed42_2026-12-11T103112905347",
+      "method": "LWPD-E3-A bg-joint",
+      "task": "training",
+      "status": "training_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "train",
+      "offset": 0,
+      "sample_count": 1024,
+      "split_manifest": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347/train_manifest.json",
+      "split_manifest_sha256": "2844f2bc4e4c3bbcbcd1cd5f394d9ab265b49540cc037323a5b6b8433dc1adab",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "be106e391bdcd83279472902f077921cf3c5596abf9c2e3349ccb30a95a7374c",
+      "metadata_path": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347/run_metadata.json",
+      "result_dir": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347",
+      "raw_metrics": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347/history.csv",
+      "metrics": {}
+    },
+    {
+      "id": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a1_learned",
+      "comparable_group": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64",
+      "method": "LWPD-E3-A bg-a1 bg-a1_learned",
+      "task": "diagnostic",
+      "status": "validation_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "b793b23fb0a7490d4a24025e201ac7107eabd4f8e08a3213994b2455ac5ed2cc",
+      "metadata_path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/run_metadata.json",
+      "result_dir": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-a1_learned",
+      "raw_metrics": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-a1_learned/metrics.csv",
+      "metrics": {
+        "EN": 7.375842097219319,
+        "MI": 4.69457691614355,
+        "FMI": 0.7070335544965368,
+        "PSNR": 13.987966525510934,
+        "Qabf": 0.7338510270631908,
+        "Nabf": 0.11587940889462416,
+        "AG": 24.921495470885553,
+        "SF": 44.63039013773641,
+        "SD": 51.88459446051332,
+        "CC": 0.5577872532578821,
+        "SCD": 1.2643593952353913,
+        "SSIM": 0.5276187846363987,
+        "MS_SSIM": 0.5632506971003505,
+        "VIF": 0.3956457792238164
+      },
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "bg-a1_learned",
+            "EN"
+          ],
+          "MI": [
+            "bg-a1_learned",
+            "MI"
+          ],
+          "FMI": [
+            "bg-a1_learned",
+            "FMI"
+          ],
+          "PSNR": [
+            "bg-a1_learned",
+            "PSNR"
+          ],
+          "Qabf": [
+            "bg-a1_learned",
+            "Qabf"
+          ],
+          "Nabf": [
+            "bg-a1_learned",
+            "Nabf"
+          ],
+          "AG": [
+            "bg-a1_learned",
+            "AG"
+          ],
+          "SF": [
+            "bg-a1_learned",
+            "SF"
+          ],
+          "SD": [
+            "bg-a1_learned",
+            "SD"
+          ],
+          "CC": [
+            "bg-a1_learned",
+            "CC"
+          ],
+          "SCD": [
+            "bg-a1_learned",
+            "SCD"
+          ],
+          "SSIM": [
+            "bg-a1_learned",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "bg-a1_learned",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "bg-a1_learned",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a2_learned",
+      "comparable_group": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64",
+      "method": "LWPD-E3-A bg-a2 bg-a2_learned",
+      "task": "diagnostic",
+      "status": "validation_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "1d6bf72b6649b96d5033851a634253f40b7ac32c2e51e8de2f5f24930715f230",
+      "metadata_path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/run_metadata.json",
+      "result_dir": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-a2_learned",
+      "raw_metrics": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-a2_learned/metrics.csv",
+      "metrics": {
+        "EN": 7.375737141026496,
+        "MI": 4.697532402796327,
+        "FMI": 0.7064972416601438,
+        "PSNR": 13.989548130323657,
+        "Qabf": 0.7338657998010463,
+        "Nabf": 0.11539244637036421,
+        "AG": 24.91491294315219,
+        "SF": 44.62093377371215,
+        "SD": 51.88480885378674,
+        "CC": 0.5577759518426662,
+        "SCD": 1.2645453959860995,
+        "SSIM": 0.5276754727637162,
+        "MS_SSIM": 0.563249219600192,
+        "VIF": 0.3957730550001213
+      },
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "bg-a2_learned",
+            "EN"
+          ],
+          "MI": [
+            "bg-a2_learned",
+            "MI"
+          ],
+          "FMI": [
+            "bg-a2_learned",
+            "FMI"
+          ],
+          "PSNR": [
+            "bg-a2_learned",
+            "PSNR"
+          ],
+          "Qabf": [
+            "bg-a2_learned",
+            "Qabf"
+          ],
+          "Nabf": [
+            "bg-a2_learned",
+            "Nabf"
+          ],
+          "AG": [
+            "bg-a2_learned",
+            "AG"
+          ],
+          "SF": [
+            "bg-a2_learned",
+            "SF"
+          ],
+          "SD": [
+            "bg-a2_learned",
+            "SD"
+          ],
+          "CC": [
+            "bg-a2_learned",
+            "CC"
+          ],
+          "SCD": [
+            "bg-a2_learned",
+            "SCD"
+          ],
+          "SSIM": [
+            "bg-a2_learned",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "bg-a2_learned",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "bg-a2_learned",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-a3_learned",
+      "comparable_group": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64",
+      "method": "LWPD-E3-A bg-a3 bg-a3_learned",
+      "task": "diagnostic",
+      "status": "validation_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a3_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "ad1271cfdd5bdc9d055daa6887d9ac30325243c007aa17b31c95f581c8be64de",
+      "metadata_path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/run_metadata.json",
+      "result_dir": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-a3_learned",
+      "raw_metrics": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-a3_learned/metrics.csv",
+      "metrics": {
+        "EN": 7.375079295697905,
+        "MI": 4.702075952501049,
+        "FMI": 0.7031602430979863,
+        "PSNR": 14.011356624815775,
+        "Qabf": 0.7339976523496771,
+        "Nabf": 0.11307083020097373,
+        "AG": 24.898327760668238,
+        "SF": 44.6196231331314,
+        "SD": 51.91701323732086,
+        "CC": 0.5575481971298221,
+        "SCD": 1.265856025083199,
+        "SSIM": 0.5282336751894494,
+        "MS_SSIM": 0.563116770295575,
+        "VIF": 0.3970435403044541
+      },
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "bg-a3_learned",
+            "EN"
+          ],
+          "MI": [
+            "bg-a3_learned",
+            "MI"
+          ],
+          "FMI": [
+            "bg-a3_learned",
+            "FMI"
+          ],
+          "PSNR": [
+            "bg-a3_learned",
+            "PSNR"
+          ],
+          "Qabf": [
+            "bg-a3_learned",
+            "Qabf"
+          ],
+          "Nabf": [
+            "bg-a3_learned",
+            "Nabf"
+          ],
+          "AG": [
+            "bg-a3_learned",
+            "AG"
+          ],
+          "SF": [
+            "bg-a3_learned",
+            "SF"
+          ],
+          "SD": [
+            "bg-a3_learned",
+            "SD"
+          ],
+          "CC": [
+            "bg-a3_learned",
+            "CC"
+          ],
+          "SCD": [
+            "bg-a3_learned",
+            "SCD"
+          ],
+          "SSIM": [
+            "bg-a3_learned",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "bg-a3_learned",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "bg-a3_learned",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-dir_learned",
+      "comparable_group": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64",
+      "method": "LWPD-E3-A bg-dir bg-dir_learned",
+      "task": "diagnostic",
+      "status": "validation_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-dir_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "9ad566aaffa7c64382bff1a4a3707975b57943921d5b6ad0edd0008ae23de456",
+      "metadata_path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/run_metadata.json",
+      "result_dir": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-dir_learned",
+      "raw_metrics": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-dir_learned/metrics.csv",
+      "metrics": {
+        "EN": 7.375041782025988,
+        "MI": 4.702250452819984,
+        "FMI": 0.7024991006352252,
+        "PSNR": 14.01185927093508,
+        "Qabf": 0.7339900497315914,
+        "Nabf": 0.11287672042644036,
+        "AG": 24.897149295213914,
+        "SF": 44.618929151218545,
+        "SD": 51.91785631276299,
+        "CC": 0.5575367858964988,
+        "SCD": 1.2660295181499086,
+        "SSIM": 0.5282603856659887,
+        "MS_SSIM": 0.563108401170284,
+        "VIF": 0.397102219052961
+      },
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "bg-dir_learned",
+            "EN"
+          ],
+          "MI": [
+            "bg-dir_learned",
+            "MI"
+          ],
+          "FMI": [
+            "bg-dir_learned",
+            "FMI"
+          ],
+          "PSNR": [
+            "bg-dir_learned",
+            "PSNR"
+          ],
+          "Qabf": [
+            "bg-dir_learned",
+            "Qabf"
+          ],
+          "Nabf": [
+            "bg-dir_learned",
+            "Nabf"
+          ],
+          "AG": [
+            "bg-dir_learned",
+            "AG"
+          ],
+          "SF": [
+            "bg-dir_learned",
+            "SF"
+          ],
+          "SD": [
+            "bg-dir_learned",
+            "SD"
+          ],
+          "CC": [
+            "bg-dir_learned",
+            "CC"
+          ],
+          "SCD": [
+            "bg-dir_learned",
+            "SCD"
+          ],
+          "SSIM": [
+            "bg-dir_learned",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "bg-dir_learned",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "bg-dir_learned",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-bg-joint_learned",
+      "comparable_group": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64",
+      "method": "LWPD-E3-A bg-joint bg-joint_learned",
+      "task": "diagnostic",
+      "status": "validation_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "checkpoint": "models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-joint_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth",
+      "checkpoint_sha256": "be106e391bdcd83279472902f077921cf3c5596abf9c2e3349ccb30a95a7374c",
+      "metadata_path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/run_metadata.json",
+      "result_dir": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-joint_learned",
+      "raw_metrics": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/bg-joint_learned/metrics.csv",
+      "metrics": {
+        "EN": 7.375039757069912,
+        "MI": 4.702277636396982,
+        "FMI": 0.7024387413548044,
+        "PSNR": 14.011886770659732,
+        "Qabf": 0.733991448207244,
+        "Nabf": 0.11288493716856808,
+        "AG": 24.897219152038563,
+        "SF": 44.61910592148393,
+        "SD": 51.91791439488664,
+        "CC": 0.5575364655340498,
+        "SCD": 1.2660373191443977,
+        "SSIM": 0.5282607809863661,
+        "MS_SSIM": 0.5631095544747915,
+        "VIF": 0.39710263670728746
+      },
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "bg-joint_learned",
+            "EN"
+          ],
+          "MI": [
+            "bg-joint_learned",
+            "MI"
+          ],
+          "FMI": [
+            "bg-joint_learned",
+            "FMI"
+          ],
+          "PSNR": [
+            "bg-joint_learned",
+            "PSNR"
+          ],
+          "Qabf": [
+            "bg-joint_learned",
+            "Qabf"
+          ],
+          "Nabf": [
+            "bg-joint_learned",
+            "Nabf"
+          ],
+          "AG": [
+            "bg-joint_learned",
+            "AG"
+          ],
+          "SF": [
+            "bg-joint_learned",
+            "SF"
+          ],
+          "SD": [
+            "bg-joint_learned",
+            "SD"
+          ],
+          "CC": [
+            "bg-joint_learned",
+            "CC"
+          ],
+          "SCD": [
+            "bg-joint_learned",
+            "SCD"
+          ],
+          "SSIM": [
+            "bg-joint_learned",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "bg-joint_learned",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "bg-joint_learned",
+            "VIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64-e2",
+      "comparable_group": "QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64",
+      "method": "LWPD-E3-A E2 e2",
+      "task": "diagnostic",
+      "status": "validation_complete",
+      "dataset": "QXS-SAROPT",
+      "split": "val",
+      "offset": 0,
+      "sample_count": 64,
+      "split_manifest": "models/e2_scratch_source_interval_pilot_v1/seed42/pilot_manifest.json",
+      "split_manifest_sha256": "2fdef610f5a548f4f55260b3dbf4766cae7bed151e6a28bd6b5743800ef27ca9",
+      "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+      "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f",
+      "metadata_path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/run_metadata.json",
+      "result_dir": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/e2",
+      "raw_metrics": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/e2/metrics.csv",
+      "metrics": {
+        "EN": 7.37626806091442,
+        "MI": 4.687053188466045,
+        "FMI": 0.6840691096322551,
+        "PSNR": 13.963002356564967,
+        "Qabf": 0.7336423097457134,
+        "Nabf": 0.11753146195056409,
+        "AG": 24.936277779441067,
+        "SF": 44.629932360180064,
+        "SD": 51.844584792214945,
+        "CC": 0.5580272966906974,
+        "SCD": 1.2630024243550746,
+        "SSIM": 0.5269721333227226,
+        "MS_SSIM": 0.5633693162796706,
+        "VIF": 0.3941646363597933
+      },
+      "metric_profile": "paper",
+      "output_policy": "saved_rgb_uint8_then_y",
+      "metric_source": {
+        "type": "json_paths",
+        "path": "test_result/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347_val64/registry_metrics.json",
+        "paths": {
+          "EN": [
+            "e2",
+            "EN"
+          ],
+          "MI": [
+            "e2",
+            "MI"
+          ],
+          "FMI": [
+            "e2",
+            "FMI"
+          ],
+          "PSNR": [
+            "e2",
+            "PSNR"
+          ],
+          "Qabf": [
+            "e2",
+            "Qabf"
+          ],
+          "Nabf": [
+            "e2",
+            "Nabf"
+          ],
+          "AG": [
+            "e2",
+            "AG"
+          ],
+          "SF": [
+            "e2",
+            "SF"
+          ],
+          "SD": [
+            "e2",
+            "SD"
+          ],
+          "CC": [
+            "e2",
+            "CC"
+          ],
+          "SCD": [
+            "e2",
+            "SCD"
+          ],
+          "SSIM": [
+            "e2",
+            "SSIM"
+          ],
+          "MS_SSIM": [
+            "e2",
+            "MS_SSIM"
+          ],
+          "VIF": [
+            "e2",
+            "VIF"
+          ]
+        }
+      }
     }
   ]
 }
