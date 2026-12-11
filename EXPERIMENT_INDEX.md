@@ -4297,6 +4297,20 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint1024`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_020.pth`。
 - `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint8000`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_joint_train8000_u2560_v1/joint/epoch_003.pth`。
 
+## QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-e2 | e2 | archived_test_comparison | test@0 | 1000 | 0.6643 | 0.7239 | 0.1200 | 0.5251 | 0.5708 | 0.3894 |
+| QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-bg-a1 | bg-a1 | formal_test_complete | test@0 | 1000 | 0.6891 | 0.7242 | 0.0936 | 0.5267 | 0.5704 | 0.3943 |
+| QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-bg-a2 | bg-a2 | formal_test_complete | test@0 | 1000 | 0.6867 | 0.7241 | 0.0936 | 0.5266 | 0.5703 | 0.3941 |
+
+来源：
+
+- `QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-e2`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-bg-a1`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a1_full8000_e016_seed42_v1/epoch_016.pth`。
+- `QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-bg-a2`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a2_full8000_e016_seed42_v1/epoch_016.pth`。
+
 ## QXS-OPTICAL-BASE-E2-B1-GDFN-READOUT-V1-VAL800
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
