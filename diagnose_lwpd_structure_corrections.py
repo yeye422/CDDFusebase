@@ -166,7 +166,7 @@ def main():
         split_manifest_sha256=sha256_file(MANIFEST), checkpoint=path.as_posix(),
         checkpoint_sha256=sha256_file(path), metadata_path=(args.output_dir / "run_metadata.json").as_posix(),
         result_dir=args.output_dir.as_posix(), raw_metrics=(args.output_dir / "regional_corrections.csv").as_posix(),
-        metrics={"regional_rows": sum(row["arm"] == arm for row in rows)})
+        metrics={}, notes=f"逐景区域诊断，共 {len(ids) * 2 * len(REGIONS)} 行。")
         for arm, path in checkpoints.items()])
     print(args.output_dir / "summary.csv")
 

@@ -4297,6 +4297,18 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint1024`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_020.pth`。
 - `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint8000`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_joint_train8000_u2560_v1/joint/epoch_003.pth`。
 
+## QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42-bg-a1 | bg-a1 regional Detail correction | diagnostic_fixed_subset | val@0 | 1000 |  |
+| QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42-bg-a2 | bg-a2 regional Detail correction | diagnostic_fixed_subset | val@0 | 1000 |  |
+
+来源：
+
+- `QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42-bg-a1`：`test_result/lwpd_structure_correction_attribution_v1/val1000_seed42/regional_corrections.csv`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a1_full8000_e016_seed42_v1/epoch_016.pth`。
+- `QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42-bg-a2`：`test_result/lwpd_structure_correction_attribution_v1/val1000_seed42/regional_corrections.csv`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a2_full8000_e016_seed42_v1/epoch_016.pth`。
+
 ## QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |

@@ -883,6 +883,7 @@ cd /d D:\#imageInfusion\CDDFuse
 | `test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1/e2` | `QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-e2`：e2 | archived_test_comparison | QXS-SAROPT / test@0 | 1000 | QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1 |
 | `test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1/bg-a1` | `QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-bg-a1`：bg-a1 | formal_test_complete | QXS-SAROPT / test@0 | 1000 | QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1 |
 | `test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1/bg-a2` | `QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1-bg-a2`：bg-a2 | formal_test_complete | QXS-SAROPT / test@0 | 1000 | QXS-LWPD-STRUCTURE-P0-RGB-PAPER-TEST1000-full8000_e016_seed42_v1_p0_test1000_rgb_paper_v1 |
+| `test_result/lwpd_structure_correction_attribution_v1/val1000_seed42` | `QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42-bg-a1`：bg-a1 regional Detail correction<br>`QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42-bg-a2`：bg-a2 regional Detail correction | diagnostic_fixed_subset | QXS-SAROPT / val@0 | 1000 | QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42 |
 
 ## 当前 SPD 主线目录
 
