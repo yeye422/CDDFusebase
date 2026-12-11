@@ -3911,6 +3911,122 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-LWPD-E2-ROUND3-B-TRAIN8000-VAL64-PAPER-RGB-Y`：`test_result/lwpd_e2_round3_v1/train8000_val64_B_20261212/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
 
+## QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_learned | LWPD-E3-A e3-3 e3-3_learned | validation_complete | val@0 | 64 | EN=7.3643, MI=4.7080, FMI=0.7209, PSNR=13.9969, Qabf=0.7343, Nabf=0.0904, AG=24.8276, SF=44.6355, SD=51.8271, CC=0.5572, SCD=1.2612, SSIM=0.5284, MS_SSIM=0.5633, VIF=0.3991 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_one | LWPD-E3-A e3-3 e3-3_one | validation_complete | val@0 | 64 | EN=7.3609, MI=4.7054, FMI=0.7425, PSNR=14.0023, Qabf=0.7343, Nabf=0.0809, AG=24.7928, SF=44.6314, SD=51.8147, CC=0.5570, SCD=1.2598, SSIM=0.5286, MS_SSIM=0.5633, VIF=0.3993 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_zero | LWPD-E3-A e3-3 e3-3_zero | validation_complete | val@0 | 64 | EN=7.3763, MI=4.6871, FMI=0.6841, PSNR=13.9630, Qabf=0.7336, Nabf=0.1175, AG=24.9363, SF=44.6299, SD=51.8446, CC=0.5580, SCD=1.2630, SSIM=0.5270, MS_SSIM=0.5634, VIF=0.3942 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_shuffle | LWPD-E3-A e3-3 e3-3_shuffle | validation_complete | val@0 | 64 | EN=7.3644, MI=4.7089, FMI=0.7211, PSNR=13.9966, Qabf=0.7343, Nabf=0.0905, AG=24.8283, SF=44.6365, SD=51.8289, CC=0.5572, SCD=1.2614, SSIM=0.5284, MS_SSIM=0.5633, VIF=0.3991 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e2 | LWPD-E3-A E2 e2 | validation_complete | val@0 | 64 | EN=7.3763, MI=4.6871, FMI=0.6841, PSNR=13.9630, Qabf=0.7336, Nabf=0.1175, AG=24.9363, SF=44.6299, SD=51.8446, CC=0.5580, SCD=1.2630, SSIM=0.5270, MS_SSIM=0.5634, VIF=0.3942 |
+
+来源：
+
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_full8000_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_full8000_seed42_20261211-024914-446283/epoch_016.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_one`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_full8000_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_full8000_seed42_20261211-024914-446283/epoch_016.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_zero`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_full8000_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_full8000_seed42_20261211-024914-446283/epoch_016.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e3-3_shuffle`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_full8000_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_full8000_seed42_20261211-024914-446283/epoch_016.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_full8000_confidence_20261211-024914-446283-e2`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_full8000_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e3-3_learned | LWPD-E3-A e3-3 e3-3_learned | validation_complete | val@0 | 64 | EN=7.3762, MI=4.6895, FMI=0.6918, PSNR=13.9697, Qabf=0.7337, Nabf=0.1171, AG=24.9319, SF=44.6290, SD=51.8541, CC=0.5580, SCD=1.2632, SSIM=0.5271, MS_SSIM=0.5633, VIF=0.3946 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e3-3_one | LWPD-E3-A e3-3 e3-3_one | validation_complete | val@0 | 64 | EN=7.3761, MI=4.6908, FMI=0.6948, PSNR=13.9736, Qabf=0.7337, Nabf=0.1169, AG=24.9301, SF=44.6299, SD=51.8620, CC=0.5579, SCD=1.2635, SSIM=0.5272, MS_SSIM=0.5633, VIF=0.3948 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e3-3_zero | LWPD-E3-A e3-3 e3-3_zero | validation_complete | val@0 | 64 | EN=7.3763, MI=4.6871, FMI=0.6841, PSNR=13.9630, Qabf=0.7336, Nabf=0.1175, AG=24.9363, SF=44.6299, SD=51.8446, CC=0.5580, SCD=1.2630, SSIM=0.5270, MS_SSIM=0.5634, VIF=0.3942 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e3-3_shuffle | LWPD-E3-A e3-3 e3-3_shuffle | validation_complete | val@0 | 64 | EN=7.3762, MI=4.6893, FMI=0.6918, PSNR=13.9696, Qabf=0.7337, Nabf=0.1172, AG=24.9326, SF=44.6298, SD=51.8556, CC=0.5580, SCD=1.2632, SSIM=0.5271, MS_SSIM=0.5633, VIF=0.3946 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e2 | LWPD-E3-A E2 e2 | validation_complete | val@0 | 64 | EN=7.3763, MI=4.6871, FMI=0.6841, PSNR=13.9630, Qabf=0.7336, Nabf=0.1175, AG=24.9363, SF=44.6299, SD=51.8446, CC=0.5580, SCD=1.2630, SSIM=0.5270, MS_SSIM=0.5634, VIF=0.3942 |
+
+来源：
+
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e3-3_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_e3-3_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e3-3_one`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_e3-3_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e3-3_zero`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_e3-3_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e3-3_shuffle`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_e3-3_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_e3-3_confidence_20261211-024914-446283-e2`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_e3-3_confidence_20261211-024914-446283/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e3-3_learned | LWPD-E3-A e3-3 e3-3_learned | validation_complete | val@0 | 64 | EN=7.3762, MI=4.6895, FMI=0.6918, PSNR=13.9697, Qabf=0.7337, Nabf=0.1171, AG=24.9319, SF=44.6290, SD=51.8541, CC=0.5580, SCD=1.2632, SSIM=0.5271, MS_SSIM=0.5633, VIF=0.3946 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e3-1_learned | LWPD-E3-A e3-1 e3-1_learned | validation_complete | val@0 | 64 | EN=7.3761, MI=4.6912, FMI=0.6948, PSNR=13.9738, Qabf=0.7337, Nabf=0.1168, AG=24.9288, SF=44.6280, SD=51.8612, CC=0.5579, SCD=1.2636, SSIM=0.5273, MS_SSIM=0.5633, VIF=0.3948 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e3-2_learned | LWPD-E3-A e3-2 e3-2_learned | validation_complete | val@0 | 64 | EN=7.3762, MI=4.6899, FMI=0.6918, PSNR=13.9699, Qabf=0.7337, Nabf=0.1171, AG=24.9313, SF=44.6283, SD=51.8543, CC=0.5580, SCD=1.2632, SSIM=0.5271, MS_SSIM=0.5633, VIF=0.3946 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-match-only_learned | LWPD-E3-A match-only match-only_learned | validation_complete | val@0 | 64 | EN=7.3762, MI=4.6887, FMI=0.6895, PSNR=13.9676, Qabf=0.7337, Nabf=0.1172, AG=24.9334, SF=44.6294, SD=51.8505, CC=0.5580, SCD=1.2631, SSIM=0.5271, MS_SSIM=0.5634, VIF=0.3944 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-cycle-only_learned | LWPD-E3-A cycle-only cycle-only_learned | validation_complete | val@0 | 64 | EN=7.3762, MI=4.6889, FMI=0.6905, PSNR=13.9681, Qabf=0.7337, Nabf=0.1172, AG=24.9332, SF=44.6295, SD=51.8517, CC=0.5580, SCD=1.2631, SSIM=0.5271, MS_SSIM=0.5633, VIF=0.3945 |
+| QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e2 | LWPD-E3-A E2 e2 | validation_complete | val@0 | 64 | EN=7.3763, MI=4.6871, FMI=0.6841, PSNR=13.9630, Qabf=0.7336, Nabf=0.1175, AG=24.9363, SF=44.6299, SD=51.8446, CC=0.5580, SCD=1.2630, SSIM=0.5270, MS_SSIM=0.5634, VIF=0.3942 |
+
+来源：
+
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e3-3_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e3-1_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-1_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e3-2_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-2_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-match-only_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/match-only_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-cycle-only_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/cycle-only_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e2`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
+## QXS-LWPD-E3A-TRAINING-cycle-only_pilot1024_seed42_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-cycle-only_pilot1024_seed42_20261211-024914-446283 | LWPD-E3-A cycle-only | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-cycle-only_pilot1024_seed42_20261211-024914-446283`：`models/lwpd_e3a_overnight_v1/20261211-024914-446283/cycle-only_pilot1024_seed42_20261211-024914-446283/history.csv`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/cycle-only_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-e3-1_pilot1024_seed42_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-e3-1_pilot1024_seed42_20261211-024914-446283 | LWPD-E3-A e3-1 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-e3-1_pilot1024_seed42_20261211-024914-446283`：`models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-1_pilot1024_seed42_20261211-024914-446283/history.csv`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-1_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-e3-2_pilot1024_seed42_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-e3-2_pilot1024_seed42_20261211-024914-446283 | LWPD-E3-A e3-2 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-e3-2_pilot1024_seed42_20261211-024914-446283`：`models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-2_pilot1024_seed42_20261211-024914-446283/history.csv`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-2_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-e3-3_full8000_seed42_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-e3-3_full8000_seed42_20261211-024914-446283 | LWPD-E3-A e3-3 | training_complete | train@0 | 8000 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-e3-3_full8000_seed42_20261211-024914-446283`：`models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_full8000_seed42_20261211-024914-446283/history.csv`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_full8000_seed42_20261211-024914-446283/epoch_016.pth`。
+
+## QXS-LWPD-E3A-TRAINING-e3-3_pilot1024_seed42_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-e3-3_pilot1024_seed42_20261211-024914-446283 | LWPD-E3-A e3-3 | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-e3-3_pilot1024_seed42_20261211-024914-446283`：`models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_pilot1024_seed42_20261211-024914-446283/history.csv`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/e3-3_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-match-only_pilot1024_seed42_20261211-024914-446283
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-match-only_pilot1024_seed42_20261211-024914-446283 | LWPD-E3-A match-only | training_complete | train@0 | 1024 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-match-only_pilot1024_seed42_20261211-024914-446283`：`models/lwpd_e3a_overnight_v1/20261211-024914-446283/match-only_pilot1024_seed42_20261211-024914-446283/history.csv`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/match-only_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
+
 ## QXS-LWPD-FUSION-BACKENDS-V1-TRAIN1024
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |

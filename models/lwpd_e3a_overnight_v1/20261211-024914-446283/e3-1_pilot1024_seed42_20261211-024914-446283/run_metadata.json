@@ -1,0 +1,58 @@
+{
+  "format": "lwpd_e3a_stage_a_v1",
+  "arm": "e3-1",
+  "parent": {
+    "checkpoint": "models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth",
+    "checkpoint_sha256": "e5c56fd70e9339794ec6981800b34d6e2244b67618c780d9788604a5e1652c0f"
+  },
+  "frozen": [
+    "encoder",
+    "decoder",
+    "base_fuse",
+    "detail_fuse"
+  ],
+  "train_set": "pilot1024",
+  "train_pairs": 1024,
+  "epochs": 1,
+  "completed_epochs": 1,
+  "budget_stop": false,
+  "last_complete_checkpoint": "epoch_001.pth",
+  "final_epoch_samples_seen": 1024,
+  "seed": 42,
+  "shuffle_seed": 42,
+  "augmentation_epoch_seed": "seed + epoch - 1",
+  "loss": {
+    "stage2_gradient_weight": 10.0,
+    "decomp_weight": 2.0
+  },
+  "lr": 0.0001,
+  "gradient_clip": 0.01,
+  "accumulation_steps": 8,
+  "training_list_sha256": "2844f2bc4e4c3bbcbcd1cd5f394d9ab265b49540cc037323a5b6b8433dc1adab",
+  "training_manifest": "../datasets/QXSLAB_SAROPT/splits/cddfuse_8000_1000_1000_seed20260924.json",
+  "training_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+  "dtype": "fp16_amp_fp32_matching_and_loss",
+  "device": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "capability": [
+      8,
+      9
+    ],
+    "total_memory": 17175150592,
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "checkpoint": "epoch_001.pth",
+  "checkpoint_sha256": "6e03128fa55faaf6bf8076fe0e6862552ab9fc14086b04ec48dfd849d4de3562",
+  "source_sha256": {
+    "run_lwpd_e3a.py": "bdc7535aa5be30dde0e7b71d51d6f0981c4ab40731c2de8e5850e711e69fe5a7",
+    "lwpd_e3a.py": "c4623c26f89ef176f88f7869a41fba179c085c65216fea92c722ff514e565e34",
+    "e2_local_correspondence.py": "56d8eebf161d42ffdffdba7a70d1216b2a9e79f15f39bdb4c65d3aff5ea7012b",
+    "cddfuse_lwpd_amp.py": "c166b17a0eaa04aba949283719bdfe6a9cdde6d75c27da97309a50dc250abfc2",
+    "cddfuse_lwpd_encoder.py": "9e9de6d0424ed01e3d1094b0c8974f9cb5b8cefe3cb4087cb13ecd55da8109b5",
+    "lwpd.py": "3820264b2027186cfc50fb14f825369135efabcf4e0b6859aaaad38e1e3bf2ec",
+    "net.py": "5d3438a8ed54a66a56cfde7d6283e13f7c9cb9b4dbfa96e043db16f16de41218",
+    "train_OS.py": "2b0298bcbe8b14e35d8f3003e41b4fbd8aa7213738c90056f80c3e6b26e20159",
+    "utils/Evaluator.py": "061cf9d05b5698002f738f1715402ec3e7e3439516a3bebed1d1dc012afe6f83"
+  }
+}
