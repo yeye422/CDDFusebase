@@ -3931,6 +3931,20 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-LWPD-E2-ROUND3-B-TRAIN8000-VAL64-PAPER-RGB-Y`：`test_result/lwpd_e2_round3_v1/train8000_val64_B_20261212/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
 
+## QXS-LWPD-E3A-DIAGNOSTIC-full8000_e016_seed42_v1_p0_val64
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-DIAGNOSTIC-full8000_e016_seed42_v1_p0_val64-bg-a1_learned | LWPD-E3-A bg-a1 bg-a1_learned | validation_complete | val@0 | 64 | EN=7.3637, MI=4.6733, FMI=0.7286, PSNR=13.9993, Qabf=0.7340, Nabf=0.0914, AG=24.8118, SF=44.6081, SD=51.8038, CC=0.5572, SCD=1.2704, SSIM=0.5287, MS_SSIM=0.5634, VIF=0.3990 |
+| QXS-LWPD-E3A-DIAGNOSTIC-full8000_e016_seed42_v1_p0_val64-bg-a2_learned | LWPD-E3-A bg-a2 bg-a2_learned | validation_complete | val@0 | 64 | EN=7.3644, MI=4.6915, FMI=0.7178, PSNR=14.0029, Qabf=0.7340, Nabf=0.0914, AG=24.8278, SF=44.6374, SD=51.7977, CC=0.5571, SCD=1.2625, SSIM=0.5285, MS_SSIM=0.5633, VIF=0.3988 |
+| QXS-LWPD-E3A-DIAGNOSTIC-full8000_e016_seed42_v1_p0_val64-e2 | LWPD-E3-A E2 e2 | validation_complete | val@0 | 64 | EN=7.3763, MI=4.6871, FMI=0.6841, PSNR=13.9630, Qabf=0.7336, Nabf=0.1175, AG=24.9363, SF=44.6299, SD=51.8446, CC=0.5580, SCD=1.2630, SSIM=0.5270, MS_SSIM=0.5634, VIF=0.3942 |
+
+来源：
+
+- `QXS-LWPD-E3A-DIAGNOSTIC-full8000_e016_seed42_v1_p0_val64-bg-a1_learned`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_val64/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a1_full8000_e016_seed42_v1/epoch_016.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-full8000_e016_seed42_v1_p0_val64-bg-a2_learned`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_val64/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a2_full8000_e016_seed42_v1/epoch_016.pth`。
+- `QXS-LWPD-E3A-DIAGNOSTIC-full8000_e016_seed42_v1_p0_val64-e2`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_p0_val64/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+
 ## QXS-LWPD-E3A-DIAGNOSTIC-pilot1024_seed42_2026-12-11T103112905347_val64
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
@@ -4007,6 +4021,16 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-cycle-only_learned`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/lwpd_e3a_overnight_v1/20261211-024914-446283/cycle-only_pilot1024_seed42_20261211-024914-446283/epoch_001.pth`。
 - `QXS-LWPD-E3A-DIAGNOSTIC-val64_pilot_matched_20261211-024914-446283-e2`：`test_result/lwpd_e3a_overnight_v1/20261211-024914-446283/val64_pilot_matched_20261211-024914-446283/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
 
+## QXS-LWPD-E3A-TRAINING-bg-a1_full8000_e016_seed42_v1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-bg-a1_full8000_e016_seed42_v1 | LWPD-E3-A bg-a1 | training_complete | train@0 | 8000 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-bg-a1_full8000_e016_seed42_v1`：`models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a1_full8000_e016_seed42_v1/history.csv`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a1_full8000_e016_seed42_v1/epoch_016.pth`。
+
 ## QXS-LWPD-E3A-TRAINING-bg-a1_pilot1024_seed42_2026-12-11T103112905347
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
@@ -4016,6 +4040,16 @@ cd /d D:\#imageInfusion\CDDFuse
 来源：
 
 - `QXS-LWPD-E3A-TRAINING-bg-a1_pilot1024_seed42_2026-12-11T103112905347`：`models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/history.csv`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a1_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
+
+## QXS-LWPD-E3A-TRAINING-bg-a2_full8000_e016_seed42_v1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-bg-a2_full8000_e016_seed42_v1 | LWPD-E3-A bg-a2 | training_complete | train@0 | 8000 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-bg-a2_full8000_e016_seed42_v1`：`models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a2_full8000_e016_seed42_v1/history.csv`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a2_full8000_e016_seed42_v1/epoch_016.pth`。
 
 ## QXS-LWPD-E3A-TRAINING-bg-a2_pilot1024_seed42_2026-12-11T103112905347
 
