@@ -263,6 +263,8 @@ class FeedForward(nn.Module):
 ##########################################################################
 ## Multi-DConv Head Transposed Self-Attention (MDTA)
 class Attention(nn.Module):
+    normalize_eps = 1e-12
+
     def __init__(self, dim, num_heads, bias):
         super(Attention, self).__init__()
         self.num_heads = num_heads
@@ -286,8 +288,8 @@ class Attention(nn.Module):
         v = rearrange(v, 'b (head c) h w -> b head c (h w)',
                       head=self.num_heads)
 
-        q = torch.nn.functional.normalize(q, dim=-1)
-        k = torch.nn.functional.normalize(k, dim=-1)
+        q = torch.nn.functional.normalize(q, dim=-1, eps=self.normalize_eps)
+        k = torch.nn.functional.normalize(k, dim=-1, eps=self.normalize_eps)
 
         attn = (q @ k.transpose(-2, -1)) * self.temperature
         attn = attn.softmax(dim=-1)

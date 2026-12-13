@@ -44,6 +44,9 @@ class SharedRestormerEncoder(nn.Module):
                 for _ in range(blocks)
             ]
         )
+        for block in self.encoder_level1:
+            # The empty SAR reference can produce zero Q/K in FP16.
+            block.attn.normalize_eps = 1e-4
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.encoder_level1(self.patch_embed(x))

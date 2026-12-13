@@ -169,7 +169,7 @@ def run_epoch(
     for module in (model, optical_head, sar_head):
         module.train(training)
     fusion_loss = RealFusionLoss()
-    reconstruction_loss = SourceReconstructionLoss()
+    reconstruction_loss = SourceReconstructionLoss().to(args.device)
     spirl_loss = InteractionResponseLoss()
     generator = FourStateGenerator(representation=args.sar_representation, looks=args.looks).to(args.device)
     totals: dict[str, list[float]] = {}
@@ -282,7 +282,7 @@ def main():
         weight_decay=args.weight_decay,
     )
     amp = args.device == "cuda" and not args.no_amp
-    scaler = torch.amp.GradScaler("cuda", enabled=amp) if args.device == "cuda" else None
+    scaler = torch.amp.GradScaler("cuda", init_scale=1024.0, enabled=amp) if args.device == "cuda" else None
     run_dir = args.output_dir / args.run_name
     run_dir.mkdir(parents=True, exist_ok=True)
     start_epoch = 1
