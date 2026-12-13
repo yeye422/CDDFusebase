@@ -4073,6 +4073,16 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-LWPD-E3A-TRAINING-bg-a2_pilot1024_seed42_2026-12-11T103112905347`：`models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/history.csv`；checkpoint `models/lwpd_structure_ab_v1/pilot1024_seed42_2026-12-11T103112905347/bg-a2_pilot1024_seed42_2026-12-11T103112905347/epoch_001.pth`。
 
+## QXS-LWPD-E3A-TRAINING-bg-a3_full8000_e016_seed42_v1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-E3A-TRAINING-bg-a3_full8000_e016_seed42_v1 | LWPD-E3-A bg-a3 | training_complete | train@0 | 8000 |  |
+
+来源：
+
+- `QXS-LWPD-E3A-TRAINING-bg-a3_full8000_e016_seed42_v1`：`models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a3_full8000_e016_seed42_v1/history.csv`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a3_full8000_e016_seed42_v1/epoch_016.pth`。
+
 ## QXS-LWPD-E3A-TRAINING-bg-a3_pilot1024_seed42_2026-12-11T103112905347
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
@@ -4308,6 +4318,22 @@ cd /d D:\#imageInfusion\CDDFuse
 - `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-frozen_lwpd`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
 - `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint1024`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_fusion_backends_v1/joint/epoch_020.pth`。
 - `QXS-LWPD-JOINT-TRAIN8000-U2560-V1-VAL64-PAPER-joint8000`：`test_result/lwpd_joint_train8000_u2560_v1/val64_paper/registry_metrics.json`；checkpoint `models/lwpd_joint_train8000_u2560_v1/joint/epoch_003.pth`。
+
+## QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | FMI↑ | QAB/F↑ | NAB/F↓ | SSIM↑ | MS-SSIM↑ | VIF↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1-e2 | e2 | validation_complete | val@0 | 1000 | 0.6724 | 0.7286 | 0.1178 | 0.5263 | 0.5669 | 0.3921 |
+| QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1-bg-a1 | bg-a1 | validation_complete | val@0 | 1000 | 0.7061 | 0.7289 | 0.0918 | 0.5280 | 0.5666 | 0.3971 |
+| QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1-bg-a2 | bg-a2 | validation_complete | val@0 | 1000 | 0.7023 | 0.7288 | 0.0917 | 0.5279 | 0.5665 | 0.3969 |
+| QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1-bg-a3 | bg-a3 | validation_complete | val@0 | 1000 | 0.7041 | 0.7290 | 0.0908 | 0.5277 | 0.5664 | 0.3972 |
+
+来源：
+
+- `QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1-e2`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1/registry_metrics.json`；checkpoint `models/cddfuse_lwpd_replacement_train8000_fullimage_amp_v1/seed42/epoch_016.pth`。
+- `QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1-bg-a1`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a1_full8000_e016_seed42_v1/epoch_016.pth`。
+- `QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1-bg-a2`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a2_full8000_e016_seed42_v1/epoch_016.pth`。
+- `QXS-LWPD-STRUCTURE-A3-RGB-PAPER-VAL1000-full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1-bg-a3`：`test_result/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1_a3_val1000_rgb_paper_v1/registry_metrics.json`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a3_full8000_e016_seed42_v1/epoch_016.pth`。
 
 ## QXS-LWPD-STRUCTURE-CORRECTION-ATTRIBUTION-val1000_seed42
 
