@@ -3651,6 +3651,18 @@ cd /d D:\#imageInfusion\CDDFuse
 
 - `QXS-LOCAL-EXCHANGE-SCALE-V1-SCENE4-pilot`：`test_result/e2_local_exchange_scale_diagnosis_v1/scene4/summary.json`；checkpoint `models/e2_scratch_local_correspondence_pilot_v1/seed42/epoch_016.pth`。
 
+## QXS-LWPD-CORRECTION-CONTRIBUTION-val1000_seed42
+
+| 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
+|---|---|---|---|---:|---|
+| QXS-LWPD-CORRECTION-CONTRIBUTION-val1000_seed42-bg-a1 | bg-a1 regional correction intervention | diagnostic_fixed_subset | val@0 | 1000 |  |
+| QXS-LWPD-CORRECTION-CONTRIBUTION-val1000_seed42-bg-a2 | bg-a2 regional correction intervention | diagnostic_fixed_subset | val@0 | 1000 |  |
+
+来源：
+
+- `QXS-LWPD-CORRECTION-CONTRIBUTION-val1000_seed42-bg-a1`：`test_result/lwpd_correction_contribution_v1/val1000_seed42/ablation_pairs.csv`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a1_full8000_e016_seed42_v1/epoch_016.pth`。
+- `QXS-LWPD-CORRECTION-CONTRIBUTION-val1000_seed42-bg-a2`：`test_result/lwpd_correction_contribution_v1/val1000_seed42/ablation_pairs.csv`；checkpoint `models/lwpd_structure_ab_full_v1/full8000_e016_seed42_v1/bg-a2_full8000_e016_seed42_v1/epoch_016.pth`。
+
 ## QXS-LWPD-E2-BASE-DETAIL-GUIDANCE-V1-ASSOCIATION-TRAIN8000-VAL64
 
 | 实验 ID | 方法 | 状态 | 数据切分 | N | 指标 |
