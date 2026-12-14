@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 import shutil
 from pathlib import Path, WindowsPath
 
@@ -23,8 +24,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT.parent / "datasets" / "QXSLAB_SAROPT"
 B0 = ROOT / "models/qxslab_saropt_from_ivf/CDDFuse_OS_20260924_012025/best.pth"
 SEED = 42
-BATCH_SIZE = 8
-PATCH_SIZE = 128
+ACCUMULATION_STEPS = 8
 STAGE_EPOCHS = {1: 2, 2: 4}
 
 
@@ -81,11 +81,16 @@ def stage1_loss(losses, optical, sar, mask, optical_hat, sar_hat):
 
 def train_epoch(model, loader, device, stage, optimizer, scaler, losses, fusion_loss):
     total = torch.zeros((), device=device)
+    pair_count = len(loader)
+    planned_updates = math.ceil(pair_count / ACCUMULATION_STEPS)
+    updates = 0
     skipped_updates = 0
-    scale = scaler.get_scale()
     for step, (optical, sar, mask, _) in enumerate(loader, 1):
+        window_start = ((step - 1) // ACCUMULATION_STEPS) * ACCUMULATION_STEPS
+        window_end = min(window_start + ACCUMULATION_STEPS, pair_count)
+        if step == window_start + 1:
+            optimizer.zero_grad(set_to_none=True)
         optical, sar, mask = (tensor.to(device, non_blocking=True) for tensor in (optical, sar, mask))
-        optimizer.zero_grad(set_to_none=True)
         with torch.autocast("cuda", dtype=torch.float16):
             if stage == 1:
                 encoded = model.encode_pair(optical, sar, mask)
@@ -97,19 +102,20 @@ def train_epoch(model, loader, device, stage, optimizer, scaler, losses, fusion_
         else:
             loss = fusion_loss(optical, sar, fused.float())[0]
         if not torch.isfinite(loss):
-            raise FloatingPointError(f"Non-finite loss at stage {stage}, batch {step}")
-        scaler.scale(loss).backward()
-        scaler.step(optimizer)
-        scaler.update()
-        new_scale = scaler.get_scale()
-        skipped_updates += int(new_scale < scale)
-        scale = new_scale
+            raise FloatingPointError(f"Non-finite loss at stage {stage}, pair {step}")
+        scaler.scale(loss / (window_end - window_start)).backward()
         total += loss.detach()
-        if step % 50 == 0 or step == len(loader):
-            print(f"stage={stage} batch={step}/{len(loader)} loss={float(total / step):.6f}"
-                  f" AMP_skipped={skipped_updates}", flush=True)
-    return {"loss": float(total / len(loader)), "planned_updates": len(loader),
-            "amp_skipped_updates": skipped_updates}
+        if step == window_end:
+            scale = scaler.get_scale()
+            scaler.step(optimizer)
+            scaler.update()
+            skipped_updates += int(scaler.get_scale() < scale)
+            updates += 1
+            if updates % 50 == 0 or step == pair_count:
+                print(f"stage={stage} pairs={step}/{pair_count} updates={updates}/{planned_updates}"
+                      f" loss={float(total / step):.6f} AMP_skipped={skipped_updates}", flush=True)
+    return {"loss": float(total / pair_count), "planned_updates": planned_updates,
+            "optimizer_updates": updates - skipped_updates, "amp_skipped_updates": skipped_updates}
 
 
 def read_pair(pair, device):
@@ -233,18 +239,20 @@ def train(args, splits, model, device):
         "variant": model.variant, "arm": "A2", "seed": SEED, "amp": "float16",
         "b0": str(args.b0.resolve()), "b0_sha256": sha256_file(args.b0), "loaded_b0": report,
         "split_manifest": str(args.split_manifest.resolve()), "split_manifest_sha256": manifest_sha,
-        "epochs": STAGE_EPOCHS, "batch_size": BATCH_SIZE, "patch_size": PATCH_SIZE,
+        "epochs": STAGE_EPOCHS, "training_input": "full_image",
+        "batch_size": 1, "gradient_accumulation_steps": ACCUMULATION_STEPS,
+        "effective_batch_size": ACCUMULATION_STEPS,
         "stage1_selection": "minimum full-image reconstruction objective",
         "stage2_selection": "maximum finite-mean full-image FMI",
         "stage2_objective": "original Fusionloss (unmasked maxima), no decomposition penalty",
     })
     losses = FP32Losses().to(device)
     fusion_loss = Fusionloss().to(device)
-    dataset = OpticalSARDataset(splits["train"], training=True, patch_size=PATCH_SIZE)
+    dataset = OpticalSARDataset(splits["train"], training=True, patch_size=None)
     for stage, epochs in STAGE_EPOCHS.items():
         seed_everything(SEED)
         loader = DataLoader(
-            dataset, batch_size=BATCH_SIZE, shuffle=True, pin_memory=True, num_workers=0,
+            dataset, batch_size=1, shuffle=True, pin_memory=True, num_workers=0,
             worker_init_fn=worker_seed, generator=torch.Generator().manual_seed(SEED),
         )
         optimizer = configure_stage(model, stage)

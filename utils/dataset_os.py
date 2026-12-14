@@ -181,11 +181,12 @@ class OpticalSARDataset(Dataset):
 
         optical_y = cv2.cvtColor(optical_bgr, cv2.COLOR_BGR2YCrCb)[:, :, 0]
         valid = sar_u8 > self.invalid_threshold
-        top, left = self._choose_crop(valid)
-        size = self.patch_size
-        optical_y = optical_y[top : top + size, left : left + size]
-        sar_u8 = sar_u8[top : top + size, left : left + size]
-        valid = valid[top : top + size, left : left + size]
+        if self.patch_size is not None:
+            top, left = self._choose_crop(valid)
+            size = self.patch_size
+            optical_y = optical_y[top : top + size, left : left + size]
+            sar_u8 = sar_u8[top : top + size, left : left + size]
+            valid = valid[top : top + size, left : left + size]
 
         if self.augment:
             if random.random() < 0.5:
