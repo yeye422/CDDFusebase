@@ -1,0 +1,13 @@
+{
+  "checkpoint": "D:\\#imageInfusion\\CDDFuse\\models\\csafd_v1_full_scratch_matched16\\seed42\\stage2_epoch12\\model.pth",
+  "checkpoint_sha256": "4ba1a24a370f55dd38d07593f5473690785de8579ad9fdb54a6b109c6690c0cc",
+  "split_manifest": "D:\\#imageInfusion\\datasets\\QXSLAB_SAROPT\\splits\\cddfuse_8000_1000_1000_seed20260924.json",
+  "split_manifest_sha256": "0d540ce16f7fc1a31c16e227ac48100edd6e9a37fd4a01dbf928c46a07954fbd",
+  "arm": "CSAFD-full",
+  "split": "val",
+  "sample_count": 1000,
+  "metric_profile": "paper",
+  "scoring_input": "OpenCV YCrCb Y after lossless 8-bit fused RGB conversion",
+  "p1_fusion": "Zero one fused branch at the decoder input",
+  "p2_shuffle": "Seeded permutation of per-query weight vectors; preserve local valid support"
+}
