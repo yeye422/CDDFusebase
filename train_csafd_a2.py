@@ -108,7 +108,7 @@ def stage1_loss(losses, optical, sar, mask, optical_hat, sar_hat):
     return optical_rec + sar_rec + 5 * gradient
 
 
-def train_epoch(model, loader, device, stage, optimizer, scaler, losses, fusion_loss):
+def train_epoch(model, loader, device, stage, optimizer, scaler, losses, fusion_loss, objective=None):
     total = torch.zeros((), device=device)
     pair_count = len(loader)
     planned_updates = math.ceil(pair_count / ACCUMULATION_STEPS)
@@ -120,16 +120,19 @@ def train_epoch(model, loader, device, stage, optimizer, scaler, losses, fusion_
         if step == window_start + 1:
             optimizer.zero_grad(set_to_none=True)
         optical, sar, mask = (tensor.to(device, non_blocking=True) for tensor in (optical, sar, mask))
-        with torch.autocast("cuda", dtype=torch.float16):
-            if stage == 1:
-                encoded = model.encode_pair(optical, sar, mask)
-                optical_hat, sar_hat = reconstruct(model, optical, sar, encoded)
-            else:
-                fused = model(optical, sar, mask)
-        if stage == 1:
-            loss = stage1_loss(losses, optical, sar, mask, optical_hat, sar_hat)
+        if objective is not None:
+            loss = objective(optical, sar, mask)
         else:
-            loss = fusion_loss(optical, sar, fused.float())[0]
+            with torch.autocast("cuda", dtype=torch.float16):
+                if stage == 1:
+                    encoded = model.encode_pair(optical, sar, mask)
+                    optical_hat, sar_hat = reconstruct(model, optical, sar, encoded)
+                else:
+                    fused = model(optical, sar, mask)
+            if stage == 1:
+                loss = stage1_loss(losses, optical, sar, mask, optical_hat, sar_hat)
+            else:
+                loss = fusion_loss(optical, sar, fused.float())[0]
         if not torch.isfinite(loss):
             raise FloatingPointError(f"Non-finite loss at stage {stage}, pair {step}")
         scaler.scale(loss / (window_end - window_start)).backward()
