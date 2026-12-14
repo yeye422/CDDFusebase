@@ -39,12 +39,17 @@ def parse_args():
     parser.add_argument("--split-manifest", type=Path)
     parser.add_argument("--b0", type=Path, help="B0 checkpoint override for the A2 screen")
     parser.add_argument("--checkpoint", type=Path, help="CSAFD epoch checkpoint for evaluate")
+    parser.add_argument("--split", choices=("val", "test"), help="Evaluation split (default: val)")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--device", choices=("cuda",), default="cuda")
     parser.add_argument("--metric-profile", choices=("paper",), default="paper")
     args = parser.parse_args()
     if (args.action == "evaluate") != (args.checkpoint is not None):
         parser.error("--checkpoint is required for evaluate and unavailable for training")
+    if args.split is not None and args.action != "evaluate":
+        parser.error("--split is only available for evaluate")
+    if args.split is None:
+        args.split = "val"
     if args.b0 is not None and args.action != "train":
         parser.error("--b0 is only used by the A2 screening action 'train'")
     if args.action == "train" and args.b0 is None:
@@ -152,7 +157,7 @@ def read_pair(pair, device):
     optical_u8 = ycrcb[:, :, 0].copy()
     optical = torch.from_numpy(optical_u8)[None, None].to(device, torch.float32) / 255
     sar = torch.from_numpy(sar_u8)[None, None].to(device, torch.float32) / 255
-    return optical, sar, (sar > 0).float(), ycrcb, optical_u8, sar_u8
+    return optical, sar, (sar > 0).float(), ycrcb, optical_u8, sar_u8, bgr
 
 
 def summarize(rows, fields):
@@ -206,30 +211,41 @@ def validate_reconstruction(model, pairs, device, losses, output):
 
 
 @torch.inference_mode()
-def validate_fusion(model, pairs, device, output, checkpoint_path, manifest_path, arm="A2"):
+def validate_fusion(model, pairs, device, output, checkpoint_path, manifest_path, arm="A2", split="val"):
     model.eval()
     output.mkdir(parents=True, exist_ok=False)
     rgb_dir = output / "rgb"
     rgb_dir.mkdir()
+    if split == "test":
+        (output / "gray").mkdir()
+        (output / "preview").mkdir()
     rows = []
     for index, pair in enumerate(pairs, 1):
-        optical, sar, mask, ycrcb, optical_u8, sar_u8 = read_pair(pair, device)
+        optical, sar, mask, ycrcb, optical_u8, sar_u8, optical_bgr = read_pair(pair, device)
         fused = model(optical, sar, mask)
         if not torch.isfinite(fused).all():
             raise FloatingPointError(f"Non-finite fusion for {pair[0].stem}")
-        ycrcb[:, :, 0] = np.rint(fused[0, 0].clamp(0, 1).cpu().numpy() * 255).astype(np.uint8)
+        fused_u8 = np.rint(fused[0, 0].clamp(0, 1).cpu().numpy() * 255).astype(np.uint8)
+        ycrcb[:, :, 0] = fused_u8
         bgr = cv2.cvtColor(ycrcb, cv2.COLOR_YCrCb2BGR)
-        if not cv2.imwrite(str(rgb_dir / f"{pair[0].stem}.png"), bgr):
-            raise OSError(f"Could not save fusion image for {pair[0].stem}")
+        filename = f"{pair[0].stem}.png"
+        images = {rgb_dir / filename: bgr}
+        if split == "test":
+            sar_bgr = cv2.cvtColor(sar_u8, cv2.COLOR_GRAY2BGR)
+            images[output / "gray" / filename] = fused_u8
+            images[output / "preview" / filename] = np.concatenate((optical_bgr, sar_bgr, bgr), axis=1)
+        for path, image in images.items():
+            if not cv2.imwrite(str(path), image):
+                raise OSError(f"Could not save fusion image: {path}")
         scored_y = cv2.cvtColor(bgr, cv2.COLOR_BGR2YCrCb)[:, :, 0]
         values = PaperEvaluator.metric_vector(scored_y, optical_u8, sar_u8)
         rows.append({"image": pair[0].stem, **dict(zip(PaperEvaluator.METRIC_NAMES, map(float, values)))})
         if index % 100 == 0 or index == len(pairs):
-            print(f"val fusion {index}/{len(pairs)}  {output.name}", flush=True)
+            print(f"{split} fusion {index}/{len(pairs)}  {output.name}", flush=True)
     summary = write_rows(output / "metrics.csv", rows)
     write_json(output / "metrics_summary.json", summary)
     write_json(output / "run_metadata.json", {
-        "variant": CSAFDCDDFuse.variant, "arm": arm, "split": "val",
+        "variant": CSAFDCDDFuse.variant, "arm": arm, "split": split,
         "sample_count": len(pairs), "metric_profile": "paper",
         "output_policy": "clamp_round_uint8_optical_chroma",
         "scoring_input": "OpenCV YCrCb Y from lossless 8-bit fused RGB",
@@ -347,8 +363,8 @@ def main():
         train(args, splits, model, device)
     else:
         arm = load_checkpoint(model, args.checkpoint, args.split_manifest)
-        validate_fusion(model, splits["val"], device, args.output_dir,
-                        args.checkpoint, args.split_manifest, arm)
+        validate_fusion(model, splits[args.split], device, args.output_dir,
+                        args.checkpoint, args.split_manifest, arm, split=args.split)
 
 
 if __name__ == "__main__":
