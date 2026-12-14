@@ -1,0 +1,306 @@
+"""Run the B0-initialized CSAFD A2 screen on QXS-SAROPT train8000/val1000."""
+
+import argparse
+import csv
+import json
+import shutil
+from pathlib import Path, WindowsPath
+
+import cv2
+import numpy as np
+import torch
+from torch.utils.data import DataLoader
+
+from cddfuse_lwpd_amp import FP32Losses
+from csafd import CSAFDCDDFuse
+from train_OS import seed_everything, sha256_file, worker_seed
+from utils.dataset_os import OpticalSARDataset, manifest_pairs
+from utils.Evaluator import PaperEvaluator
+from utils.loss import Fusionloss
+
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT.parent / "datasets" / "QXSLAB_SAROPT"
+B0 = ROOT / "models/qxslab_saropt_from_ivf/CDDFuse_OS_20260924_012025/best.pth"
+SEED = 42
+BATCH_SIZE = 8
+PATCH_SIZE = 128
+STAGE_EPOCHS = {1: 2, 2: 4}
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("train", "evaluate"))
+    parser.add_argument("--data-root", type=Path, default=DATA)
+    parser.add_argument("--split-manifest", type=Path)
+    parser.add_argument("--b0", type=Path, default=B0)
+    parser.add_argument("--checkpoint", type=Path, help="A2 epoch checkpoint for evaluate")
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--device", choices=("cuda",), default="cuda")
+    parser.add_argument("--metric-profile", choices=("paper",), default="paper")
+    args = parser.parse_args()
+    if (args.action == "evaluate") != (args.checkpoint is not None):
+        parser.error("--checkpoint is required for evaluate and unavailable for train")
+    if args.split_manifest is None:
+        args.split_manifest = args.data_root / "splits/cddfuse_8000_1000_1000_seed20260924.json"
+    return args
+
+
+def write_json(path, payload):
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+
+
+def configure_stage(model, stage):
+    model.requires_grad_(stage == 2).train(stage == 2)
+    model.csafd.requires_grad_(True).train()
+    groups = [{"params": model.csafd.parameters(), "lr": 5e-5 if stage == 1 else 1e-5}]
+    if stage == 2:
+        groups.extend(
+            {"params": module.parameters(), "lr": 1e-6}
+            for module in (
+                model.shared_encoder, model.base_fusion, model.detail_fusion, model.decoder
+            )
+        )
+    return torch.optim.Adam(groups, weight_decay=0)
+
+
+def reconstruct(model, optical, sar, features):
+    bo, do, bs, ds = features
+    return model.reconstruct(optical, bo, do), model.reconstruct(sar, bs, ds)
+
+
+def stage1_loss(losses, optical, sar, mask, optical_hat, sar_hat):
+    optical_rec = losses.reconstruction(optical, optical_hat)
+    sar_rec = losses.reconstruction(sar, sar_hat, mask)
+    gradient = losses.optical_gradient(optical, optical_hat)
+    return optical_rec + sar_rec + 5 * gradient
+
+
+def train_epoch(model, loader, device, stage, optimizer, scaler, losses, fusion_loss):
+    total = torch.zeros((), device=device)
+    skipped_updates = 0
+    scale = scaler.get_scale()
+    for step, (optical, sar, mask, _) in enumerate(loader, 1):
+        optical, sar, mask = (tensor.to(device, non_blocking=True) for tensor in (optical, sar, mask))
+        optimizer.zero_grad(set_to_none=True)
+        with torch.autocast("cuda", dtype=torch.float16):
+            if stage == 1:
+                encoded = model.encode_pair(optical, sar, mask)
+                optical_hat, sar_hat = reconstruct(model, optical, sar, encoded)
+            else:
+                fused = model(optical, sar, mask)
+        if stage == 1:
+            loss = stage1_loss(losses, optical, sar, mask, optical_hat, sar_hat)
+        else:
+            loss = fusion_loss(optical, sar, fused.float())[0]
+        if not torch.isfinite(loss):
+            raise FloatingPointError(f"Non-finite loss at stage {stage}, batch {step}")
+        scaler.scale(loss).backward()
+        scaler.step(optimizer)
+        scaler.update()
+        new_scale = scaler.get_scale()
+        skipped_updates += int(new_scale < scale)
+        scale = new_scale
+        total += loss.detach()
+        if step % 50 == 0 or step == len(loader):
+            print(f"stage={stage} batch={step}/{len(loader)} loss={float(total / step):.6f}"
+                  f" AMP_skipped={skipped_updates}", flush=True)
+    return {"loss": float(total / len(loader)), "planned_updates": len(loader),
+            "amp_skipped_updates": skipped_updates}
+
+
+def read_pair(pair, device):
+    optical_path, sar_path = pair
+    bgr = cv2.imread(str(optical_path), cv2.IMREAD_COLOR)
+    sar_u8 = cv2.imread(str(sar_path), cv2.IMREAD_GRAYSCALE)
+    if bgr is None or sar_u8 is None or bgr.shape[:2] != sar_u8.shape:
+        raise ValueError(f"Unreadable or mismatched validation pair: {optical_path}, {sar_path}")
+    ycrcb = cv2.cvtColor(bgr, cv2.COLOR_BGR2YCrCb)
+    optical_u8 = ycrcb[:, :, 0].copy()
+    optical = torch.from_numpy(optical_u8)[None, None].to(device, torch.float32) / 255
+    sar = torch.from_numpy(sar_u8)[None, None].to(device, torch.float32) / 255
+    return optical, sar, (sar > 0).float(), ycrcb, optical_u8, sar_u8
+
+
+def summarize(rows, fields):
+    summary = {}
+    for name in fields:
+        finite = np.asarray([row[name] for row in rows], dtype=np.float64)
+        finite = finite[np.isfinite(finite)]
+        summary[name] = {
+            "mean": float(finite.mean()) if finite.size else None,
+            "std": float(finite.std()) if finite.size else None,
+            "n": int(finite.size),
+        }
+    return summary
+
+
+def write_rows(path, rows):
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    return summarize(rows, list(rows[0])[1:])
+
+
+@torch.inference_mode()
+def validate_reconstruction(model, pairs, device, losses, output):
+    model.eval()
+    rows = []
+    for pair in pairs:
+        optical, sar, mask, *_ = read_pair(pair, device)
+        bo, do, bs, ds = model.encode_pair(optical, sar, mask)
+        optical_hat, sar_hat = reconstruct(model, optical, sar, (bo, do, bs, ds))
+        row = {"image": pair[0].stem, "selection_loss": float(
+            stage1_loss(losses, optical, sar, mask, optical_hat, sar_hat)
+        )}
+        for name, source, base, detail, reconstructed, valid in (
+            ("optical", optical, bo, do, optical_hat, None),
+            ("sar", sar, bs, ds, sar_hat, mask),
+        ):
+            rec = losses.reconstruction(source, reconstructed, valid)
+            no_base = model.reconstruct(source, torch.zeros_like(base), detail)
+            no_detail = model.reconstruct(source, base, torch.zeros_like(detail))
+            row[f"{name}_rec"] = float(rec)
+            row[f"{name}_delta_base"] = float(losses.reconstruction(source, no_base, valid) - rec)
+            row[f"{name}_delta_detail"] = float(losses.reconstruction(source, no_detail, valid) - rec)
+        if not all(np.isfinite(value) for key, value in row.items() if key != "image"):
+            raise FloatingPointError(f"Non-finite reconstruction for {pair[0].stem}")
+        rows.append(row)
+    summary = write_rows(output / "reconstruction.csv", rows)
+    write_json(output / "reconstruction_summary.json", summary)
+    return summary["selection_loss"]["mean"]
+
+
+@torch.inference_mode()
+def validate_fusion(model, pairs, device, output, checkpoint_path, manifest_path):
+    model.eval()
+    output.mkdir(parents=True, exist_ok=False)
+    rgb_dir = output / "rgb"
+    rgb_dir.mkdir()
+    rows = []
+    for index, pair in enumerate(pairs, 1):
+        optical, sar, mask, ycrcb, optical_u8, sar_u8 = read_pair(pair, device)
+        fused = model(optical, sar, mask)
+        if not torch.isfinite(fused).all():
+            raise FloatingPointError(f"Non-finite fusion for {pair[0].stem}")
+        ycrcb[:, :, 0] = np.rint(fused[0, 0].clamp(0, 1).cpu().numpy() * 255).astype(np.uint8)
+        bgr = cv2.cvtColor(ycrcb, cv2.COLOR_YCrCb2BGR)
+        if not cv2.imwrite(str(rgb_dir / f"{pair[0].stem}.png"), bgr):
+            raise OSError(f"Could not save fusion image for {pair[0].stem}")
+        scored_y = cv2.cvtColor(bgr, cv2.COLOR_BGR2YCrCb)[:, :, 0]
+        values = PaperEvaluator.metric_vector(scored_y, optical_u8, sar_u8)
+        rows.append({"image": pair[0].stem, **dict(zip(PaperEvaluator.METRIC_NAMES, map(float, values)))})
+        if index % 100 == 0 or index == len(pairs):
+            print(f"val fusion {index}/{len(pairs)}  {output.name}", flush=True)
+    summary = write_rows(output / "metrics.csv", rows)
+    write_json(output / "metrics_summary.json", summary)
+    write_json(output / "run_metadata.json", {
+        "variant": CSAFDCDDFuse.variant, "arm": "A2", "split": "val",
+        "sample_count": len(pairs), "metric_profile": "paper",
+        "output_policy": "clamp_round_uint8_optical_chroma",
+        "scoring_input": "OpenCV YCrCb Y from lossless 8-bit fused RGB",
+        "checkpoint": str(checkpoint_path.resolve()),
+        "checkpoint_sha256": sha256_file(checkpoint_path),
+        "split_manifest": str(manifest_path.resolve()),
+        "split_manifest_sha256": sha256_file(manifest_path),
+        "metrics": "metrics.csv",
+    })
+    return summary["FMI"]["mean"]
+
+
+def load_a2(model, path, manifest_path):
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    if checkpoint["variant"] != model.variant or checkpoint["arm"] != "A2":
+        raise ValueError(f"Expected CSAFD A2 checkpoint: {path}")
+    if checkpoint["split_manifest_sha256"] != sha256_file(manifest_path):
+        raise ValueError("Checkpoint and validation manifests differ")
+    model.load_state_dict(checkpoint["model"], strict=True)
+
+
+def train(args, splits, model, device):
+    # The archived CLI arguments contain pathlib.WindowsPath values.
+    with torch.serialization.safe_globals([WindowsPath]):
+        b0 = torch.load(args.b0, map_location="cpu", weights_only=True)
+    report = model.load_b0_checkpoint(b0)
+    del b0
+    args.output_dir.mkdir(parents=True, exist_ok=False)
+    manifest_sha = sha256_file(args.split_manifest)
+    write_json(args.output_dir / "run_metadata.json", {
+        "variant": model.variant, "arm": "A2", "seed": SEED, "amp": "float16",
+        "b0": str(args.b0.resolve()), "b0_sha256": sha256_file(args.b0), "loaded_b0": report,
+        "split_manifest": str(args.split_manifest.resolve()), "split_manifest_sha256": manifest_sha,
+        "epochs": STAGE_EPOCHS, "batch_size": BATCH_SIZE, "patch_size": PATCH_SIZE,
+        "stage1_selection": "minimum full-image reconstruction objective",
+        "stage2_selection": "maximum finite-mean full-image FMI",
+        "stage2_objective": "original Fusionloss (unmasked maxima), no decomposition penalty",
+    })
+    losses = FP32Losses().to(device)
+    fusion_loss = Fusionloss().to(device)
+    dataset = OpticalSARDataset(splits["train"], training=True, patch_size=PATCH_SIZE)
+    for stage, epochs in STAGE_EPOCHS.items():
+        seed_everything(SEED)
+        loader = DataLoader(
+            dataset, batch_size=BATCH_SIZE, shuffle=True, pin_memory=True, num_workers=0,
+            worker_init_fn=worker_seed, generator=torch.Generator().manual_seed(SEED),
+        )
+        optimizer = configure_stage(model, stage)
+        scaler = torch.amp.GradScaler("cuda", init_scale=1024)
+        best_path = args.output_dir / f"stage{stage}_best.pth"
+        best_score = float("-inf")
+        for epoch in range(1, epochs + 1):
+            epoch_dir = args.output_dir / f"stage{stage}_epoch{epoch:02}"
+            epoch_dir.mkdir()
+            # Validation puts every module in eval mode. Restore the phase-specific modes.
+            model.train(stage == 2)
+            model.csafd.train()
+            stats = train_epoch(model, loader, device, stage, optimizer, scaler, losses, fusion_loss)
+            checkpoint_path = epoch_dir / "model.pth"
+            torch.save({
+                "variant": model.variant, "arm": "A2", "stage": stage, "epoch": epoch,
+                "model": model.state_dict(), "split_manifest_sha256": manifest_sha,
+            }, checkpoint_path)
+            write_json(epoch_dir / "train.json", stats)
+            if stage == 1:
+                score = -validate_reconstruction(model, splits["val"], device, losses, epoch_dir)
+            else:
+                score = validate_fusion(
+                    model, splits["val"], device, epoch_dir / "val1000",
+                    checkpoint_path, args.split_manifest,
+                )
+            if score is not None and score > best_score:
+                best_score = score
+                shutil.copyfile(checkpoint_path, best_path)
+            print(f"stage={stage} epoch={epoch} selection_score={score}", flush=True)
+        if not best_path.is_file():
+            raise RuntimeError(f"No valid stage {stage} checkpoint was selected")
+        if stage == 1:
+            load_a2(model, best_path, args.split_manifest)
+            validate_fusion(model, splits["val"], device, args.output_dir / "stage1_best_val1000",
+                            best_path, args.split_manifest)
+        print(f"stage={stage} best={best_path.resolve()}", flush=True)
+
+
+def main():
+    args = parse_args()
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA is required for A2")
+    device = torch.device(args.device)
+    splits, _ = manifest_pairs(args.data_root, args.split_manifest)
+    if tuple(len(splits[name]) for name in ("train", "val", "test")) != (8000, 1000, 1000):
+        raise ValueError("Expected the locked 8000/1000/1000 manifest")
+    seed_everything(SEED)
+    model = CSAFDCDDFuse().to(device)
+    if args.action == "train":
+        train(args, splits, model, device)
+    else:
+        load_a2(model, args.checkpoint, args.split_manifest)
+        validate_fusion(model, splits["val"], device, args.output_dir,
+                        args.checkpoint, args.split_manifest)
+
+
+if __name__ == "__main__":
+    main()
