@@ -43,7 +43,21 @@ class CSTFuseV3(nn.Module):
     ):
         if optical.shape != sar.shape or optical.ndim != 4 or optical.shape[1] != 1:
             raise ValueError("CST-Fuse expects equal-shape single-channel NCHW inputs")
-        optical_encoded, sar_encoded = self.encoder(optical, sar)
+        return self.fuse_encoded(
+            optical, sar, *self.encoder(optical, sar),
+            clamp=clamp, return_details=return_details,
+        )
+
+    def fuse_encoded(
+        self,
+        optical: torch.Tensor,
+        sar: torch.Tensor,
+        optical_encoded: torch.Tensor,
+        sar_encoded: torch.Tensor,
+        *,
+        clamp: bool | None = None,
+        return_details: bool = False,
+    ):
         optical_pyramid = self.feature_pyramid(optical_encoded)
         sar_pyramid = self.feature_pyramid(sar_encoded)
         relations = (

@@ -166,6 +166,9 @@ def run_epoch(
     training = optimizer is not None
     current_stage = stage(epoch)
     configure_trainable(model, optical_head, sar_head, current_stage)
+    model.encoder.shared.checkpoint_blocks = (
+        training and args.device == "cuda" and current_stage != "source_reconstruction"
+    )
     for module in (model, optical_head, sar_head):
         module.train(training)
     fusion_loss = RealFusionLoss()
@@ -191,10 +194,12 @@ def run_epoch(
             if current_stage == "source_reconstruction":
                 total = rec
             else:
-                output = model(optical, sar, clamp=False, return_details=True)
+                fused = model.fuse_encoded(
+                    optical, sar, optical_encoded, sar_encoded, clamp=False,
+                )
                 with torch.autocast(device_type=args.device, enabled=False):
-                    clean = fusion_loss(optical.float(), sar.float(), output.preclamp.float())
-                    output_range = range_loss(output.preclamp.float())
+                    clean = fusion_loss(optical.float(), sar.float(), fused.float())
+                    output_range = range_loss(fused.float())
                     total = clean["total"] + args.lambda_rec * rec + args.lambda_range * output_range
                 parts.update(fusion=clean["total"], range=output_range)
                 use_spirl = training and index % args.spirl_every == 0 and args.arm in ("aug", "separate", "full")
@@ -287,7 +292,7 @@ def main():
     run_dir.mkdir(parents=True, exist_ok=True)
     start_epoch = 1
     if args.resume:
-        state = torch.load(args.resume, map_location=args.device, weights_only=True)
+        state = torch.load(args.resume, map_location="cpu", weights_only=True)
         if state["arm"] != args.arm or state["seed"] != args.seed:
             raise ValueError("Resume checkpoint belongs to a different V3 run")
         model.load_state_dict(state["model"])
@@ -295,6 +300,7 @@ def main():
         sar_head.load_state_dict(state["sar_head"])
         optimizer.load_state_dict(state["optimizer"])
         start_epoch = state["epoch"] + 1
+        del state
     config = vars(args).copy()
     source_files = (
         "model.py", "cst_encoder.py", "cst_wavelet.py", "cst_lcr.py",

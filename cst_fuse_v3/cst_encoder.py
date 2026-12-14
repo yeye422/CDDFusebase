@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import torch
 from torch import nn
+from torch.utils.checkpoint import checkpoint
 
 from net import OverlapPatchEmbed, TransformerBlock
 
@@ -31,6 +32,7 @@ class SharedRestormerEncoder(nn.Module):
         expansion: float = 2.0,
     ) -> None:
         super().__init__()
+        self.checkpoint_blocks = False
         self.patch_embed = OverlapPatchEmbed(1, channels)
         self.encoder_level1 = nn.Sequential(
             *[
@@ -49,7 +51,12 @@ class SharedRestormerEncoder(nn.Module):
             block.attn.normalize_eps = 1e-4
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.encoder_level1(self.patch_embed(x))
+        features = self.patch_embed(x)
+        if self.checkpoint_blocks and self.training and torch.is_grad_enabled():
+            for block in self.encoder_level1:
+                features = checkpoint(block, features, use_reentrant=False)
+            return features
+        return self.encoder_level1(features)
 
 
 class HeterogeneousEncoder(nn.Module):
