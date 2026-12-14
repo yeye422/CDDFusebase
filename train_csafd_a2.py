@@ -1,4 +1,4 @@
-"""Run the B0-initialized CSAFD A2 screen on QXS-SAROPT train8000/val1000."""
+"""Train CSAFD on QXS-SAROPT train8000/val1000 with A2 or full training."""
 
 import argparse
 import csv
@@ -26,21 +26,28 @@ B0 = ROOT / "models/qxslab_saropt_from_ivf/CDDFuse_OS_20260924_012025/best.pth"
 SEED = 42
 ACCUMULATION_STEPS = 8
 STAGE_EPOCHS = {1: 2, 2: 4}
+FULL_STAGE_EPOCHS = {1: 10, 2: 50}
+FULL_LR = 1e-4
+FULL_ARM = "CSAFD-full"
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("train", "evaluate"))
+    parser.add_argument("action", choices=("train", "train-full", "evaluate"))
     parser.add_argument("--data-root", type=Path, default=DATA)
     parser.add_argument("--split-manifest", type=Path)
-    parser.add_argument("--b0", type=Path, default=B0)
-    parser.add_argument("--checkpoint", type=Path, help="A2 epoch checkpoint for evaluate")
+    parser.add_argument("--b0", type=Path, help="B0 checkpoint override for the A2 screen")
+    parser.add_argument("--checkpoint", type=Path, help="CSAFD epoch checkpoint for evaluate")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--device", choices=("cuda",), default="cuda")
     parser.add_argument("--metric-profile", choices=("paper",), default="paper")
     args = parser.parse_args()
     if (args.action == "evaluate") != (args.checkpoint is not None):
-        parser.error("--checkpoint is required for evaluate and unavailable for train")
+        parser.error("--checkpoint is required for evaluate and unavailable for training")
+    if args.b0 is not None and args.action != "train":
+        parser.error("--b0 is only used by the A2 screening action 'train'")
+    if args.action == "train" and args.b0 is None:
+        args.b0 = B0
     if args.split_manifest is None:
         args.split_manifest = args.data_root / "splits/cddfuse_8000_1000_1000_seed20260924.json"
     return args
@@ -53,9 +60,25 @@ def write_json(path, payload):
     )
 
 
-def configure_stage(model, stage):
-    model.requires_grad_(stage == 2).train(stage == 2)
-    model.csafd.requires_grad_(True).train()
+def set_stage_train_mode(model, stage, full_training):
+    model.train(full_training or stage == 2)
+    model.csafd.train()
+
+
+def configure_stage(model, stage, full_training=False):
+    set_stage_train_mode(model, stage, full_training)
+    if full_training:
+        model.requires_grad_(True)
+        # Fusion is outside the reconstruction graph in stage 1.
+        modules = (model.shared_encoder, model.csafd, model.decoder)
+        if stage == 2:
+            modules += (model.base_fusion, model.detail_fusion)
+        return torch.optim.Adam(
+            (parameter for module in modules for parameter in module.parameters()),
+            lr=FULL_LR, weight_decay=0,
+        )
+    model.requires_grad_(stage == 2)
+    model.csafd.requires_grad_(True)
     groups = [{"params": model.csafd.parameters(), "lr": 5e-5 if stage == 1 else 1e-5}]
     if stage == 2:
         groups.extend(
@@ -182,7 +205,7 @@ def validate_reconstruction(model, pairs, device, losses, output):
 
 
 @torch.inference_mode()
-def validate_fusion(model, pairs, device, output, checkpoint_path, manifest_path):
+def validate_fusion(model, pairs, device, output, checkpoint_path, manifest_path, arm="A2"):
     model.eval()
     output.mkdir(parents=True, exist_ok=False)
     rgb_dir = output / "rgb"
@@ -205,7 +228,7 @@ def validate_fusion(model, pairs, device, output, checkpoint_path, manifest_path
     summary = write_rows(output / "metrics.csv", rows)
     write_json(output / "metrics_summary.json", summary)
     write_json(output / "run_metadata.json", {
-        "variant": CSAFDCDDFuse.variant, "arm": "A2", "split": "val",
+        "variant": CSAFDCDDFuse.variant, "arm": arm, "split": "val",
         "sample_count": len(pairs), "metric_profile": "paper",
         "output_policy": "clamp_round_uint8_optical_chroma",
         "scoring_input": "OpenCV YCrCb Y from lossless 8-bit fused RGB",
@@ -218,28 +241,41 @@ def validate_fusion(model, pairs, device, output, checkpoint_path, manifest_path
     return summary["FMI"]["mean"]
 
 
-def load_a2(model, path, manifest_path):
+def load_checkpoint(model, path, manifest_path, expected_arm=None):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    if checkpoint["variant"] != model.variant or checkpoint["arm"] != "A2":
-        raise ValueError(f"Expected CSAFD A2 checkpoint: {path}")
+    arm = checkpoint["arm"]
+    if checkpoint["variant"] != model.variant or arm not in {"A2", FULL_ARM}:
+        raise ValueError(f"Expected CSAFD checkpoint: {path}")
+    if expected_arm is not None and arm != expected_arm:
+        raise ValueError(f"Expected {expected_arm} checkpoint, got {arm}")
     if checkpoint["split_manifest_sha256"] != sha256_file(manifest_path):
         raise ValueError("Checkpoint and validation manifests differ")
     model.load_state_dict(checkpoint["model"], strict=True)
+    return arm
 
 
 def train(args, splits, model, device):
-    # The archived CLI arguments contain pathlib.WindowsPath values.
-    with torch.serialization.safe_globals([WindowsPath]):
-        b0 = torch.load(args.b0, map_location="cpu", weights_only=True)
-    report = model.load_b0_checkpoint(b0)
-    del b0
+    full_training = args.action == "train-full"
+    arm = FULL_ARM if full_training else "A2"
+    stage_epochs = FULL_STAGE_EPOCHS if full_training else STAGE_EPOCHS
+    if full_training:
+        initialization = {"initialization": "from_scratch", "lr": FULL_LR}
+    else:
+        # The archived CLI arguments contain pathlib.WindowsPath values.
+        with torch.serialization.safe_globals([WindowsPath]):
+            b0 = torch.load(args.b0, map_location="cpu", weights_only=True)
+        initialization = {
+            "initialization": "b0_warm_start", "b0": str(args.b0.resolve()),
+            "b0_sha256": sha256_file(args.b0), "loaded_b0": model.load_b0_checkpoint(b0),
+        }
+        del b0
     args.output_dir.mkdir(parents=True, exist_ok=False)
     manifest_sha = sha256_file(args.split_manifest)
     write_json(args.output_dir / "run_metadata.json", {
-        "variant": model.variant, "arm": "A2", "seed": SEED, "amp": "float16",
-        "b0": str(args.b0.resolve()), "b0_sha256": sha256_file(args.b0), "loaded_b0": report,
+        "variant": model.variant, "arm": arm, "seed": SEED, "amp": "float16",
+        **initialization,
         "split_manifest": str(args.split_manifest.resolve()), "split_manifest_sha256": manifest_sha,
-        "epochs": STAGE_EPOCHS, "training_input": "full_image",
+        "epochs": stage_epochs, "training_input": "full_image",
         "activation_checkpointing": True,
         "batch_size": 1, "gradient_accumulation_steps": ACCUMULATION_STEPS,
         "effective_batch_size": ACCUMULATION_STEPS,
@@ -250,13 +286,13 @@ def train(args, splits, model, device):
     losses = FP32Losses().to(device)
     fusion_loss = Fusionloss().to(device)
     dataset = OpticalSARDataset(splits["train"], training=True, patch_size=None)
-    for stage, epochs in STAGE_EPOCHS.items():
+    for stage, epochs in stage_epochs.items():
         seed_everything(SEED)
         loader = DataLoader(
             dataset, batch_size=1, shuffle=True, pin_memory=True, num_workers=0,
             worker_init_fn=worker_seed, generator=torch.Generator().manual_seed(SEED),
         )
-        optimizer = configure_stage(model, stage)
+        optimizer = configure_stage(model, stage, full_training)
         scaler = torch.amp.GradScaler("cuda", init_scale=1024)
         best_path = args.output_dir / f"stage{stage}_best.pth"
         best_score = float("-inf")
@@ -264,12 +300,11 @@ def train(args, splits, model, device):
             epoch_dir = args.output_dir / f"stage{stage}_epoch{epoch:02}"
             epoch_dir.mkdir()
             # Validation puts every module in eval mode. Restore the phase-specific modes.
-            model.train(stage == 2)
-            model.csafd.train()
+            set_stage_train_mode(model, stage, full_training)
             stats = train_epoch(model, loader, device, stage, optimizer, scaler, losses, fusion_loss)
             checkpoint_path = epoch_dir / "model.pth"
             torch.save({
-                "variant": model.variant, "arm": "A2", "stage": stage, "epoch": epoch,
+                "variant": model.variant, "arm": arm, "stage": stage, "epoch": epoch,
                 "model": model.state_dict(), "split_manifest_sha256": manifest_sha,
             }, checkpoint_path)
             write_json(epoch_dir / "train.json", stats)
@@ -278,7 +313,7 @@ def train(args, splits, model, device):
             else:
                 score = validate_fusion(
                     model, splits["val"], device, epoch_dir / "val1000",
-                    checkpoint_path, args.split_manifest,
+                    checkpoint_path, args.split_manifest, arm,
                 )
             if score is not None and score > best_score:
                 best_score = score
@@ -287,28 +322,29 @@ def train(args, splits, model, device):
         if not best_path.is_file():
             raise RuntimeError(f"No valid stage {stage} checkpoint was selected")
         if stage == 1:
-            load_a2(model, best_path, args.split_manifest)
-            validate_fusion(model, splits["val"], device, args.output_dir / "stage1_best_val1000",
-                            best_path, args.split_manifest)
+            load_checkpoint(model, best_path, args.split_manifest, expected_arm=arm)
+            if not full_training:
+                validate_fusion(model, splits["val"], device, args.output_dir / "stage1_best_val1000",
+                                best_path, args.split_manifest, arm)
         print(f"stage={stage} best={best_path.resolve()}", flush=True)
 
 
 def main():
     args = parse_args()
     if not torch.cuda.is_available():
-        raise RuntimeError("CUDA is required for A2")
+        raise RuntimeError("CUDA is required for CSAFD")
     device = torch.device(args.device)
     splits, _ = manifest_pairs(args.data_root, args.split_manifest)
     if tuple(len(splits[name]) for name in ("train", "val", "test")) != (8000, 1000, 1000):
         raise ValueError("Expected the locked 8000/1000/1000 manifest")
     seed_everything(SEED)
-    model = CSAFDCDDFuse(activation_checkpointing=args.action == "train").to(device)
-    if args.action == "train":
+    model = CSAFDCDDFuse(activation_checkpointing=args.action != "evaluate").to(device)
+    if args.action != "evaluate":
         train(args, splits, model, device)
     else:
-        load_a2(model, args.checkpoint, args.split_manifest)
+        arm = load_checkpoint(model, args.checkpoint, args.split_manifest)
         validate_fusion(model, splits["val"], device, args.output_dir,
-                        args.checkpoint, args.split_manifest)
+                        args.checkpoint, args.split_manifest, arm)
 
 
 if __name__ == "__main__":
