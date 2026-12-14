@@ -14,6 +14,7 @@ from typing import Dict, Optional, Sequence, Tuple
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 
 from lwpd import HaarDWT2D
 from net import BaseFeatureExtraction, DetailFeatureExtraction, Restormer_Decoder, Restormer_Encoder
@@ -119,10 +120,16 @@ class LocalRelation(nn.Module):
         self.register_buffer("offset_y", offsets[:, 0].view(1, 9, 1, 1), persistent=False)
         self.register_buffer("offset_x", offsets[:, 1].view(1, 9, 1, 1), persistent=False)
 
-    @staticmethod
-    def _neighbours(features: Tensor) -> Tensor:
-        batch, channels, height, width = features.shape
-        return F.unfold(features, 3, padding=1).view(batch, channels, 9, height, width)
+    def _offset_scores(self, query: Tensor, target: Tensor) -> Tensor:
+        height, width = target.shape[-2:]
+        padded = F.pad(target, (1, 1, 1, 1))
+        scores = []
+        for dy, dx in self.OFFSETS:
+            top, left = dy + 1, dx + 1
+            neighbour = padded[..., top : top + height, left : left + width]
+            scores.append((query * neighbour).sum(dim=1))
+        # Keep only nine score maps instead of unfolding nine descriptor maps.
+        return torch.stack(scores, dim=1)
 
     def _match(
         self,
@@ -132,11 +139,11 @@ class LocalRelation(nn.Module):
         target_pol: Tensor,
         target_valid: Tensor,
     ) -> Dict[str, Tensor]:
-        target_geo = self._neighbours(target_geo)
-        target_pol = self._neighbours(target_pol)
-        valid = self._neighbours(target_valid).squeeze(1).clamp(0.0, 1.0)
-        geo_scores = (query_geo.unsqueeze(2) * target_geo).sum(dim=1)
-        pol_scores = (query_pol.unsqueeze(2) * target_pol).sum(dim=1)
+        valid = F.unfold(target_valid, 3, padding=1).reshape(
+            target_valid.shape[0], 9, *target_valid.shape[-2:]
+        ).clamp(0.0, 1.0)
+        geo_scores = self._offset_scores(query_geo, target_geo)
+        pol_scores = self._offset_scores(query_pol, target_pol)
 
         logits = geo_scores / self.temperature
         logits = logits - logits.amax(dim=1, keepdim=True)
@@ -400,6 +407,8 @@ class CSAFD(nn.Module):
         sar: Tensor,
         sar_valid_mask: Optional[Tensor] = None,
         return_diagnostics: bool = False,
+        *,
+        checkpoint_heads: bool = False,
     ):
         if optical.shape != sar.shape:
             raise ValueError("Optical and SAR shared features must have equal shapes")
@@ -414,12 +423,19 @@ class CSAFD(nn.Module):
 
         optical_ll2 = self.optical_base(optical_pyramid.level2[0], relations["optical_base"])
         sar_ll2 = self.sar_base(sar_pyramid.level2[0], relations["sar_base"])
-        optical_h1, optical_h2 = self.optical_detail(
+        def detail_coefficients(head, *inputs):
+            if checkpoint_heads:
+                return checkpoint(head, *inputs, use_reentrant=False)
+            return head(*inputs)
+
+        optical_h1, optical_h2 = detail_coefficients(
+            self.optical_detail,
             torch.cat(optical_pyramid.level1[1:], dim=1),
             torch.cat(optical_pyramid.level2[1:], dim=1),
             relations["optical_detail1"], relations["optical_detail2"], relations["optical_base"],
         )
-        sar_h1, sar_h2 = self.sar_detail(
+        sar_h1, sar_h2 = detail_coefficients(
+            self.sar_detail,
             torch.cat(sar_pyramid.level1[1:], dim=1),
             torch.cat(sar_pyramid.level2[1:], dim=1),
             relations["sar_detail1"], relations["sar_detail2"], relations["sar_base"],
@@ -445,17 +461,29 @@ class CSAFDCDDFuse(nn.Module):
 
     variant = "csafd_v1"
 
-    def __init__(self, channels: int = 64, descriptor_channels: int = 32):
+    def __init__(
+        self, channels: int = 64, descriptor_channels: int = 32, *,
+        activation_checkpointing: bool = False,
+    ):
         super().__init__()
+        self.activation_checkpointing = activation_checkpointing
         self.shared_encoder = SharedFeatureEncoder(channels)
         self.csafd = CSAFD(channels, descriptor_channels)
         self.base_fusion = BaseFeatureExtraction(channels, num_heads=8)
         self.detail_fusion = DetailFeatureExtraction(num_layers=1)
         self.decoder = Restormer_Decoder(dim=channels)
+        if activation_checkpointing:
+            self.shared_encoder.encoder_level1 = _CheckpointedBlocks(*self.shared_encoder.encoder_level1)
+            self.decoder.encoder_level2 = _CheckpointedBlocks(*self.decoder.encoder_level2)
 
     def encode_pair(self, optical: Tensor, sar: Tensor, sar_valid_mask: Optional[Tensor] = None, return_diagnostics: bool = False):
         optical_shared = self.shared_encoder(optical)
         sar_shared = self.shared_encoder(sar)
+        if self.activation_checkpointing and torch.is_grad_enabled() and not return_diagnostics:
+            return checkpoint(
+                self.csafd, optical_shared, sar_shared, sar_valid_mask,
+                use_reentrant=False, checkpoint_heads=True,
+            )
         return self.csafd(optical_shared, sar_shared, sar_valid_mask, return_diagnostics)
 
     def reconstruct(self, source: Tensor, base: Tensor, detail: Tensor) -> Tensor:
@@ -467,8 +495,14 @@ class CSAFDCDDFuse(nn.Module):
         else:
             encoded = self.encode_pair(optical, sar, sar_valid_mask, False)
         optical_base, optical_detail, sar_base, sar_detail = encoded
-        fused_base = self.base_fusion(optical_base + sar_base)
-        fused_detail = self.detail_fusion(optical_detail + sar_detail)
+        base_input = optical_base + sar_base
+        detail_input = optical_detail + sar_detail
+        if self.activation_checkpointing and torch.is_grad_enabled():
+            fused_base = checkpoint(self.base_fusion, base_input, use_reentrant=False)
+            fused_detail = checkpoint(self.detail_fusion, detail_input, use_reentrant=False)
+        else:
+            fused_base = self.base_fusion(base_input)
+            fused_detail = self.detail_fusion(detail_input)
         fused = self.decoder(optical, fused_base, fused_detail)[0]
         if not return_features:
             return fused
@@ -500,4 +534,15 @@ class CSAFDCDDFuse(nn.Module):
             "encoder": encoder_report,
             "csafd_loaded": False,
         }
+
+
+class _CheckpointedBlocks(nn.Sequential):
+    """Keep the original parameter keys and recompute each block on backward."""
+
+    def forward(self, features):
+        if not torch.is_grad_enabled() or not features.requires_grad:
+            return super().forward(features)
+        for block in self:
+            features = checkpoint(block, features, use_reentrant=False)
+        return features
 

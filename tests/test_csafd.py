@@ -35,6 +35,22 @@ def test_local_relation_honours_empty_sar_mask_without_nan():
         assert torch.all(relation["uncertainty"] == 1)
 
 
+def test_offset_scores_match_unfold_forward_and_backward():
+    torch.manual_seed(206)
+    relation = LocalRelation(input_channels=6, descriptor_channels=4)
+    query = torch.randn(2, 4, 5, 7, requires_grad=True)
+    target = torch.randn_like(query, requires_grad=True)
+    windows = torch.nn.functional.unfold(target, kernel_size=3, padding=1)
+    reference = (query.unsqueeze(2) * windows.reshape(2, 4, 9, 5, 7)).sum(dim=1)
+    actual = relation._offset_scores(query, target)
+    torch.testing.assert_close(actual, reference)
+    upstream = torch.randn_like(reference)
+    reference_grads = torch.autograd.grad(reference, (query, target), upstream)
+    actual_grads = torch.autograd.grad(actual, (query, target), upstream)
+    for actual_grad, reference_grad in zip(actual_grads, reference_grads):
+        torch.testing.assert_close(actual_grad, reference_grad, atol=2e-6, rtol=2e-6)
+
+
 def test_relation_module_has_finite_nonzero_gradients():
     torch.manual_seed(203)
     module = CSAFD(channels=8, descriptor_channels=4)
@@ -87,12 +103,28 @@ def test_full_model_shapes_and_feature_interface():
     ))
 
 
+def test_activation_checkpointing_preserves_output_and_parameter_gradients():
+    torch.manual_seed(207)
+    reference = CSAFDCDDFuse(descriptor_channels=4)
+    recompute = CSAFDCDDFuse(descriptor_channels=4, activation_checkpointing=True)
+    recompute.load_state_dict(reference.state_dict(), strict=True)
+    optical = torch.rand(1, 1, 8, 8)
+    sar = torch.rand_like(optical)
+    expected = reference(optical, sar)
+    actual = recompute(optical, sar)
+    torch.testing.assert_close(actual, expected)
+    expected.mean().backward()
+    actual.mean().backward()
+    for (name, baseline), candidate in zip(reference.named_parameters(), recompute.parameters()):
+        torch.testing.assert_close(candidate.grad, baseline.grad, msg=name)
+
+
 def test_real_b0_partial_loading_when_checkpoint_is_available():
     checkpoint_path = Path(__file__).resolve().parents[1] / "models" / "qxslab_saropt_from_ivf" / "CDDFuse_OS_20260924_012025" / "best.pth"
     if not checkpoint_path.exists():
         return
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-    model = CSAFDCDDFuse(descriptor_channels=4)
+    model = CSAFDCDDFuse(descriptor_channels=4, activation_checkpointing=True)
     csafd_before = model.csafd.optical_base.output.weight.detach().clone()
     report = model.load_b0_checkpoint(checkpoint)
     assert report["loaded"] == ("CDDF_Encoder", "CDDF_Decoder", "BaseFuseLayer", "DetailFuseLayer")
@@ -106,8 +138,10 @@ def test_real_b0_partial_loading_when_checkpoint_is_available():
 if __name__ == "__main__":
     test_zero_initialised_csafd_is_exact_partition_for_even_and_odd_shapes()
     test_local_relation_honours_empty_sar_mask_without_nan()
+    test_offset_scores_match_unfold_forward_and_backward()
     test_relation_module_has_finite_nonzero_gradients()
     test_zero_initialisation_gradient_contract()
     test_full_model_shapes_and_feature_interface()
+    test_activation_checkpointing_preserves_output_and_parameter_gradients()
     test_real_b0_partial_loading_when_checkpoint_is_available()
     print("CSAFD unit checks passed.")

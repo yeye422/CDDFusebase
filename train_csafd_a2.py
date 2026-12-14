@@ -240,6 +240,7 @@ def train(args, splits, model, device):
         "b0": str(args.b0.resolve()), "b0_sha256": sha256_file(args.b0), "loaded_b0": report,
         "split_manifest": str(args.split_manifest.resolve()), "split_manifest_sha256": manifest_sha,
         "epochs": STAGE_EPOCHS, "training_input": "full_image",
+        "activation_checkpointing": True,
         "batch_size": 1, "gradient_accumulation_steps": ACCUMULATION_STEPS,
         "effective_batch_size": ACCUMULATION_STEPS,
         "stage1_selection": "minimum full-image reconstruction objective",
@@ -301,7 +302,7 @@ def main():
     if tuple(len(splits[name]) for name in ("train", "val", "test")) != (8000, 1000, 1000):
         raise ValueError("Expected the locked 8000/1000/1000 manifest")
     seed_everything(SEED)
-    model = CSAFDCDDFuse().to(device)
+    model = CSAFDCDDFuse(activation_checkpointing=args.action == "train").to(device)
     if args.action == "train":
         train(args, splits, model, device)
     else:
