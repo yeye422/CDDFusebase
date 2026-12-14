@@ -1,0 +1,51 @@
+100/1000
+200/1000
+300/1000
+400/1000
+500/1000
+600/1000
+700/1000
+800/1000
+900/1000
+1000/1000
+{
+  "scene_count": 1000,
+  "scene": null,
+  "radius": 1,
+  "groups": {
+    "with_invalid_sar": {
+      "n": 279,
+      "MI_delta": -0.34079535832716545,
+      "SCD_delta": -0.04533815001653108,
+      "nabf_delta": 0.00370334271336706
+    },
+    "all_sar_valid": {
+      "n": 721,
+      "MI_delta": -0.5239506882930268,
+      "SCD_delta": -0.018946647266744318,
+      "nabf_delta": 0.03045173869623968
+    }
+  },
+  "mean_per_scene": {
+    "nabf_delta": 0.022988936217018214,
+    "image_frame_nabf_delta": -0.00043454513022662977,
+    "MI_optical_delta": -0.11852959334464856,
+    "MI_sar_delta": -0.35432075788790285,
+    "SCD_optical_delta": -0.013141194599914821,
+    "SCD_sar_delta": -0.013168681934020003,
+    "invalid_edge_area": 4.1656494140625e-05,
+    "invalid_edge_nabf_delta": 7.297405751470777e-07,
+    "valid_edge_area": 0.00015740966796875,
+    "valid_edge_nabf_delta": 1.1133785294568863e-06,
+    "invalid_interior_area": 0.0003458404541015625,
+    "invalid_interior_nabf_delta": 5.163520233885131e-10,
+    "valid_interior_area": 0.999455093383789,
+    "valid_interior_nabf_delta": 0.02298709258156159,
+    "MI_delta": -0.4728503512325514,
+    "MI_recovered_by_edge": -0.00014080733446836846,
+    "MI_recovered_by_invalid": 0.0001304785761886047,
+    "SCD_delta": -0.026309876533934826,
+    "SCD_recovered_by_edge": 1.717650489599065e-05,
+    "SCD_recovered_by_invalid": 0.00015203381821722405
+  }
+}
