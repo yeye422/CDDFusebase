@@ -131,6 +131,10 @@ class LocalRelation(nn.Module):
         # Keep only nine score maps instead of unfolding nine descriptor maps.
         return torch.stack(scores, dim=1)
 
+    def _reweight_matches(self, weights: Tensor, valid: Tensor) -> Tensor:
+        """Identity in training and inference; diagnostics can intervene here."""
+        return weights
+
     def _match(
         self,
         query_geo: Tensor,
@@ -151,6 +155,7 @@ class LocalRelation(nn.Module):
         normalizer = weights.sum(dim=1, keepdim=True)
         has_match = (normalizer > self.epsilon).to(weights.dtype)
         weights = weights / normalizer.clamp_min(self.epsilon)
+        weights = self._reweight_matches(weights, valid)
         entropy = -(weights * weights.clamp_min(self.epsilon).log()).sum(dim=1, keepdim=True)
         entropy = entropy / torch.log(torch.tensor(9.0, device=entropy.device, dtype=entropy.dtype))
         entropy = entropy * has_match + (1.0 - has_match)
