@@ -26,7 +26,8 @@ B0 = ROOT / "models/qxslab_saropt_from_ivf/CDDFuse_OS_20260924_012025/best.pth"
 SEED = 42
 ACCUMULATION_STEPS = 8
 STAGE_EPOCHS = {1: 2, 2: 4}
-FULL_STAGE_EPOCHS = {1: 10, 2: 50}
+# Matches the archived original CDDFuse train8000 full-image AMP control.
+FULL_STAGE_EPOCHS = {1: 4, 2: 12}
 FULL_LR = 1e-4
 FULL_ARM = "CSAFD-full"
 
@@ -279,6 +280,9 @@ def train(args, splits, model, device):
         "activation_checkpointing": True,
         "batch_size": 1, "gradient_accumulation_steps": ACCUMULATION_STEPS,
         "effective_batch_size": ACCUMULATION_STEPS,
+        "planned_optimizer_updates": (
+            sum(stage_epochs.values()) * math.ceil(len(splits["train"]) / ACCUMULATION_STEPS)
+        ),
         "stage1_selection": "minimum full-image reconstruction objective",
         "stage2_selection": "maximum finite-mean full-image FMI",
         "stage2_objective": "original Fusionloss (unmasked maxima), no decomposition penalty",
