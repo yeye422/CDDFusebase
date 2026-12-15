@@ -163,16 +163,26 @@ def main():
                         default="warm8000-2x4")
     parser.add_argument("--warm-joint", action="store_true",
                         help="Jointly adapt the B0 encoder and decoder during the warm-start screen")
+    parser.add_argument("--init-checkpoint", type=Path,
+                        help="Original CDDFuse checkpoint for warm start (default: historical B0)")
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--reference", type=Path, help="A1's stage2_selection.json (required for A2/A3)")
+    benchmark = parser.add_mutually_exclusive_group()
+    benchmark.add_argument("--reference", type=Path, help="Matched A1's stage2_selection.json")
+    benchmark.add_argument("--no-a1", action="store_true",
+                           help="Select A2/A3 by their own val1000 Pareto frontier without an A1 pass gate")
     parser.add_argument("--device", choices=("cuda",), default="cuda")
     parser.add_argument("--metric-profile", choices=("paper",), default="paper")
     args = parser.parse_args()
     from_scratch = args.preset == SCRATCH_PRESET
     if args.warm_joint and from_scratch:
         parser.error("--warm-joint requires --preset warm8000-2x4")
-    if bool(args.reference) != (args.arm != "A1"):
-        parser.error("Provide --reference for A2/A3 only")
+    if args.init_checkpoint is not None and from_scratch:
+        parser.error("--init-checkpoint requires --preset warm8000-2x4")
+    init_checkpoint = None if from_scratch else (args.init_checkpoint or B0)
+    if args.arm == "A1" and (args.reference or args.no_a1):
+        parser.error("--reference and --no-a1 are only available for A2/A3")
+    if args.arm != "A1" and not (args.reference or args.no_a1):
+        parser.error("Provide --reference or explicitly select --no-a1 for A2/A3")
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for the CSAFD V2 screen")
     manifest = DATA / "splits/cddfuse_8000_1000_1000_seed20260924.json"
@@ -200,7 +210,7 @@ def main():
             "planned_optimizer_updates": sum(epochs_by_stage.values()) * math.ceil(len(pairs) / ACCUMULATION_STEPS),
         })
     else:
-        protocol["b0_sha256"] = sha256_file(B0)
+        protocol["b0_sha256"] = sha256_file(init_checkpoint)
         if args.warm_joint:
             protocol["adaptation"] = "joint_warm_v2"
             protocol["stage1_trainable"] = "shared_encoder_and_decomposition_and_decoder"
@@ -213,9 +223,9 @@ def main():
         reference_folder = args.reference.parent / f"stage2_epoch{matched['selected_epoch']:02}"
     seed_everything(SEED)
     model = V2ScreenModel(args.arm).to(args.device)
-    if not from_scratch:
+    if init_checkpoint is not None:
         with torch.serialization.safe_globals([WindowsPath]):
-            b0 = torch.load(B0, map_location="cpu", weights_only=True)
+            b0 = torch.load(init_checkpoint, map_location="cpu", weights_only=True)
         model.load_b0_checkpoint(b0)
         del b0
     output = args.output_dir
@@ -224,7 +234,10 @@ def main():
         write_json(output / "train_scene_ids.json", train_ids)
     write_json(output / "run_metadata.json", {
         "variant": model.variant, "arm": args.arm, "protocol": protocol,
-        "split_manifest": str(manifest.resolve()), "b0": None if from_scratch else str(B0.resolve()),
+        "split_manifest": str(manifest.resolve()),
+        "b0": str(init_checkpoint.resolve()) if init_checkpoint == B0 else None,
+        "initialization_checkpoint": str(init_checkpoint.resolve()) if init_checkpoint else None,
+        "selection_policy": "pareto_without_a1" if args.no_a1 else "matched_screen",
         "reference": str(args.reference.resolve()) if args.reference else None,
     })
     losses = FP32Losses().to(args.device)
