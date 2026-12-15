@@ -27,6 +27,7 @@ DIRECTIONS["Nabf"] = -1
 SKIP_DROP = 0.25
 FIDELITY_WEIGHT = 0.05
 SCRATCH_PRESET = "scratch2000-4x12"
+SCRATCH_FULL_PRESET = "scratch8000-4x12"
 SCRATCH_EPOCHS = {1: 4, 2: 12}
 SCRATCH_LR = 1e-4
 WARM_JOINT_LR = {1: {"new": 2e-4, "pretrained": 5e-5},
@@ -159,7 +160,7 @@ def scratch_train_pairs(pairs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arm", choices=ARMS, required=True)
-    parser.add_argument("--preset", choices=("warm8000-2x4", SCRATCH_PRESET),
+    parser.add_argument("--preset", choices=("warm8000-2x4", SCRATCH_PRESET, SCRATCH_FULL_PRESET),
                         default="warm8000-2x4")
     parser.add_argument("--warm-joint", action="store_true",
                         help="Jointly adapt the B0 encoder and decoder during the warm-start screen")
@@ -173,7 +174,7 @@ def main():
     parser.add_argument("--device", choices=("cuda",), default="cuda")
     parser.add_argument("--metric-profile", choices=("paper",), default="paper")
     args = parser.parse_args()
-    from_scratch = args.preset == SCRATCH_PRESET
+    from_scratch = args.preset in (SCRATCH_PRESET, SCRATCH_FULL_PRESET)
     if args.warm_joint and from_scratch:
         parser.error("--warm-joint requires --preset warm8000-2x4")
     if args.init_checkpoint is not None and from_scratch:
@@ -190,7 +191,7 @@ def main():
     if tuple(len(splits[n]) for n in ("train", "val", "test")) != (8000, 1000, 1000):
         raise ValueError("Expected the locked train8000/val1000/test1000 manifest")
     epochs_by_stage = SCRATCH_EPOCHS if from_scratch else STAGE_EPOCHS
-    pairs = scratch_train_pairs(splits["train"]) if from_scratch else splits["train"]
+    pairs = scratch_train_pairs(splits["train"]) if args.preset == SCRATCH_PRESET else splits["train"]
     train_ids = [optical.stem for optical, _ in pairs]
     protocol = {
         "split_manifest_sha256": sha256_file(manifest),
