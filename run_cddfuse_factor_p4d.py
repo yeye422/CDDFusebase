@@ -36,6 +36,8 @@ ROOT = Path("models/cddfuse_factor_p4d_v1")
 OUT = Path("test_result/cddfuse_factor_p4d_v1")
 P4C = Path("test_result/cddfuse_state_p4c_v1/9f19fe423a5e")
 PHASE1 = 4
+E4 = control.MODEL_ROOT / "seed42" / "epoch_004.pth"
+E4_SHA = "1119bd5ad24478262588a6fff07b52f8402316b2928bc9aad32ebbf552875f2a"
 SEED = 42
 
 
@@ -142,6 +144,9 @@ def protocol():
         raise ValueError("Unexpected training recipe")
     if sha(p.MANIFEST) != p.SPLIT_SHA:
         raise ValueError("Unexpected data manifest")
+    phase1_state()
+    args.init_checkpoint = E4.as_posix()
+    args.p4d_init_sha256 = E4_SHA
     splits, m = manifest_pairs(p.DATA, p.MANIFEST)
     validate_manifest_splits(m)
     if len(splits["train"]) != 8000:
@@ -180,7 +185,8 @@ def protocol():
         source={Path(f).name: sha(f) for f in files},
         training=json.loads(json.dumps(vars(args), default=str)),
         torch=str(torch.__version__),
-        note="shared scratch Phase I; direct RGB inference; no output corrections",
+        phase1=dict(path=E4.as_posix(), sha256=E4_SHA, epoch=PHASE1, phase2_seed=SEED),
+        note="Inherit historical E4 and optimizer state. Restart all RNG streams for E5. Direct RGB inference.",
     )
     digest = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
     return args, splits, m, spec, digest
@@ -193,6 +199,55 @@ def ckpt(root, arm, epoch):
 def load_state(path):
     with torch.serialization.safe_globals([WindowsPath]):
         return torch.load(path, map_location="cpu", weights_only=True)
+
+
+def phase1_state():
+    if sha(E4) != E4_SHA:
+        raise ValueError("Original Phase I checkpoint SHA-256 mismatch")
+    state = load_state(E4)
+    args = state["args"]
+    if (
+        state["epoch"] + 1 != PHASE1
+        or args["variant"] != "old_baseline"
+        or args["phase1_epochs"] != PHASE1
+        or args["seed"] != SEED
+        or Path(args["split_manifest"]).resolve() != p.MANIFEST.resolve()
+        or not state["scaler"]
+        or not state["optimizers"]
+        or not state["schedulers"]
+    ):
+        raise ValueError("Expected original train8000 seed42 Phase I E4")
+    return state
+
+
+def restore_training(models, opts, sched, scaler, gen, root, arm, last, digest):
+    if arm not in ARMS or last < PHASE1:
+        raise ValueError("P4-D only supports Phase II")
+    if last == PHASE1:
+        state = phase1_state()
+        train.seed_everything(SEED)
+        gen.manual_seed(SEED)
+        history = []
+        print(
+            f"{arm}: inheriting {E4}, starting Phase II at E5 (seed {SEED})", flush=True
+        )
+    else:
+        state = load_state(ckpt(root, arm, last))
+        if (
+            state["epoch"] + 1 != last
+            or state["args"]["p4d_protocol"] != digest
+            or state["args"]["p4d_arm"] != arm
+            or state["args"]["p4d_init_sha256"] != E4_SHA
+        ):
+            raise ValueError("Wrong resume point")
+        restore(state["rng"], gen)
+        history = state["history"]
+    train.load_model_weights(models, state)
+    for k in opts:
+        opts[k].load_state_dict(state["optimizers"][k])
+        sched[k].load_state_dict(state["schedulers"][k])
+    scaler.load_state_dict(state["scaler"])
+    return history
 
 
 def snapshot(path, state):
@@ -254,8 +309,8 @@ def train_branch(root, arm, end, args, pairs, device, digest):
     args.run_name = arm
     args.p4d_arm = arm
     args.p4d_protocol = digest
-    phase = 1 if arm == "shared" else 2
-    start = 0 if phase == 1 else PHASE1
+    phase = 2
+    start = PHASE1
     last = max(
         [start] + [e for e in range(start + 1, end + 1) if ckpt(root, arm, e).exists()]
     )
@@ -268,26 +323,11 @@ def train_branch(root, arm, end, args, pairs, device, digest):
     opts = train.make_optimizers(models, args)
     sched = train.make_schedulers(opts, args)
     scaler = torch.amp.GradScaler("cuda", init_scale=1024.0)
-    history = []
-    if last:
-        prev = "shared" if last <= PHASE1 else arm
-        state = load_state(ckpt(root, prev, last))
-        if (
-            state["epoch"] + 1 != last
-            or state["args"]["p4d_protocol"] != digest
-            or state["args"]["p4d_arm"] != prev
-        ):
-            raise ValueError("Wrong resume point")
-        train.load_model_weights(models, state)
-        for k in opts:
-            opts[k].load_state_dict(state["optimizers"][k])
-            sched[k].load_state_dict(state["schedulers"][k])
-        scaler.load_state_dict(state["scaler"])
-        restore(state["rng"], gen)
-        history = state["history"]
-        del state
+    history = restore_training(
+        models, opts, sched, scaler, gen, root, arm, last, digest
+    )
     for e in range(last + 1, end + 1):
-        loss = (FP32Losses() if phase == 1 else AblationLoss(arm)).to(device)
+        loss = AblationLoss(arm).to(device)
         print(f"{arm} epoch {e}/{end} phase {phase}", flush=True)
         with patch.object(train, "cc", fp32_cc):
             stats = full.full_image_epoch(
@@ -614,7 +654,7 @@ def validation(root, dest, epoch, cohort, m, spec, digest, workers, device):
 
 
 def smoke(m, args, device):
-    # One known validation pair, fixed random initialization, no optimizer step.
+    # One known validation pair, historical Phase I initialization, no optimizer step.
     from test_OS import forward_variant
 
     train.seed_everything(SEED)
@@ -624,12 +664,21 @@ def smoke(m, args, device):
     opt = train.make_optimizers(models, args)
     _, gen = make_loader([pair], args)
     work = p.stage_dir(OUT / ("smoke_" + uuid4().hex[:12]))
+    sched = train.make_schedulers(opt, args)
+    scaler = torch.amp.GradScaler("cuda", init_scale=1024.0)
+    restore_training(models, opt, sched, scaler, gen, work, "D0", PHASE1, "smoke")
+    if (
+        not opt["encoder"].state
+        or sched["encoder"].last_epoch != PHASE1
+        or scaler.get_scale() != 4096.0
+    ):
+        raise ValueError("E4 state was not restored")
     tmp = work / "check.pth"
     train.configure_trainability(models, "all")
     snapshot(
         tmp,
         dict(
-            epoch=4,
+            epoch=PHASE1 - 1,
             args=vars(args),
             rng=capture(gen),
             history=[],
@@ -638,8 +687,8 @@ def smoke(m, args, device):
             BaseFuseLayer=models["base_fuse"].state_dict(),
             DetailFuseLayer=models["detail_fuse"].state_dict(),
             optimizers={k: v.state_dict() for k, v in opt.items()},
-            schedulers={},
-            scaler={},
+            schedulers={k: v.state_dict() for k, v in sched.items()},
+            scaler=scaler.state_dict(),
         ),
     )
     saved = load_state(tmp)
@@ -718,7 +767,7 @@ def main():
     root = ROOT / digest[:12]
     dest = OUT / digest[:12]
     epoch = cli.epoch or (16 if cli.mode == "full" else 5)
-    print("CUDA ready", root, dest, flush=True)
+    print("CUDA ready", root, dest, "| inherited Phase I:", E4, flush=True)
     if cli.mode == "preflight":
         return
     if cli.mode == "smoke":
@@ -734,8 +783,6 @@ def main():
         raise ValueError("Changed protocol")
     entries = []
     if cli.mode != "evaluate":
-        train_branch(root, "shared", PHASE1, args, splits["train"], device, digest)
-        entries.append(training_entry(root, "shared", PHASE1, digest))
         for arm in [cli.arm] if cli.arm else ARMS:
             train_branch(root, arm, epoch, args, splits["train"], device, digest)
             entries.append(training_entry(root, arm, epoch, digest))
