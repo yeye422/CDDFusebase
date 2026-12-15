@@ -29,8 +29,8 @@ FIDELITY_WEIGHT = 0.05
 SCRATCH_PRESET = "scratch2000-4x12"
 SCRATCH_EPOCHS = {1: 4, 2: 12}
 SCRATCH_LR = 1e-4
-WARM_JOINT_LR = {1: {"new": 1e-4, "pretrained": 2e-5},
-                 2: {"new": 5e-5, "pretrained": 2e-5}}
+WARM_JOINT_LR = {1: {"new": 2e-4, "pretrained": 5e-5},
+                 2: {"new": 1e-4, "pretrained": 5e-5}}
 
 
 def set_stage_mode(model, stage, from_scratch=False, *, warm_joint=False):
@@ -202,7 +202,7 @@ def main():
     else:
         protocol["b0_sha256"] = sha256_file(B0)
         if args.warm_joint:
-            protocol["adaptation"] = "joint_warm_v1"
+            protocol["adaptation"] = "joint_warm_v2"
             protocol["stage1_trainable"] = "shared_encoder_and_decomposition_and_decoder"
             protocol["learning_rates"] = {str(stage): values for stage, values in WARM_JOINT_LR.items()}
     reference_folder = None
