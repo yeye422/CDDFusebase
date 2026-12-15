@@ -29,15 +29,34 @@ FIDELITY_WEIGHT = 0.05
 SCRATCH_PRESET = "scratch2000-4x12"
 SCRATCH_EPOCHS = {1: 4, 2: 12}
 SCRATCH_LR = 1e-4
+WARM_JOINT_LR = {1: {"new": 1e-4, "pretrained": 2e-5},
+                 2: {"new": 5e-5, "pretrained": 2e-5}}
 
 
-def set_stage_mode(model, stage, from_scratch=False):
+def set_stage_mode(model, stage, from_scratch=False, *, warm_joint=False):
     model.train(from_scratch or stage == 2)
     model.decomposition.train()
+    if warm_joint and stage == 1:
+        model.shared_encoder.train()
+        model.decoder.train()
 
 
-def optimizer_for(model, stage, from_scratch=False):
-    set_stage_mode(model, stage, from_scratch)
+def optimizer_for(model, stage, from_scratch=False, *, warm_joint=False):
+    set_stage_mode(model, stage, from_scratch, warm_joint=warm_joint)
+    if warm_joint:
+        model.requires_grad_(stage == 2)
+        rates = WARM_JOINT_LR[stage]
+        groups = []
+        modules = [(model.shared_encoder, "pretrained"), (model.decoder, "pretrained"),
+                   (model.decomposition, "pretrained" if model.arm == "A1" else "new")]
+        if stage == 2:
+            modules.extend(((model.base_fusion, "pretrained"), (model.detail_fusion, "pretrained")))
+            if model.arm == "A3":
+                modules.append((model.fusion_routes, "new"))
+        for module, kind in modules:
+            module.requires_grad_(True)
+            groups.append({"params": module.parameters(), "lr": rates[kind]})
+        return torch.optim.Adam(groups, weight_decay=0)
     if from_scratch:
         model.requires_grad_(True)
         # Only encoder, decomposition and reconstruction decoder participate in stage 1.
@@ -142,11 +161,16 @@ def main():
     parser.add_argument("--arm", choices=ARMS, required=True)
     parser.add_argument("--preset", choices=("warm8000-2x4", SCRATCH_PRESET),
                         default="warm8000-2x4")
+    parser.add_argument("--warm-joint", action="store_true",
+                        help="Jointly adapt the B0 encoder and decoder during the warm-start screen")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--reference", type=Path, help="A1's stage2_selection.json (required for A2/A3)")
     parser.add_argument("--device", choices=("cuda",), default="cuda")
     parser.add_argument("--metric-profile", choices=("paper",), default="paper")
     args = parser.parse_args()
+    from_scratch = args.preset == SCRATCH_PRESET
+    if args.warm_joint and from_scratch:
+        parser.error("--warm-joint requires --preset warm8000-2x4")
     if bool(args.reference) != (args.arm != "A1"):
         parser.error("Provide --reference for A2/A3 only")
     if not torch.cuda.is_available():
@@ -155,7 +179,6 @@ def main():
     splits, _ = manifest_pairs(DATA, manifest)
     if tuple(len(splits[n]) for n in ("train", "val", "test")) != (8000, 1000, 1000):
         raise ValueError("Expected the locked train8000/val1000/test1000 manifest")
-    from_scratch = args.preset == SCRATCH_PRESET
     epochs_by_stage = SCRATCH_EPOCHS if from_scratch else STAGE_EPOCHS
     pairs = scratch_train_pairs(splits["train"]) if from_scratch else splits["train"]
     train_ids = [optical.stem for optical, _ in pairs]
@@ -178,6 +201,10 @@ def main():
         })
     else:
         protocol["b0_sha256"] = sha256_file(B0)
+        if args.warm_joint:
+            protocol["adaptation"] = "joint_warm_v1"
+            protocol["stage1_trainable"] = "shared_encoder_and_decomposition_and_decoder"
+            protocol["learning_rates"] = {str(stage): values for stage, values in WARM_JOINT_LR.items()}
     reference_folder = None
     if args.reference:
         matched = json.loads(args.reference.read_text(encoding="utf-8"))
@@ -208,11 +235,11 @@ def main():
         loader = DataLoader(dataset, batch_size=1, shuffle=True, pin_memory=True,
                             generator=torch.Generator().manual_seed(SEED))
         objective = training_objective(model, losses, stage, torch.Generator().manual_seed(SEED + 1))
-        optimizer = optimizer_for(model, stage, from_scratch)
+        optimizer = optimizer_for(model, stage, from_scratch, warm_joint=args.warm_joint)
         scaler = torch.amp.GradScaler("cuda", init_scale=1024)
         best_reconstruction = float("inf")
         for epoch in range(1, epochs + 1):
-            set_stage_mode(model, stage, from_scratch)
+            set_stage_mode(model, stage, from_scratch, warm_joint=args.warm_joint)
             folder = output / f"stage{stage}_epoch{epoch:02}"
             folder.mkdir()
             stats = train_epoch(model, loader, args.device, stage, optimizer, scaler, losses, None, objective)
