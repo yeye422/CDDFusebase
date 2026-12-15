@@ -1,9 +1,11 @@
-"""Matched B0-hot-start CSAFD V2 A1/A2/A3 screen on train8000 and val1000."""
+"""Matched CSAFD V2 A1/A2/A3 training and validation screens."""
 
 import argparse
 import csv
+import hashlib
 import json
 import math
+import random
 import shutil
 from statistics import fmean
 from pathlib import Path, WindowsPath
@@ -24,11 +26,27 @@ DIRECTIONS = dict.fromkeys(("FMI", "VIF", "MI", "SCD", "Qabf", "SSIM", "MS_SSIM"
 DIRECTIONS["Nabf"] = -1
 SKIP_DROP = 0.25
 FIDELITY_WEIGHT = 0.05
+SCRATCH_PRESET = "scratch2000-4x12"
+SCRATCH_EPOCHS = {1: 4, 2: 12}
+SCRATCH_LR = 1e-4
 
 
-def optimizer_for(model, stage):
-    model.requires_grad_(stage == 2).train(stage == 2)
-    model.decomposition.requires_grad_(True).train()
+def set_stage_mode(model, stage, from_scratch=False):
+    model.train(from_scratch or stage == 2)
+    model.decomposition.train()
+
+
+def optimizer_for(model, stage, from_scratch=False):
+    set_stage_mode(model, stage, from_scratch)
+    if from_scratch:
+        model.requires_grad_(True)
+        # Only encoder, decomposition and reconstruction decoder participate in stage 1.
+        modules = (model.shared_encoder, model.decomposition, model.decoder)
+        parameters = (p for module in modules for p in module.parameters())
+        return torch.optim.Adam(model.parameters() if stage == 2 else parameters,
+                                lr=SCRATCH_LR, weight_decay=0)
+    model.requires_grad_(stage == 2)
+    model.decomposition.requires_grad_(True)
     head = list(model.decomposition.parameters())
     if stage == 2 and model.arm == "A3":
         head.extend(model.fusion_routes.parameters())
@@ -51,8 +69,8 @@ def training_objective(model, losses, stage, skip_rng):
                 sh = model.reconstruct(sar if drop_s >= SKIP_DROP else None, bs, ds)
         if stage == 2:
             return losses.fusion_old(optical, sar, fused, mask, 10)[0]
-        optical_error = F.smooth_l1_loss(bo.float() + do.float(), xo.float(), reduction="mean")
-        sar_error = F.smooth_l1_loss(bs.float() + ds.float(), xs.float(), reduction="none")
+        optical_error = F.smooth_l1_loss(bo.float() + do.float(), xo.detach().float(), reduction="mean")
+        sar_error = F.smooth_l1_loss(bs.float() + ds.float(), xs.detach().float(), reduction="none")
         sar_error = (sar_error * mask).sum() / (mask.sum() * xs.shape[1]).clamp_min(1)
         return stage1_loss(losses, optical, sar, mask, oh, sh) + FIDELITY_WEIGHT * (optical_error + sar_error)
     return objective
@@ -114,9 +132,16 @@ def common_scene_scores(folders, reference_folder):
     return candidates, (scores[-1] if reference_folder else None), counts
 
 
+def scratch_train_pairs(pairs):
+    indices = sorted(random.Random(SEED).sample(range(len(pairs)), 2000))
+    return [pairs[i] for i in indices]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arm", choices=ARMS, required=True)
+    parser.add_argument("--preset", choices=("warm8000-2x4", SCRATCH_PRESET),
+                        default="warm8000-2x4")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--reference", type=Path, help="A1's stage2_selection.json (required for A2/A3)")
     parser.add_argument("--device", choices=("cuda",), default="cuda")
@@ -130,15 +155,29 @@ def main():
     splits, _ = manifest_pairs(DATA, manifest)
     if tuple(len(splits[n]) for n in ("train", "val", "test")) != (8000, 1000, 1000):
         raise ValueError("Expected the locked train8000/val1000/test1000 manifest")
+    from_scratch = args.preset == SCRATCH_PRESET
+    epochs_by_stage = SCRATCH_EPOCHS if from_scratch else STAGE_EPOCHS
+    pairs = scratch_train_pairs(splits["train"]) if from_scratch else splits["train"]
+    train_ids = [optical.stem for optical, _ in pairs]
     protocol = {
-        "split_manifest_sha256": sha256_file(manifest), "b0_sha256": sha256_file(B0),
-        "seed": SEED, "epochs": list(STAGE_EPOCHS.values()), "train_pairs": 8000, "val_pairs": 1000,
+        "split_manifest_sha256": sha256_file(manifest),
+        "seed": SEED, "epochs": list(epochs_by_stage.values()), "train_pairs": len(pairs), "val_pairs": 1000,
         "input": "full_image", "microbatch": 1, "accumulation": ACCUMULATION_STEPS,
-        "optimizer": "Adam", "learning_rates": [5e-5, 1e-5, 1e-6], "amp": "float16",
+        "optimizer": "Adam", "learning_rates": [SCRATCH_LR] if from_scratch else [5e-5, 1e-5, 1e-6],
+        "amp": "float16",
         "stage1_skip_drop": SKIP_DROP, "stage1_fidelity_weight": FIDELITY_WEIGHT,
         "stage2_loss": "mask_aware_fusion_old_gradient_weight_10_no_decomp",
         "metric_profile": args.metric_profile,
     }
+    if from_scratch:
+        protocol.update({
+            "initialization": "from_scratch",
+            "train_scene_ids_sha256": hashlib.sha256("\n".join(train_ids).encode("utf-8")).hexdigest(),
+            "stage1_trainable": "shared_encoder_and_decomposition_and_decoder",
+            "planned_optimizer_updates": sum(epochs_by_stage.values()) * math.ceil(len(pairs) / ACCUMULATION_STEPS),
+        })
+    else:
+        protocol["b0_sha256"] = sha256_file(B0)
     reference_folder = None
     if args.reference:
         matched = json.loads(args.reference.read_text(encoding="utf-8"))
@@ -147,31 +186,33 @@ def main():
         reference_folder = args.reference.parent / f"stage2_epoch{matched['selected_epoch']:02}"
     seed_everything(SEED)
     model = V2ScreenModel(args.arm).to(args.device)
-    with torch.serialization.safe_globals([WindowsPath]):
-        b0 = torch.load(B0, map_location="cpu", weights_only=True)
-    model.load_b0_checkpoint(b0)
-    del b0
+    if not from_scratch:
+        with torch.serialization.safe_globals([WindowsPath]):
+            b0 = torch.load(B0, map_location="cpu", weights_only=True)
+        model.load_b0_checkpoint(b0)
+        del b0
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=False)
+    if from_scratch:
+        write_json(output / "train_scene_ids.json", train_ids)
     write_json(output / "run_metadata.json", {
         "variant": model.variant, "arm": args.arm, "protocol": protocol,
-        "split_manifest": str(manifest.resolve()), "b0": str(B0.resolve()),
+        "split_manifest": str(manifest.resolve()), "b0": None if from_scratch else str(B0.resolve()),
         "reference": str(args.reference.resolve()) if args.reference else None,
     })
     losses = FP32Losses().to(args.device)
-    dataset = OpticalSARDataset(splits["train"], patch_size=None, training=True)
+    dataset = OpticalSARDataset(pairs, patch_size=None, training=True)
     candidate_folders = []
-    for stage, epochs in STAGE_EPOCHS.items():
+    for stage, epochs in epochs_by_stage.items():
         seed_everything(SEED)
         loader = DataLoader(dataset, batch_size=1, shuffle=True, pin_memory=True,
                             generator=torch.Generator().manual_seed(SEED))
         objective = training_objective(model, losses, stage, torch.Generator().manual_seed(SEED + 1))
-        optimizer = optimizer_for(model, stage)
+        optimizer = optimizer_for(model, stage, from_scratch)
         scaler = torch.amp.GradScaler("cuda", init_scale=1024)
         best_reconstruction = float("inf")
         for epoch in range(1, epochs + 1):
-            model.train(stage == 2)
-            model.decomposition.train()
+            set_stage_mode(model, stage, from_scratch)
             folder = output / f"stage{stage}_epoch{epoch:02}"
             folder.mkdir()
             stats = train_epoch(model, loader, args.device, stage, optimizer, scaler, losses, None, objective)
