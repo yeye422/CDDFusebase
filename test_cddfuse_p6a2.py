@@ -1,6 +1,7 @@
 """P6-A2 numerical regressions. Synthetic inputs and one scene, no optimizer step."""
 
 import io
+import json
 from copy import copy
 from pathlib import WindowsPath
 from unittest import TestCase
@@ -8,6 +9,34 @@ from unittest.mock import patch
 
 import torch
 import run_cddfuse_p6a2 as r
+
+
+class EpochLog(TestCase):
+    def test_window_and_epoch_metadata(self):
+        stream = io.StringIO()
+        windows = []
+        for i in range(128):
+            record = dict(
+                step=i + 1,
+                scenes=[str(i * 8 + j) for j in range(8)],
+                grad_l2={"encoder": 0.1},
+                update_l2={"encoder": 0.001},
+            )
+            r.write_window(stream, record)
+            windows.append(record)
+        self.assertEqual(
+            [json.loads(line) for line in stream.getvalue().splitlines()], windows
+        )
+        log = WindowsPath("e1_test")
+        stats = r.finish_stats(dict(loss=1.0, optimizer_steps=128), windows, log)
+        self.assertEqual(
+            stats["sample_order"], r.a.digest([w["scenes"] for w in windows])
+        )
+        self.assertEqual(stats["window_log"], "e1_test.jsonl")
+        with self.assertRaises(FloatingPointError):
+            r.finish_stats(dict(loss=float("inf")), windows, log)
+        with self.assertRaises(ValueError):
+            r.write_window(stream, dict(loss=float("nan")))
 
 
 class StablePilot(TestCase):
@@ -109,7 +138,7 @@ class StablePilot(TestCase):
             loss = (
                 r.d.FP32Losses() if phase == 1 else r.exp.exp.AblationLoss("R5")
             ).to(self.device)
-            with patch.object(r.d, "fp32_cc", r.stable_cc) as cc:
+            with patch.object(r.d, "fp32_cc", r.stable_cc):
                 total, parts = r.pilot.forward_loss(
                     models, loss, o, s, (s > 0).float(), phase, args
                 )

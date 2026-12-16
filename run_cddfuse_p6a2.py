@@ -1,6 +1,7 @@
 """P6-A2: isolated full-precision rerun of the matched P6-A pilot."""
 
 import argparse
+import json
 from collections import defaultdict
 from pathlib import Path
 from time import perf_counter
@@ -190,6 +191,22 @@ def check_modes(models, phase):
     return active
 
 
+def write_window(stream, record):
+    stream.write(json.dumps(record, allow_nan=False) + "\n")
+    stream.flush()
+
+
+def finish_stats(stats, windows, log):
+    # Only numeric measurements belong in the finiteness check.
+    if not np.isfinite(list(stats.values())).all():
+        raise FloatingPointError("Invalid epoch metrics")
+    return dict(
+        stats,
+        sample_order=a.digest([w["scenes"] for w in windows]),
+        window_log=log.with_suffix(".jsonl").name,
+    )
+
+
 def epoch(models, loader, device, args, phase, opts, folder, e):
     active = check_modes(models, phase)
     train.set_train_mode(models, True, active)
@@ -250,8 +267,7 @@ def epoch(models, loader, device, args, phase, opts, folder, e):
                             update_l2=deltas,
                         )
                     )
-                    stream.write(json.dumps(windows[-1], allow_nan=False) + "\n")
-                    stream.flush()
+                    write_window(stream, windows[-1])
                 if batch % args.print_every == 0 or batch in (1, len(loader)):
                     print(
                         args.run_name,
@@ -271,13 +287,10 @@ def epoch(models, loader, device, args, phase, opts, folder, e):
         for idx, key in enumerate(("detail", "base")):
             stats[key + "_cc_inactive_fraction"] = float(fractions[:, idx, 0].mean())
             stats[key + "_cc_zero_scenes"] = int((fractions[:, idx, 1] > 0).sum())
-        stats["sample_order"] = a.digest([w["scenes"] for w in windows])
         if phase == 2:
             stats.update(
                 {k: float(v / loss_fn.count) for k, v in loss_fn.stats.items()}
             )
-        if not np.isfinite(list(stats.values())).all():
-            raise FloatingPointError("Invalid epoch metrics")
         net = updates(models, start_weights)
         for k in active:
             for field in ("grad_l2", "update_l2"):
@@ -290,9 +303,8 @@ def epoch(models, loader, device, args, phase, opts, folder, e):
             peak_mib=torch.cuda.max_memory_allocated(device) / 2**20,
             optimizer_steps=len(windows),
             skipped=0,
-            window_log=log.with_suffix(".jsonl").name,
         )
-        return stats
+        return finish_stats(stats, windows, log)
     except Exception as error:
         failure = log.with_suffix(".failure.json")
         p.write(
