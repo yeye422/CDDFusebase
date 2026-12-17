@@ -38,11 +38,30 @@ R2 等价于一个 32 隐通道的共享头。三种卷积对照每像素均增�
 - 检查 SAR 颗粒总增益和 Base 投影、私有结构总投影及过冲、Nabf、SCD、MS-SSIM。若出现明确反向变化，停止晋级。区间跨零仅表示不确定，不能证明无损。缺少可接受退化幅度时保留待确认结论。若 R1 已达到相近收益，优先复核尺度解释。
 - 仅在确认集复现后推进 R4。用同轮 C0/R3 × S0/D3 的差中差检查监督交互，R5 再单独引入 DetailFuse 改动。全程不设 Detail 能量份额目标。
 
-## 当前可运行范围
+## 第一轮运行命令
 
-本次提供设计及解码器原型，未改训练和批评测入口。以下 CMD 仅验证初始等价、分组、参数量与梯度连通性，不产生实验结果。
+在 Windows CMD 中运行。启动器固定使用 lightglue_env、CUDA 和 paper 口径。check 核验历史归档及 E4 优化器配置，all 依次训练缺失的 R1、R2、R3，检查 E5 权重并评测 dev64。R0 复用 P6-D1-B 的 B0 E5 图像与评分，SAR 端点复用逐层审计 6989a039d018_dev64 的 S0 记录。缺少或改变归档时停止，不自动重训。
 
 ~~~cmd
 cd /d "D:\#imageInfusion\CDDFuse"
-D:\anaconda\envs\lightglue_env\python.exe -B -m unittest test_cddfuse_bscr
+run_cddfuse_bscr.cmd check && run_cddfuse_bscr.cmd all
+~~~
+
+若分步执行，依次用下列命令即可。已执行 all 时无需再分步执行。
+
+~~~cmd
+run_cddfuse_bscr.cmd train
+run_cddfuse_bscr.cmd audit
+run_cddfuse_bscr.cmd evaluate
+~~~
+
+- smoke 使用同一景及 E4 权重检查四组接口，仅写 tmp，不登记为正式 E5 结果。
+- 训练输出在 models/cddfuse_bscr_v1 下。再次运行 all 跳过已校验的 E5 checkpoint，未完成的组从 E4 重新开始。评测按景缓存，中断后同协议可复用已完成场景。脚本和模型源码哈希参与目录标识。
+- 评测输出在 test_result/cddfuse_bscr_v1 下。打开 comparison.md 看共同样本均值，各组 metrics.csv 记录逐景值与标准差，diagnostics.csv 记录逐景机制指标。sar_trials.csv 保留 SAR 各扰动的自然与等幅响应。paired_comparison.csv 中先看 R3-R0、R3-R2 的 point_line_detail_cos_1.0 和 point_line_detail_outside_fraction_1.0，再看颗粒增益、私有区投影、过冲及成图代价。increases 指数值上升的景数，需结合指标方向解读。
+- 正式训练和评测自动登记并检查实验索引。本轮不执行 R2mix、关闭 R3 读出头的后续归因、D3 或确认集评测。
+
+单元测试命令如下。
+
+~~~cmd
+D:\anaconda\envs\lightglue_env\python.exe -B -X utf8 -m unittest test_bscr_pilot test_cddfuse_bscr
 ~~~
