@@ -63,6 +63,7 @@ def targets(o, s, sobel, *, relative=True):
             valid=valid,
             core=core,
             selected=magnitude(direction),
+            tie=core & (left == right),
             take_s=take_s,
             anchor=anchor,
             teacher=x,
